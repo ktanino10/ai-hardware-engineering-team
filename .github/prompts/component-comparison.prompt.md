@@ -16,7 +16,7 @@ Do:
    reason). Independent candidate research can be parallelized.
 2. For each candidate, retrieve its manufacturer datasheet, register a
    metadata record in `datasheets/` (never the actual PDF — see
-   `datasheets/README.md`), and run `.github/skills/datasheet-analysis/SKILL.md`
+   `datasheets/README.md`), and run `.github/skills/datasheets/SKILL.md`
    to extract constraints with Evidence IDs into `datasheets/evidence-log.md`.
 3. Build the comparison table in `bom/component-selection.md`: electrical
    specs, package, price, lifecycle/EOL, availability, reference design,

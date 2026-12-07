@@ -75,13 +75,14 @@ release. Full layout retains the Design-Complete schematic prerequisite,
 independent Hardware Reviewer review and named human pre-fabrication approval.
 WIP evidence and an early blocker verdict cannot bypass the shared gate.
 
-## 3. Agents (14 implemented)
+## 3. Agents (15 implemented)
 
 | Agent | Owns | Does NOT own |
 |---|---|---|
 | **Hardware Engineering Lead / Orchestrator** | Requirements intake, task delegation, integrated interface completion, revision-linked assembly evidence handoff, phase-gate decisions, Critical Issue register, conflict mediation/escalation | Detailed circuit or mechanical geometry design |
 | **Component Engineer** | Candidate sourcing (≥3 when feasible), datasheet-grounded comparison, EOL/availability/ecosystem evaluation, recommendation | Final schematic topology |
 | **Circuit Engineer** | Schematic design from approved parts + datasheets, design rationale log | Marking own work reviewed/complete |
+| **Circuit Verification Engineer** | Frozen-revision native KiCad ERC/DRC/netlist and electrical SPICE execution, raw reports and model-fidelity gaps | Native design changes, shared-ledger publication, independent acceptance, physical approval or rigid-body simulation |
 | **Hardware Reviewer** | Independent, adversarial review; severity-classified findings | Fixing the design itself |
 | **Mechanical Lead** *(Phase 1)* | Enclosure/mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
 | **Mechanical Reviewer** *(Phase 1)* | Independent geometry/evidence acceptance, distinguishing early WIP blocker review from final acceptance; severity-classified findings (shared `validation/open-issues.md`) | Fixing the design itself; treating animation or structural CI as safety certification |
@@ -93,6 +94,23 @@ WIP evidence and an early blocker verdict cannot bypass the shared gate.
 | **Systems Engineer** *(Phase 7)* | Cross-discipline interface/trade-off judgment and drift methodology, routed through Hardware Lead | Populating Mechanical Lead's interface/CAD file; process orchestration; self-approving architecture/safety |
 | **Simulation Engineer** *(initial rigid-body scope)* | Frozen intake, rigid-body model/code, simulation-only feedback, numerical witnesses, trajectories/plots/video (`simulation/`) | Physical CAD/PCB/BOM, deployable firmware, FEA/SPICE, self-review, hardware or Fusion approval |
 | **Simulation Reviewer** *(initial rigid-body scope)* | Independent model/code and actual-result assessment, simulation-local findings and fidelity gaps (`simulation/reviews/`) | Fixing its own reviewed model; shared hardware backlog changes; physical qualification or approval |
+
+Circuit Verification Engineer fills the electrical execution gap without
+creating another design owner or reviewer. Hardware Reviewer specifies
+independent reruns, inspects source-matched evidence through a native
+read/search/web-only profile, and returns its unchanged verdict for Lead's
+serial publication. A generic worker with shell/edit tools is not an
+equivalent read-only reviewer. The verifier's shell permission is not an OS
+sandbox; use isolated inputs, supported read-only mounts and pre/post hashes.
+
+The project-local `kicad`, `datasheets`, `spice` and `bom` skill bundles are
+pinned in `.github/skills/kicad-happy.lock.json`; their scripts and companion
+files remain together. Project entrypoints retain existing evidence/gate
+rules and narrow activation; upstream workflow text is reference material,
+not a competing orchestration or order-approval system. The former datasheet
+procedure is preserved inside `datasheets`; all live consumers use that entry.
+Optional supplier/EMC/fabrication skills and new MCP servers are not installed.
+ERC/DRC, heuristic parsing and SPICE/model evidence are reported separately.
 
 The Mechanical Lead / Mechanical Reviewer pair was added in Phase 1 of the
 multidisciplinary evolution (`docs/architecture-evolution.md` §7, §10, §27);
@@ -688,7 +706,7 @@ framework can add them without restructuring)
 | **Control Engineer** | Deployable control/estimation, real-time implementation and control qualification | Revisit when the human explicitly scopes a production-control discipline. The three-axis cube and simulated attitude-control work now exist; the old "static bench only, no reaction wheel project" rationale is superseded. The approved initial Simulation Engineer owns only simulated feedback (`docs/simulation.md`); this addition does not create a third role, expand bring-up firmware, or qualify a physical controller |
 | ~~**Firmware Reviewer**~~ **[IMPLEMENTED — Phase 5, see `docs/architecture-evolution.md` §36]** | Independent, adversarial review of Firmware Engineer's driver-level bring-up code (mirroring Hardware Reviewer / Mechanical Reviewer) | Met: a real bring-up failure was traced to a class of defect an independent pass would likely have caught — the pre-existing (Rev ≤2) `main.c` infinite-loop-on-`bmi270_init()`-failure coupling bug, self-caught and fixed during Rev 3 firmware bring-up (`firmware/bench-imu-01/src/main.c`, design rationale §4.9) — the trigger this row already named as its own example (the *other* named condition, a second board's firmware, was not what was met). See §3, `.github/agents/firmware-reviewer.agent.md`, `.github/skills/firmware-review/SKILL.md` |
 | **Test Engineer** | Owns `validation/bring-up-procedure.md` formally, designs bench test plans, HIL/environmental test plans | When bring-up moves beyond a one-off MVP bench test |
-| **Datasheet Specialist** | Advanced/high-volume operator of `.github/skills/datasheet-analysis/SKILL.md`; owns `datasheets/evidence-log.md` quality and consistency | When datasheet volume/complexity outgrows ad hoc extraction by whichever agent needs a number |
+| **Datasheet Specialist** | Advanced/high-volume operator of `.github/skills/datasheets/SKILL.md`; owns `datasheets/evidence-log.md` quality and consistency | When datasheet volume/complexity outgrows ad hoc extraction by whichever agent needs a number |
 | **Safety/Compliance Reviewer** | Regulatory/standards review (e.g. UL/CE/FCC/EMC compliance where applicable) | When the project needs to target a regulated market or a safety-relevant certification |
 | ~~**Systems Engineer**~~ **[IMPLEMENTED — Phase 7 of the multidisciplinary evolution, see `docs/architecture-evolution.md` §44]** | Interface Control for cross-discipline boundary contracts (Electronics ⇔ Mechanical ⇔ Firmware, e.g. `hardware/mechanical-interface.md`); technical trade-off criteria for "which discipline yields" when Hardware Lead's mediation (`docs/workflow.md` §3) surfaces a genuine engineering trade-off, not a process disagreement; methodology ownership for proactive interface-drift detection (e.g. `tools/check_mechanical_pcb_sync.py`) | Met: **MISS-034** (CRITICAL, `validation/open-issues.md`) — a cross-discipline board-geometry interface contract drifted silently for 2+ days across 3 merged PRs because no role owned the *boundary itself* (only each side's own internal self-consistency), caught only by an unrelated scheduled audit. Combined with the human Chief Engineer's own repeated, increasingly specific request across one session for exactly this kind of judgment role. See `.github/agents/systems-engineer.agent.md`, `.github/skills/systems-integration/SKILL.md` |
 | **Simulation Engineer + Simulation Reviewer** **[IMPLEMENTED — initial rigid-body scope, `docs/architecture-evolution.md` §45]** | Reproducible rigid-body dynamics, simulation-only feedback, plots/computed video and independent model/result assessment | Met: explicit human approval for the cube/floor/three-wheel simulator and these two roles. Early WIP entry; no hardware/Fusion acceptance, production control role, FEA/SPICE or digital-twin certification |
@@ -749,11 +767,15 @@ methodology and metrics.
                                               4 Electronics MVP agents + 2 Mechanical agents (Phase 1)
                                               + 1 Firmware agent (Phase 2) + 1 Power agent (Phase 3)
                                               + 1 Manufacturing agent (Phase 4) + 1 Firmware Reviewer (Phase 5)
-                                              + 1 PCB Engineer + 1 Systems Engineer + 2 Simulation agents = 14
+                                              + 1 PCB Engineer + 1 Systems Engineer + 2 Simulation agents
+                                              + 1 Circuit Verification Engineer = 15
 .github/skills/*/SKILL.md                  Agent skill profiles (name+description frontmatter):
   requirements-engineering/SKILL.md
   component-selection/SKILL.md
-  datasheet-analysis/SKILL.md
+  datasheets/SKILL.md                      Evidence procedure + pinned extraction runtime
+  kicad/SKILL.md                           Native-file analysis and verification evidence
+  spice/SKILL.md                           Bounded electrical simulation, not rigid-body dynamics
+  bom/SKILL.md                             Approved-part consistency and scoped export
   schematic-design/SKILL.md
   hardware-review/SKILL.md
   enclosure-design/SKILL.md                Mechanical Lead's procedure (Phase 1)

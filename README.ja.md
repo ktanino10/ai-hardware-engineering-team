@@ -28,13 +28,14 @@ GitHub Copilot 上で動く、再利用可能な**マルチエージェント型
   [現在のRev5 v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)は
   外側からの段階表示と実収録Blender動画6本を同梱します。WIP / NOT ASSEMBLY READYです。
 
-## エージェント（14役）
+## エージェント（15役）
 
 | 分野 | エージェント | 担当 |
 |---|---|---|
 | 電子回路 | [Hardware Lead](.github/agents/hardware-lead.agent.md) | 調整、依存関係、ゲート判断 |
 | 電子回路 | [Component Engineer](.github/agents/component-engineer.agent.md) | 一次資料に基づく候補比較 |
 | 電子回路 | [Circuit Engineer](.github/agents/circuit-engineer.agent.md) | 承認された部品による回路設計 |
+| 電子回路 | [Circuit Verification Engineer](.github/agents/circuit-verification-engineer.agent.md) | 固定入力に対する KiCad・SPICE の検証実行と証拠収集 |
 | 電子回路 | [Hardware Reviewer](.github/agents/hardware-reviewer.agent.md) | 回路・PCB の独立レビュー |
 | 電子回路 | [Power Engineer](.github/agents/power-engineer.agent.md) | 必要に応じたシステム電源構成 |
 | 電子回路 | [PCB Engineer](.github/agents/pcb-engineer.agent.md) | WIP 物理インターフェース準備と承認後の PCB 設計 |
@@ -52,6 +53,32 @@ Power Engineer と Manufacturing Engineer は、電源の複雑さや構造部�
 PCB 専用の別レビュアーは作らず、Hardware Reviewer が独立評価を担当します。
 シミュレーション内の制御は実機向け制御の実装ではなく、Control Engineer の新設も意味しません。
 追加経緯は共通の [architecture-evolution.md](docs/architecture-evolution.md) に保存されています。
+
+## KiCad skills（プロジェクト単位）
+
+MIT ライセンスの [kicad-happy](https://github.com/aklofas/kicad-happy) から、
+`kicad`、`datasheets`、`spice`、`bom` の4つを依存スクリプト込みで
+`.github/skills/` に導入しています。[ソースの固定情報](.github/skills/kicad-happy.lock.json)を参照してください。
+短い入口で既存の承認・証拠ルールを維持し、詳細な上流手順は各 `UPSTREAM.md` を必要時だけ参照します。
+
+旧 `datasheet-analysis` は独立したskillとして削除し、その証拠抽出手順を
+`datasheets/references/project-evidence.md` に統合しました。
+部品選定・回路設計・PCB配置・独立レビューの既存skillsは判断と承認を担うため残します。
+機械・ファームウェア・剛体シミュレーションの責務は変更しません。
+
+新しい検証実行役が KiCad／電気回路の SPICE 証拠を作り、
+Hardware Reviewer は読み取り・検索・Web参照だけで独立判定し、Lead が判定を変えずに公開します。
+このリビジョンを新しい Copilot セッションで開き、
+`gh skill list --dir .github/skills` で導入内容を確認できます。
+**個人用 `~/.copilot` 設定への導入ではありません。**
+
+実行には Python 3.10 以上、ネイティブ検査には KiCad、SPICE には対応シミュレーターが必要です。
+抽出結果のマージ・スキーマ検証には `jsonschema` も必要です。
+不足を自動合格にしたり、グローバル環境に無断導入したりしません。
+MCP・販売店アカウント・注文skillは追加していません。
+更新時は `gh skill update` でローカル規則を上書きせず、固定コミット差分とライセンスを確認し、
+`python3 tools/check_agent_frontmatter.py` と
+`PYTHONPATH=tools python3 -m unittest tools.tests.test_electronics_workflow` を実行します。
 
 ## リポジトリ構成
 

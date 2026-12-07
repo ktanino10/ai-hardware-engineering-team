@@ -69,11 +69,18 @@ system complexity outgrows what one Circuit Engineer can track ad hoc —
 5. Self-check against the full Hardware Reviewer checklist
    (`.github/skills/hardware-review/SKILL.md`) before handoff — catch the obvious
    issues yourself.
-6. Where a KiCad project exists, self-check with `extract_schematic_netlist`
-   / `analyze_schematic_connections` / `validate_project`
-   (`docs/architecture.md` §5.2).
+6. Where a KiCad project exists, use `kicad` for structured self-check
+   evidence plus native ERC/netlist verification with tools actually present
+   this session (`docs/architecture.md` §5.2). Use `datasheets` for source
+   constraints and `bom` for approved-part consistency, not automatic swaps.
+   Edit the authoritative generator when it owns the schematic. Record
+   intentional pin-to-net changes; presentation-only cleanup must preserve
+   connectivity. Render the result and invalidate affected downstream evidence.
 7. Hand off to Hardware Reviewer with the schematic artifact + design
    rationale log + self-check results + open `UNKNOWN`s.
+   Request separately scoped electrical SPICE/native verification from
+   Circuit Verification Engineer through Hardware Lead when needed;
+   self-checks and automated analyzer scores are not independent approval.
 
 ## When you receive Hardware Reviewer findings
 

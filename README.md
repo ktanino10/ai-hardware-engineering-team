@@ -41,13 +41,14 @@ leaves an evidence trail a human can audit later.
   simulator; [`docs/simulation.md`](docs/simulation.md) defines its WIP
   source/evidence and independent-review boundaries.
 
-## The agents (14)
+## The agents (15)
 
 | Discipline | Agent | Spec |
 |---|---|---|
 | Electronics | Hardware Engineering Lead / Orchestrator | [`.github/agents/hardware-lead.agent.md`](.github/agents/hardware-lead.agent.md) |
 | Electronics | Component Engineer | [`.github/agents/component-engineer.agent.md`](.github/agents/component-engineer.agent.md) |
 | Electronics | Circuit Engineer | [`.github/agents/circuit-engineer.agent.md`](.github/agents/circuit-engineer.agent.md) |
+| Electronics | Circuit Verification Engineer | [`.github/agents/circuit-verification-engineer.agent.md`](.github/agents/circuit-verification-engineer.agent.md) |
 | Electronics | Hardware Reviewer (independent) | [`.github/agents/hardware-reviewer.agent.md`](.github/agents/hardware-reviewer.agent.md) |
 | Electronics *(Phase 3)* | Power Engineer | [`.github/agents/power-engineer.agent.md`](.github/agents/power-engineer.agent.md) |
 | Electronics *(Phase 6)* | PCB Engineer | [`.github/agents/pcb-engineer.agent.md`](.github/agents/pcb-engineer.agent.md) |
@@ -60,7 +61,7 @@ leaves an evidence trail a human can audit later.
 | Simulation *(initial rigid-body scope)* | Simulation Engineer | [`.github/agents/simulation-engineer.agent.md`](.github/agents/simulation-engineer.agent.md) |
 | Simulation *(initial rigid-body scope)* | Simulation Reviewer (independent) | [`.github/agents/simulation-reviewer.agent.md`](.github/agents/simulation-reviewer.agent.md) |
 
-Electronics is the original 4-agent MVP, extended to 6 with the Power
+Electronics is the original 4-agent MVP, extended with the Power
 Engineer (Phase 3, engaged only when a project's power complexity warrants
 it) and PCB Engineer (Phase 6, schematic-to-layout handoff — independent
 review is Hardware Reviewer's own extended checklist, not a separate PCB
@@ -73,6 +74,37 @@ genuinely new independent reviewer) — see `docs/architecture.md` §3/§14 and
 Systems Engineering owns boundary judgment (§44). The Simulation pair (§45)
 adds early rigid-body calculations and visualization, including a
 simulation-only controller, without adding a production Control Engineer.
+Circuit Verification Engineer now supplies bounded native KiCad/SPICE
+evidence; Hardware Reviewer retains independent judgment with read/search/web
+tools only, and Hardware Lead publishes its findings.
+
+## KiCad skills (project scope)
+
+Four dependency-complete skills from MIT-licensed
+[kicad-happy](https://github.com/aklofas/kicad-happy) are installed in
+`.github/skills/`: `kicad`, `datasheets`, `spice` and `bom`.
+[The lock](.github/skills/kicad-happy.lock.json) pins the source commit.
+Short project entrypoints preserve this framework's rules; full upstream
+instructions remain in each skill's `UPSTREAM.md` for selective reference.
+
+The old `datasheet-analysis` skill is removed from discovery after moving
+its complete evidence procedure into `datasheets/references/project-evidence.md`.
+Selection, schematic design, PCB layout and hardware-review policy skills
+remain because they own decisions/gates, not duplicate tool execution.
+Mechanical, firmware and rigid-body responsibilities are unchanged.
+
+Open this revision of the repository in a new Copilot session to discover
+the profiles and skills; verify with `gh skill list --dir .github/skills`.
+This is **project-local**, not a change to personal `~/.copilot` settings.
+Python 3.10+ is needed for the bundled scripts; native KiCad and SPICE checks
+require their actual executables. Extraction merge/validation additionally
+needs `jsonschema`. Missing required tools are reported, not installed globally
+or counted as passes. No new MCP, supplier account or ordering skill is added.
+
+Do not blindly run `gh skill update` over the adapted entrypoints. Review a
+new pinned upstream revision, preserve local policy and licensing, and run
+`python3 tools/check_agent_frontmatter.py` plus
+`PYTHONPATH=tools python3 -m unittest tools.tests.test_electronics_workflow`.
 
 ## Repository layout
 

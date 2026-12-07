@@ -66,6 +66,12 @@ Power Engineer 起用時は電源サブブロックだけが Phase 12 の人間�
 Evidence ID と設計理由、power budget、自己点検をまとめて引き継ぎます。
 独立ブロックは固定後に並列可、統合は直列です。
 
+KiCad のネイティブ検査や電気回路の SPICE 証拠が必要なら、固定した入力で
+Circuit Verification Engineer に限定実行を依頼します。独立再実行の条件は
+Hardware Reviewer が指定し、読み取り専用の役割で生の出力とハッシュを確認します。
+Lead が判定を変えずに公開します。実行成功は独立承認ではなく、
+必要な検査の欠落は未確認のままです。剛体シミュレーションとは別の責務です。
+
 ### Phase 4a — WIP PCB 物理インターフェース準備
 
 **担当**: Lead が範囲を定めた PCB Engineer。回路接続は Circuit Engineer、筐体形状は Mechanical Lead のままです。

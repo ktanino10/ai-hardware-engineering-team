@@ -60,7 +60,7 @@ tolerance, and basic manufacturability/3D-printability.
 6. **Record the "why" for every dimension**, tied to a
    `hardware/mechanical-interface.md` row, an Evidence ID (for any mechanical
    part's manufacturer spec, e.g. a heat-set insert — reuse
-   `.github/skills/datasheet-analysis/SKILL.md` and the `DS-<CATEGORY>-<NNN>`
+   `.github/skills/datasheets/SKILL.md` and the `DS-<CATEGORY>-<NNN>`
    scheme), or an explicit `ASSUMPTION`/`ESTIMATE`.
 7. **Produce the parametric artifact**: an OpenSCAD-syntax `.scad` file under
    `hardware/mechanical/`, every dimension as a named variable — plus a

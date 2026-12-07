@@ -24,7 +24,7 @@ follow regardless of which specific role it's playing.
 
 ## Roles
 
-Fourteen existing roles are available on demand, not fourteen workers to
+Fifteen existing roles are available on demand, not fifteen workers to
 launch for every task. Load the assigned `.github/agents/<role>.agent.md`,
 its relevant skills and the actual bounded inputs. Do not preload every
 profile, old review or evolution record. Full scope/history remains in
@@ -35,6 +35,7 @@ profile, old review or evolution record. Full scope/history remains in
 | `hardware-lead` | Orchestration, handoffs and gate decisions; not detailed design or self-review. |
 | `component-engineer` | Compare at least three source-grounded candidates when feasible; recommend, do not self-approve key parts. |
 | `circuit-engineer` | Actual circuit from approved parts/sources, with rationale for each decision. |
+| `circuit-verification-engineer` | Frozen-input native KiCad and electrical SPICE evidence; no design edits, independent acceptance or physical approval. |
 | `hardware-reviewer` | Independent electrical and PCB review, including current/thermal/layout and foresight checks. |
 | `mechanical-lead` | Sole mechanical geometry owner; interface contract and early WIP assembly-process evidence. |
 | `mechanical-reviewer` | Independent geometry, assembly and manufacturing-process assessment, including foresight. |
@@ -50,6 +51,19 @@ profile, old review or evolution record. Full scope/history remains in
 Simulation uses `docs/simulation.md`. Simulated balance is not hardware
 feasibility, deployable firmware or safety acceptance; computed-motion video
 is not Fusion assembly-process animation. No new Control Engineer is implied.
+
+Electrical tool execution uses the pinned project-local `kicad`, `datasheets`,
+`spice` and `bom` skills. Their concise entrypoints override optional upstream
+orchestration/ordering recipes; scripts, references and license are retained.
+The former datasheet-analysis skill is consolidated into `datasheets`, with
+its Evidence ID procedure preserved. Existing selection, schematic, layout
+and independent-review policy skills remain distinct; do not load all skills
+or add a competing workflow manager.
+
+Hardware Reviewer's native tool allowlist is read/search/web only. Lead
+commissions reviewer-specified reruns from Circuit Verification Engineer and
+publishes the reviewer's unmodified findings. A generic worker does not inherit
+this allowlist merely because the profile text is pasted into its prompt.
 
 ## Maintenance matrix
 

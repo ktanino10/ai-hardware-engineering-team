@@ -14,7 +14,7 @@ defensible schematic, with every decision's "why" recorded.
 ## Preconditions
 
 - Parts are approved (`bom/component-selection.md`).
-- `.github/skills/datasheet-analysis/SKILL.md` has been run for each part in use;
+- `.github/skills/datasheets/SKILL.md` has been run for each part in use;
   relevant parameters have Evidence IDs (or are explicitly `UNKNOWN`, in
   which case escalate before relying on them).
 
@@ -44,10 +44,13 @@ defensible schematic, with every decision's "why" recorded.
    (`.github/skills/hardware-review/SKILL.md`) before handing off — the goal is to
    catch the obvious issues yourself so independent review finds the
    subtler ones, not to skip review.
-7. **Where a KiCad project exists**, self-check with
-   `extract_schematic_netlist` / `analyze_schematic_connections` /
-   `validate_project` (`docs/architecture.md` §5.2) to confirm the actual
-   netlist matches your stated design intent.
+7. **Where a KiCad project exists**, use `kicad` and native ERC/netlist
+   capabilities actually available this session (`docs/architecture.md`
+   §5.2). Compare pin-to-net connectivity and inspect renders. Change the
+   authoritative generator rather than its generated files when applicable;
+   disclose electrical deltas and preserve connectivity for visual cleanup.
+   Commission bounded native/SPICE evidence from Circuit Verification
+   Engineer through Hardware Lead when needed, not another design owner.
 8. **Hand off** to the Hardware Reviewer: schematic artifact + design
    rationale log + self-check results + `hardware/power-budget.md` update +
    any open `UNKNOWN`s.

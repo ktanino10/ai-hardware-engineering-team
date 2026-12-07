@@ -35,7 +35,7 @@ Whenever a new part is needed, or an existing part choice is challenged
    candidate.
 3. **Retrieve each candidate's datasheet.** Register it as a metadata record
    in `datasheets/` (never commit the actual PDF — `datasheets/README.md`)
-   and run `.github/skills/datasheet-analysis/SKILL.md` against it.
+   and run `.github/skills/datasheets/SKILL.md` against it.
 4. **Build the comparison table** in `bom/component-selection.md`:
    electrical specs (`Parameter | Min | Typ | Max | Unit | Source`, Evidence
    ID per row), package, price at the expected quantity, lifecycle/EOL
@@ -71,7 +71,7 @@ change), do not stop at updating the comparison table row itself. Also:
 
 1. **Re-derive every recommendation-driving claim from the current primary
    source, not from your own prior write-up.** If the datasheet revision or
-   manufacturer drawing changed, re-run `.github/skills/datasheet-analysis/SKILL.md`
+   manufacturer drawing changed, re-run `.github/skills/datasheets/SKILL.md`
    from the live source and update `datasheets/evidence-log.md` before
    touching downstream artifacts; do not let the old Evidence ID prose stand
    in for a fresh read of the new source.

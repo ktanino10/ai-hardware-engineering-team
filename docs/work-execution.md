@@ -117,6 +117,13 @@ for missing, invalid or unreadable outputs and releases the attempt without
 repairing or following those paths; `DONE` still rejects them. Hardware Lead must still assess `done_when`:
 file existence alone cannot establish that engineering acceptance was met.
 `BLOCKED` closes this attempt; it is not an instruction to keep asking or retry.
+
+For a native read-only Hardware Reviewer, the coordinator saves the returned
+review content verbatim to the task's declared handoff path before recording
+`DONE`. The reviewer does not need shell/edit permissions to create that file.
+This persistence step does not authorize changing the verdict or writing
+shared ledgers; those still require the separate serial publication task.
+
 After all commissioned tasks are terminal, report and end the run. Do not
 begin new research, reviewer cycles or patrols without a new commission.
 

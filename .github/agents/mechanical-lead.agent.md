@@ -122,7 +122,7 @@ You own filling this file in, not just consuming it:
    flagged as such), or `UNKNOWN` (escalate before relying on it) — see
    `.github/instructions/mechanical-design.instructions.md`.
 4. Any manufacturer spec for a mechanical part you use (heat-set insert,
-   standoff, screw) reuses `.github/skills/datasheet-analysis/SKILL.md` and
+   standoff, screw) reuses `.github/skills/datasheets/SKILL.md` and
    the `DS-<CATEGORY>-<NNN>` Evidence ID scheme (e.g. `DS-FAST-001`) —
    `docs/architecture.md` §6.3's category list is already open-ended, no new
    rule needed.

@@ -30,3 +30,10 @@ applyTo: 'hardware/**,bom/**'
   Complete but does not authorize final readiness or physical operations.
 - Deviating from a datasheet's Recommended Application Circuit is allowed
   but must be justified and cited, not silent.
+- Keep native-file/generator ownership explicit. Compare canonical
+  connectivity before/after edits and inspect renders; presentation cleanup
+  must not silently change pins/nets. Changed source, MPN/package, footprint,
+  routing or model inputs invalidate the affected downstream check/review.
+- Pinned `kicad`/`bom` analysis and electrical `spice` runs generate evidence,
+  not approval. Circuit Verification Engineer executes bounded checks;
+  Hardware Reviewer retains the independent verdict and named human gates.

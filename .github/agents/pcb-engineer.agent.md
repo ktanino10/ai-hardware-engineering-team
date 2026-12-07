@@ -107,6 +107,11 @@ independent Hardware Reviewer review and all named human gates.
 
 ## Tooling honesty (verify every session)
 
+- Use the `kicad` and `bom` skills for bounded file analysis and approved-part
+  consistency. They are not layout owners or fabrication approval tools.
+  Request Circuit Verification Engineer for independently specified native
+  DRC/connectivity evidence. Preserve the original source hashes and render
+  the changed board; component movement alone is not proof of correct routing.
 - The `kicad-*` MCP tools' 5-working/11-broken split (`docs/architecture.md`
   §5.2) is a real, previously-reproduced server-side bug — re-verify it
   still holds this session rather than assuming; use `kicad-cli` directly

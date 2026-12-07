@@ -32,13 +32,14 @@ Mechanical Reviewer の重大指摘は Mechanical Lead へ戻し、
 APPROVED 組立資料はゲートと該当リビジョンの独立受け入れ後で、
 実際の製造・通電などの許可は別に必要です。
 
-## 3. 実装済みの14役
+## 3. 実装済みの15役
 
 | 役割 | 所有する責務 | 所有しない責務 |
 |---|---|---|
 | Hardware Lead | 要件受付、委譲、分野間インターフェース完成、証拠引き継ぎ、ゲート、調停 | 詳細回路・機械形状の設計 |
 | Component Engineer | 実行可能なら3候補以上の一次資料比較、EOL・供給・開発環境評価、推奨 | 回路構成の最終決定 |
 | Circuit Engineer | 承認済み部品と資料に基づく回路・設計理由 | 自分の設計の独立承認 |
+| Circuit Verification Engineer | 固定リビジョンでの KiCad・電気回路 SPICE 実行、生の結果・モデル限界 | 回路変更、独立承認、共有台帳公開、実機認定、剛体シミュレーション |
 | Hardware Reviewer | 回路・PCB の独立した反証的レビューと重大度判定 | 自分で設計を修正すること |
 | Mechanical Lead | 機械形状、筐体、WIP 組立・搭載・各工程の証拠、Fusion 成果物 | 電子回路の編集、可視化中の無断再設計、自己承認 |
 | Mechanical Reviewer | 形状、組立証拠、製造条件の独立評価。WIP 阻害評価と最終受け入れを区別 | 形状修正、動画・CI による安全認証 |
@@ -51,11 +52,19 @@ APPROVED 組立資料はゲートと該当リビジョンの独立受け入れ�
 | Simulation Engineer | 固定入力、剛体モデル、シミュレーション内制御、実際の数値・図・動画 | 実機 CAD/PCB/BOM、実機制御、FEA/SPICE、自己レビュー |
 | Simulation Reviewer | モデル・コード・実結果の独立評価、simulation 内指摘 | モデル修正、共有ハードウェア台帳変更、実機認定 |
 
-全プロファイルへのリンクは[プロジェクト紹介](../README.ja.md#エージェント14役)にあります。
+全プロファイルへのリンクは[プロジェクト紹介](../README.ja.md#エージェント15役)にあります。
 元の4役から実際の必要性に基づいて拡張しました。役割追加の履歴は
-[正本 §3](architecture.md#3-agents-14-implemented)と
+[正本 §3](architecture.md#3-agents-15-implemented)と
 [architecture-evolution.md](architecture-evolution.md)を参照します。
 過去に Firmware Reviewer がいなかった記述は当時の経緯で、現在の独立レビューを省略する理由ではありません。
+
+電気回路の検証実行と独立判定を分離します。Hardware Reviewer のネイティブ設定は
+読み取り・検索・Web参照だけで、再実行は条件を指定して検証実行役へ依頼します。
+汎用workerへプロファイルを渡すだけでは同じツール制限になりません。
+検証実行役のシェル権限もOSのsandboxではないため、隔離した入力と前後のハッシュを使います。
+導入済みの `kicad`、`datasheets`、`spice`、`bom` はプロジェクト単位・固定コミットです。
+旧データシートskillは証拠手順を維持して `datasheets` へ統合しました。
+上流の注文・全体管理手順は採用せず、既存の承認と分野別責務を維持します。
 
 Hardware・Mechanical・Firmware Reviewer は、明示された主張の確認に加えて、
 見落とされた隣接問題を考える Foresight checklist を持ちます。まだ指摘と断定できない懸念は

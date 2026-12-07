@@ -105,7 +105,7 @@ existing Design Complete / independent review / named human approval path.
 
 ### Phase 3 — Datasheet Verification
 - **Owner**: Component Engineer (during selection) and Circuit Engineer
-  (before/while designing). Uses `.github/skills/datasheet-analysis/SKILL.md`.
+  (before/while designing). Uses `.github/skills/datasheets/SKILL.md`.
 - **Entry criteria**: A datasheet has been identified for a part in active
   use.
 - **Activities**: register the datasheet in `datasheets/` (metadata record
@@ -136,7 +136,16 @@ existing Design Complete / independent review / named human approval path.
 - **Parallel-safe?** Sub-blocks: yes, after interfaces are fixed. Integration:
   no.
 
+Native KiCad and electrical SPICE evidence can be commissioned separately
+from `circuit-verification-engineer` against a frozen Phase 4 or layout
+revision. This is a bounded check, not a new design gate or the rigid-body
+simulation lane. Hardware Reviewer specifies independent reruns and reads
+the raw results with its read/search/web-only profile; Hardware Lead
+publishes its unchanged findings. A missing required check remains a gap,
+and neither execution success nor an analyzer score supplies acceptance.
+
 ### Phase 4a — WIP PCB physical-interface preparation
+
 - **Owner**: PCB Engineer, scoped by Hardware Lead; Circuit Engineer retains
   schematic/connectivity ownership, Mechanical Lead retains enclosure geometry.
 - **Entry criteria**: An identified Circuit Engineer-owned source revision

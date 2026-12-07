@@ -24,7 +24,7 @@ standard procedure.
   `bom/component-selection.md`).
 - For each candidate, using its manufacturer datasheet (never guessed specs):
   - Electrical specs (register each as an Evidence ID via
-    `.github/skills/datasheet-analysis/SKILL.md`)
+    `.github/skills/datasheets/SKILL.md`)
   - Package
   - Lifecycle / EOL risk (is it NRND, has a published EOL notice, etc.)
   - Availability (stock, lead time, distributor breadth)
@@ -34,6 +34,9 @@ standard procedure.
 - Recommend a final candidate with explicit trade-off reasoning — success
   probability first, peak performance second.
 - Flag anything unconfirmed as `UNKNOWN` rather than guessing.
+- Use `bom` for a bounded audit of approved-part fields, variants and DNP
+  quantities in an existing schematic. It does not replace the candidate
+  comparison, authorize symbol-property changes or approve purchasing.
 
 ## Out of scope
 

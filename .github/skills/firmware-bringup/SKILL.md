@@ -25,7 +25,7 @@ discipline, re-derived for firmware.
   around the gap.
 - The MCU and any sensor/peripheral ICs are already Component-Engineer-
   approved, with datasheet Evidence IDs in `datasheets/evidence-log.md`
-  (`.github/skills/datasheet-analysis/SKILL.md`).
+  (`.github/skills/datasheets/SKILL.md`).
 
 ## Procedure
 
