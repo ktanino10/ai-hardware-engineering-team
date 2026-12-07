@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/aklofas/kicad-happy",
+  "revision": "6b9767e19979cdef91631573753b1547efdbeab9",
+  "license": "MIT",
+  "license_file": "KICAD-HAPPY-LICENSE",
+  "skills": ["kicad", "datasheets", "spice", "bom"],
+  "source_prefix": "skills",
+  "installation": "Project-local, complete companion files; no global installation or MCP configuration.",
+  "update_policy": "Review a pinned upstream diff and preserve project SKILL.md entrypoints and evidence rules. Do not overwrite local adaptations with gh skill update.",
+  "not_installed": ["emc", "digikey", "mouser", "lcsc", "element14", "jlcpcb", "pcbway"]
+}

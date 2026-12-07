@@ -48,6 +48,8 @@
     "bom/", "datasheets/", "firmware/", "hardware/", "requirements/", "simulation/", "validation/"
   ],
   "shared_reference_paths": [
+    ".github/skills/kicad/scripts/README.md",
+    ".github/skills/kicad/review/README.md",
     "docs/architecture-evolution.md",
     "docs/reference-cases/ai-ready-workflow.md",
     "docs/reference-cases/jaxa-triaxial.md",

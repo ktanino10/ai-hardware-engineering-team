@@ -84,7 +84,8 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
         for name in filter(None, tracked):
             with self.subTest(path=name):
                 if pathlib.PurePosixPath(name).name == "README.md":
-                    self.assertIn(name, sources | editions)
+                    # Pinned upstream developer docs remain shared originals.
+                    self.assertIn(name, sources | editions | references)
                 self.assertTrue(
                     name in sources | editions | references or name.startswith(prefixes),
                     f"Unclassified Markdown: {name}",
