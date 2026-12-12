@@ -1,6 +1,10 @@
 ---
 name: rigid-body-simulation
-description: Build or revise reproducible rigid-body physics simulations and trajectory-derived visualization. Use whenever cube/reaction-wheel dynamics, floor-contact motion, simulated attitude feedback, physics plots/video or source-to-model intake is requested, including early WIP work before Design Complete. Keep actual-design proxies separate from synthetic fixtures and hardware qualification.
+description: "Build or revise reproducible rigid-body physics simulations and trajectory-derived visualization. Use whenever cube/reaction-wheel dynamics, floor-contact motion, simulated attitude feedback, physics plots/video or source-to-model intake is requested, including early WIP work before Design Complete. Keep actual-design proxies separate from synthetic fixtures and hardware qualification. 日本語: 剛体シミュレーション、軌道計算。"
+metadata:
+  discipline: simulation
+  phase: design
+  kind: workflow
 ---
 
 # Skill: Rigid-body simulation
@@ -62,3 +66,10 @@ brake/source behavior remains a fidelity gap, not a proof of incompatibility.
   trial and show failure if it falls; do not change the result's physics.
 - "Use the resulting MP4 for the requested Fusion assembly animation":
   keep the deliverables separate and route Fusion work to Mechanical Lead.
+
+## Reusable tool procedures (ver2)
+
+Read the needed canonical file directly; no manual plugin install is
+required in this repository. These procedures do not replace the gates above.
+
+- [mujoco-cross-check](../../../plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md)

@@ -54,7 +54,10 @@ python3 tools/agent_workflow.py start /absolute/path/task.json --session coordin
 
 終了コード **0** の後にだけ、現在の Copilot 環境で実際に使えるツールで専門担当を1回起動します。
 返された `run_id` を保持します。スクリプトは予約するだけで、エージェントの起動・監視・停止、
-フックの導入、App 設定の変更はしません。`handoff_to` などの frontmatter は役割説明でありスケジューラーではありません。
+フックの導入、App 設定の変更はしません。文字列の `metadata.handoff-to` は役割説明でありスケジューラーではありません。
+ver2 では `plugins/hardware-maker-toolkit/` も設定スナップショットに含め、
+汎用スキルの変更も固有指示と同様に予約を無効化します。
+`metadata.skills` は固有・プラグインの正本ファイルを選ぶ対応表で、スケジューラーではありません。
 
 ガードは以下を拒否します。
 

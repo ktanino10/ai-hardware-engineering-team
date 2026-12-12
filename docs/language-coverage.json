@@ -41,9 +41,10 @@
     {"en": "docs/pages.md", "ja": "docs/pages.ja.md"},
     {"en": "docs/hardware.md", "ja": "docs/hardware.ja.md"},
     {"en": "docs/language-coverage.md", "ja": "docs/language-coverage.ja.md"},
-    {"en": "visualization/index.html", "ja": "visualization/index.ja.html"}
+    {"en": "visualization/index.html", "ja": "visualization/index.ja.html"},
+    {"en": "docs/skills-catalog.md", "ja": "docs/skills-catalog.ja.md"}
   ],
-  "shared_machine_policy_prefixes": [".github/"],
+  "shared_machine_policy_prefixes": [".github/", "plugins/"],
   "shared_engineering_record_prefixes": [
     "bom/", "datasheets/", "firmware/", "hardware/", "requirements/", "simulation/", "validation/"
   ],

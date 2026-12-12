@@ -6,6 +6,15 @@ This repository contains a hardware-development framework, its design
 artifacts, Python checks, embedded C firmware and a scoped simulator. It is
 not one application with a universal build command.
 
+**ver2:** use the [generated catalog](docs/skills-catalog.md) to select skills.
+An agent's `metadata.skills` lists its consumers; project workflows are in
+`.github/skills/`, reusable procedures in
+`plugins/hardware-maker-toolkit/skills/`. Read the required canonical file
+directly in this repository, without installing or duplicating it.
+Only Hardware Lead delegates. Reviewer profiles are read-only and return
+independent findings for an authorized publisher to record unchanged;
+frontmatter does not provide file-path write isolation.
+
 ## Read only the context needed
 
 1. Read [the common policy](.github/copilot-instructions.md) and applicable
@@ -41,6 +50,7 @@ generic setup ritual.
 | Changed scope | Command |
 |---|---|
 | Agent/skill metadata | `python3 tools/check_agent_frontmatter.py` |
+| Generated skill catalogs | `python3 tools/generate_skills_catalog.py --check` |
 | Work contracts, instructions and onboarding | `PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_*workflow*.py'` |
 | Shared Python check/evidence behavior | `PYTHONPATH=tools python3 -m unittest discover -s tools/tests` |
 | Canonical Evidence/Issue/ECO namespaces | `python3 tools/check_id_uniqueness.py` |

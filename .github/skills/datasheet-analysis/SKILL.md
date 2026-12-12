@@ -1,6 +1,10 @@
 ---
 name: datasheet-analysis
-description: Standard procedure for systematically extracting design constraints from a manufacturer datasheet into a structured, citable Parameter|Min|Typ|Max|Unit|Source table, distinguishing Absolute Maximum Ratings from Recommended Operating Conditions and Typical Characteristics. Use this whenever a design decision needs a datasheet-grounded number.
+description: "Standard procedure for systematically extracting design constraints from a manufacturer datasheet into a structured, citable Parameter|Min|Typ|Max|Unit|Source table, distinguishing Absolute Maximum Ratings from Recommended Operating Conditions and Typical Characteristics. Use this whenever a design decision needs a datasheet-grounded number. 日本語: データシート解析、仕様の根拠確認。"
+metadata:
+  discipline: cross
+  phase: selection
+  kind: workflow
 ---
 
 # Skill: Datasheet Analysis

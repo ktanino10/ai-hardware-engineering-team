@@ -20,6 +20,7 @@ CONFIG_PATHS = (
     "AGENTS.md", ".github", "docs/architecture.md", "docs/workflow.md",
     "docs/commands/make-circuit.md", "docs/work-execution.md",
     "tools/agent_workflow.py",
+    "plugins/hardware-maker-toolkit",
 )
 SHARED_LEDGERS = (
     "datasheets/evidence-log.md", "validation/open-issues.md",

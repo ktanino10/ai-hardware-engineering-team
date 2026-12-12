@@ -1218,3 +1218,131 @@ read *this* paragraph as necessarily current either by the time it is
 read — query the live API/`reviewDecision` state directly; see §17.2's
 method note on why even that needs care (a branch-protection sub-endpoint
 can return a stale, confident 200 for a rule no longer in force).
+
+## 18. ver2 skills and plugin
+
+ver2 retains the 14 roles in §3 and all engineering gates. It separates
+17 project-specific `workflow` skills in `.github/skills/` from 13 portable
+`tool`/`guide` skills in `plugins/hardware-maker-toolkit/skills/`.
+The [generated catalog](skills-catalog.md) is the discipline×phase inventory
+and agent-to-skill mapping; its Japanese edition is generated from the same
+frontmatter. No personal production/upload workflows or new repositories
+are included.
+
+Skill metadata is a string map: `discipline` is `cross`, `electrical`,
+`enclosure`, `firmware` or `simulation`; `phase` is `requirements`,
+`selection`, `design`, `verification`, `review`, `fabrication-assembly` or
+`bringup-test`; `kind` identifies the layer. Agent `metadata.skills` is a
+comma-separated string. Names are unchanged, descriptions include Japanese
+triggers and are limited to 1024 characters, tool compatibility to 500.
+Agent bodies are limited to 200 lines. Detailed procedures are progressively
+loaded from the relevant skill's `references/`, not duplicated into profiles.
+
+Project workflows may load portable skills; portable skills must not depend
+on this project's roles, paths or Evidence IDs. ECAD–MCAD exchange supplements
+`tools/check_mechanical_pcb_sync.py`; that narrow check remains authoritative
+only for its supported dimensions/hole pair, not full assembly clearance.
+Circuit SPICE work belongs to the circuit workflow, not rigid-body simulation.
+Board bring-up is a paper procedure/measurement-record workflow, distinct
+from driver firmware, and never permission to energize hardware.
+
+Only Hardware Lead has delegation tools. The four reviewer profiles have
+read/search/web access but no edit/execute/delegation tools: the supported
+frontmatter cannot guarantee path-scoped writes. They return independent
+findings to the authorized publisher, who records the verdict unchanged.
+This preserves independent review, not a new design or physical approval.
+
+### 18.1 Usage and verification
+
+This repository's agents read the canonical portable `SKILL.md` by fixed
+path without manual installation. This is explicit file loading, **not**
+automatic nested skill discovery. The App configuration schema does not
+provide `enabledPlugins`; no unsupported key, automatic setup, MCP
+configuration, hook or duplicate `.github/skills/` copy was added.
+
+Other electronics repositories can use the current CLI plugin contract:
+
+```sh
+copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
+copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-maker-toolkit
+copilot skill list --json
+```
+
+The GitHub form requires a reachable revision containing the plugin.
+Local install/discovery was verified with Copilot CLI 1.0.125 in an isolated
+consumer checkout: 13 plugin skills, no bundled agents, MCP or hooks.
+That CLI warns direct installs will be deprecated in a future version;
+this is not a promise of permanent marketplace compatibility. The remote
+form is documented, not yet verified against a published ver2 revision.
+No tag, release, marketplace registration or MCP alternative was installed.
+
+`tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
+body lengths, mappings/orphans, portability, local links and permissions.
+`tools/generate_skills_catalog.py --check` detects catalog drift; regenerate
+without `--check` after metadata changes. Both run in the existing metadata
+CI job. Plugin files are part of the bounded-execution configuration snapshot.
+Software/metadata checks do not certify hardware, CAD assembly or safety.
+
+### 18.2 Reference register
+
+Confirmed 2026-12-12. Licenses below identify the referenced source or
+documentation; they do not relicense this repository. No upstream code,
+datasheets or documentation were copied into the new skills. Primary
+specifications take precedence over community examples and repository stars.
+
+| Source | License / terms | Actual use |
+|---|---|---|
+| [GitHub custom agents](https://docs.github.com/en/copilot/reference/custom-agents-configuration), [skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [CLI plugins](https://docs.github.com/en/copilot/reference/cli-plugin-reference), [App configuration](https://docs.github.com/copilot/reference/github-copilot-app-reference/repository-configuration) | GitHub Docs content CC BY 4.0; official documentation | Supported aliases/metadata, plugin contract and no unsupported App setting |
+| [Agent Skills specification](https://agentskills.io/specification), [source](https://github.com/agentskills/agentskills) | Apache-2.0 | String metadata, description and compatibility limits |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT | Organization/examples; community contributions are not an official specification |
+| [KiCad CLI](https://docs.kicad.org/10.0/en/cli/cli.html), [official source mirror](https://github.com/KiCad/kicad-source-mirror) | Manual CC BY 3.0+; source GPL-3.0 | CLI flags, ERC/DRC semantics and STEP/fabrication export; source reference only |
+| [build123d](https://github.com/build123d/build123d) | Apache-2.0 | Parametric solid/export and numeric CAD checks |
+| [CadQuery](https://github.com/CadQuery/cadquery), [LICENSE](https://github.com/CadQuery/cadquery/blob/master/LICENSE) | Apache-2.0, confirmed from LICENSE rather than automatic classification | Alternative parameterized CAD path |
+| [FreeCAD scripting](https://wiki.freecad.org/FreeCAD_Scripting_Basics), [source](https://github.com/FreeCAD/FreeCAD) | Wiki CC BY 3.0; core LGPL-2.1, see source notices | Native document/API save, reopen and geometric checks |
+| [OpenSCAD documentation](https://openscad.org/documentation.html) | Linked Wikibooks manuals CC BY-SA 4.0; software GPL-2.0 | Existing parametric-model/check context; not a replacement CAD owner |
+| [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) | AGPL-3.0 | FDM profile/process concepts; reference only, no code copied |
+| [PlatformIO](https://github.com/platformio/platformio-core) | Apache-2.0 | Existing-toolchain build/upload distinction |
+| [Zephyr](https://github.com/zephyrproject-rtos/zephyr) | Apache-2.0, individual notices may differ | Existing project build/flash runner path |
+| [Pico SDK](https://github.com/raspberrypi/pico-sdk) | BSD-3-Clause | Existing CMake firmware path; no framework migration |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 | Reproducible fixtures and cross-engine limitations |
+| [ngspice documentation](https://ngspice.sourceforge.io/docs.html) | Manual's own copyright/license notices; ngspice source BSD-style | Analysis/model provenance and simulation-versus-measurement boundary |
+| [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | MIT | Secondary alternative evaluation only; not installed or endorsed as working |
+| [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | MIT | Secondary API/tool-surface comparison only; not installed |
+| [lamaalrajih/kicad-mcp](https://github.com/lamaalrajih/kicad-mcp) | MIT | Existing integration context, last push 2025-10-17; not a recommendation |
+
+The existing KiCad MCP project-structure query succeeded in this worktree;
+netlist extraction failed with `Context is not available outside of a request`.
+Thus the connection is partially operational, not blanket verified.
+Alternative repositories were assessed from public metadata/documentation,
+not installed or executed. Uncertain-license/small personal skill repositories
+were excluded from this register.
+
+### 18.3 Recorded software smoke results
+
+These are 2026-12-12 execution observations, not independent engineering
+acceptance. Original CAD, circuit, firmware and findings were not changed.
+
+| Check | Actual result and limit |
+|---|---|
+| Frontmatter / generated catalogs | 14 profiles, 30 skills accepted; both catalogs match frontmatter |
+| Python checks | 105 tests passed (re-run after the final changes) using Python 3.14 with its existing PyYAML 6.0.3; no dependency was installed or changed |
+| CLI no-install use | With an isolated empty CLI home and only `view` available, read canonical board-bringup skill and returned `electrical / bringup-test / guide` plus the human-signature stop rule |
+| Local plugin consumer | CLI 1.0.125 discovered 13 enabled plugin skills in a separate Git checkout |
+| KiCad 10.0.1 copied inputs | Netlist, BOM, eight Gerber layers plus job file, drill/report outputs generated. ERC returned 5 with one library-symbol mismatch warning; configured DRC returned 5 with 360 violations and zero unconnected items. Export success is **not** board approval |
+| ECAD–MCAD | Board-only STEP outline 150×95 mm; thickness 1.51 mm versus source nominal 1.6 mm, delta −0.09 mm, explicitly **not matched**. Connector/cable/assembly envelopes remain unverified; do not infer a cause from the scalar delta |
+| FreeCAD 1.1.3 synthetic fixture | Native save/reopen and STEP/STL exports succeeded; 40×30×2 mm bracket with four radius-2 mm holes has 2299.469035085126 mm³ volume. This is a synthetic geometry check, not a real enclosure/material qualification |
+| Existing mechanical/PCB check | Supported 150×95 mm outline and four mount centers match; unchanged narrow scope |
+| Existing firmware copy | Make/GCC produced ELF/BIN/HEX: 14812 bytes text, 0 data, 108 bss. No flash, debugger or serial/device operation |
+| SPICE synthetic fixture | KiCad bundled ngspice shared library, DC divider: expected 1.65 V, actual 1.6500000000000001 V, absolute tolerance 1e−9 V. No manufacturer model or measurement validation |
+| MuJoCo analytic fixtures | MuJoCo **3.10.0** from the local package cache (the package host was unreachable; the repository simulator pins 3.12.0, so this is a different patch release). RK4 contact-free free fall over 1 s: error 3.8e−14 m (limit 1e−9 m). Torque-free asymmetric body spun near its unstable intermediate axis for 2 s: relative world-frame angular-momentum change 1.6e−9 (limit 1e−6). Euler timestep halving error ratio 2.000 (accepted 1.8–2.2). Limits were set before running. Same engine as the existing simulator, so this is an analytic model check, **not** independent-engine validation |
+| build123d / CadQuery | Not available: neither in local caches nor reachable from the package host. No execution of those CAD packages or their 3MF export is claimed |
+| Paper boundary evaluation | One combined bring-up/STEP-mismatch case, with skills and baseline: both 4/4 assertions. This does not demonstrate incremental skill benefit or full 13-skill behavioral coverage; human evaluation pending |
+| Remote plugin installation | Requires an authorized reachable ver2 revision; not executed or claimed from local installation |
+
+The copied PCB source SHA-256 is
+`9e7f4e8e4474ae94ce4fee92a27cac9865064980bbf782fe76089893762c66e7`;
+schematic source is
+`d4cc5d2f87609bc54609d509624da03b07cf0bb05f75acc686a10b63938d153f`.
+The configured DRC output SHA-256 is
+`3c678787c1349dc0657d72d7c6e38e4088cb8386b57893955e101be158967d07`.
+These bind this copied-input smoke run, not a new design-review verdict.

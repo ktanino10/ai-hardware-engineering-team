@@ -1,6 +1,10 @@
 ---
 name: requirements-engineering
-description: Standard procedure for turning a rough, possibly ambiguous statement of intent into a measurable, prioritized (MoSCoW), contradiction-free requirements document, run before Component Selection. Use this whenever starting a new hardware design or when requirements are vague, incomplete, or conflicting.
+description: "Standard procedure for turning a rough, possibly ambiguous statement of intent into a measurable, prioritized (MoSCoW), contradiction-free requirements document, run before Component Selection. Use this whenever starting a new hardware design or when requirements are vague, incomplete, or conflicting. 日本語: 電子工作の要件整理。"
+metadata:
+  discipline: cross
+  phase: requirements
+  kind: workflow
 ---
 
 # Skill: Requirements Engineering
@@ -68,3 +72,10 @@ questions for the human, if any.
   least the quantify/conflict-check parts) whenever requirements change.
 - Skipping environmental/mechanical/safety categories because the human only
   mentioned electrical function.
+
+## Reusable tool procedures (ver2)
+
+Read the needed canonical file directly; no manual plugin install is
+required in this repository. These procedures do not replace the gates above.
+
+- [board-bringup-test](../../../plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md)

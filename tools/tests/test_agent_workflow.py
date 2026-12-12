@@ -75,6 +75,18 @@ class AgentWorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(workflow.WorkflowError, "configuration differs"):
             workflow.validate_contract(self.root, self.contract)
 
+    def test_portable_plugin_is_part_of_pinned_configuration(self):
+        name = "plugins/hardware-maker-toolkit/skills/example/SKILL.md"
+        self.file(name, "Synthetic reusable skill\n")
+        self.contract["config_revision"] = self.contract["source_revision"] = self.commit()
+        self.file(name, "Changed reusable procedure\n")
+        with self.assertRaisesRegex(workflow.WorkflowError, "configuration differs"):
+            workflow.validate_contract(self.root, self.contract)
+        self.file(name, "Synthetic reusable skill\n")
+        self.file("plugins/hardware-maker-toolkit/new.txt", "Unadopted skill\n")
+        with self.assertRaisesRegex(workflow.WorkflowError, "configuration differs"):
+            workflow.validate_contract(self.root, self.contract)
+
     def test_root_agent_guide_is_part_of_pinned_configuration(self):
         self.file("AGENTS.md", "Synthetic contributor entry point\n")
         self.contract["config_revision"] = self.contract["source_revision"] = self.commit()

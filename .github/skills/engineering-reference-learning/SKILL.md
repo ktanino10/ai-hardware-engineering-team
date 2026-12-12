@@ -1,6 +1,10 @@
 ---
 name: engineering-reference-learning
-description: Turn a user-supplied engineering video, paper, reference design or prior case into source-scoped lessons and concrete work for existing specialists. Use when asked to learn from a reference, reconsider a design using it, improve specialist guidance, or apply a recorded case during design or independent review; do not use for an unrelated edit or ordinary datasheet extraction.
+description: "Turn a user-supplied engineering video, paper, reference design or prior case into source-scoped lessons and concrete work for existing specialists. Use when asked to learn from a reference, reconsider a design using it, improve specialist guidance, or apply a recorded case during design or independent review; do not use for an unrelated edit or ordinary datasheet extraction. 日本語: 技術資料から学ぶ、参考設計の見直し。"
+metadata:
+  discipline: cross
+  phase: requirements
+  kind: workflow
 ---
 
 # Skill: Engineering Reference Learning

@@ -55,8 +55,9 @@ EN/JA の導線を提供します。日本語の simulator/startup は、
 
 残る tracked Markdown は対応表の明示 path/prefix で分類します。
 
-- `.github/`: agent、skill、path 別 instruction、prompt、PR template は機械方針の正本。
-  日本語説明を別の採用設定にしません。
+- `.github/` と `plugins/`: agent、skill、path 別 instruction、prompt、PR template、
+  汎用プラグインのスキルは機械方針の正本。日本語説明を別の採用設定にしません。
+  [生成スキル一覧](skills-catalog.ja.md)がそのメタデータの日英の読者向け表示です。
 - `requirements/`、`bom/`、`datasheets/`、各分野の設計・review、`validation/`:
   設計値、ID、判断、FMEA、ECO、物理 bring-up・組立手順、hash-bound 記録を共通にします。
   **安全に関わる実機手順そのものを新しく翻訳・再承認したわけではありません。**

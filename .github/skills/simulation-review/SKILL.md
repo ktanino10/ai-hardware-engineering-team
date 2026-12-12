@@ -1,6 +1,10 @@
 ---
 name: simulation-review
-description: Independently review a rigid-body simulation's actual implementation and recorded results. Use for physics-model acceptance, reaction-wheel/contact/control trials, source or inertia revisions, numerical invariants and trajectory/video agreement; never substitute this for mechanical, firmware or real-hardware safety review.
+description: "Independently review a rigid-body simulation's actual implementation and recorded results. Use for physics-model acceptance, reaction-wheel/contact/control trials, source or inertia revisions, numerical invariants and trajectory/video agreement; never substitute this for mechanical, firmware or real-hardware safety review. 日本語: シミュレーションの独立レビュー。"
+metadata:
+  discipline: simulation
+  phase: review
+  kind: workflow
 ---
 
 # Skill: Simulation review
@@ -60,3 +64,10 @@ Challenge at least one premise, not only stated equations: a partial mass
 presented as complete, wrong COM origin subtraction, an unavailable driver
 BRAKE command, a successful-looking animation from a different trajectory,
 or source changes hidden behind an unchanged "PASS" label.
+
+## Reusable tool procedures (ver2)
+
+Read the needed canonical file directly; no manual plugin install is
+required in this repository. These procedures do not replace the gates above.
+
+- [mujoco-cross-check](../../../plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md)

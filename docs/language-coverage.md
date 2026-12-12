@@ -64,9 +64,11 @@ English editions, not English headings over Japanese instructions.
 All remaining tracked Markdown is classified by explicit prefixes/paths in
 the inventory:
 
-- `.github/`: executable agent/skill/scoped instructions, prompts and PR
-  template stay canonical. Japanese reader explanations do not become a
-  second adopted configuration.
+- `.github/` and `plugins/`: executable agent/skill/scoped instructions,
+  prompts, PR template and the portable plugin skills stay canonical.
+  Japanese reader explanations do not become a second adopted configuration.
+  The generated [skills catalog](skills-catalog.md) is the EN/JA reader
+  view of their metadata.
 - `requirements/`, `bom/`, `datasheets/` metadata/evidence, design and
   review files in `hardware/`, `firmware/`, `simulation/`, `validation/`:
   source values, Evidence IDs, findings, approvals, FMEA, ECO, physical

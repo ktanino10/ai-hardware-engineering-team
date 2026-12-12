@@ -1,6 +1,10 @@
 ---
 name: schematic-design
-description: Standard procedure for designing a schematic from Component-Engineer-approved parts, datasheet-extracted constraints, and manufacturer reference designs, with rationale recorded for each design decision. Use this whenever designing or revising a circuit schematic.
+description: "Standard procedure for designing a schematic from Component-Engineer-approved parts, datasheet-extracted constraints, and manufacturer reference designs, with rationale recorded for each design decision. Use this whenever designing or revising a circuit schematic. 日本語: 回路図設計、部品接続。"
+metadata:
+  discipline: electrical
+  phase: design
+  kind: workflow
 ---
 
 # Skill: Schematic Design
@@ -127,3 +131,12 @@ self-check results + `hardware/power-budget.md` update.
   supply voltage / logic levels / operating conditions.
 - Treating your own self-check as a substitute for independent review.
 - Leaving a decoupling/pull-up/protection choice with no cited rationale.
+
+## Reusable tool procedures (ver2)
+
+Read the needed canonical file directly; no manual plugin install is
+required in this repository. These procedures do not replace the gates above.
+
+- [kicad-cli-verification](../../../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md)
+- [kicad-library-parts](../../../plugins/hardware-maker-toolkit/skills/kicad-library-parts/SKILL.md)
+- [spice-circuit-simulation](../../../plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md)

@@ -6,6 +6,13 @@
 組み込み C、範囲を限定したシミュレーターがあります。すべてに共通する単一のビルドコマンドはありません。
 このページは [AGENTS.md](AGENTS.md) の日本語案内です。実行に用いる指示の正本は元のパスのままです。
 
+**ver2:** [生成されたスキル一覧](docs/skills-catalog.ja.md)から必要なスキルを選びます。
+各役割の `metadata.skills` が対応を示します。固有ワークフローは `.github/skills/`、
+汎用手順の正本は `plugins/hardware-maker-toolkit/skills/` に置き、必要なファイルを直接読みます。
+手動インストールや複製は不要です。委任は Hardware Lead のみに限定します。
+レビュアーは読み取り専用で独立所見を返し、権限を持つ担当が判定を変えず記録します。
+frontmatter だけではパスごとの書き込み制限を保証できません。
+
 ## 必要な文脈だけを読む
 
 1. [共通方針](.github/copilot-instructions.md)と対象パスの `.github/instructions/*.instructions.md` を読みます。
@@ -37,6 +44,7 @@
 | 変更範囲 | コマンド |
 |---|---|
 | エージェント・スキルのメタデータ | `python3 tools/check_agent_frontmatter.py` |
+| 生成スキル一覧 | `python3 tools/generate_skills_catalog.py --check` |
 | 実行契約・指示・導入案内 | `PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_*workflow*.py'` |
 | 共通 Python チェック・証拠処理 | `PYTHONPATH=tools python3 -m unittest discover -s tools/tests` |
 | Evidence・Issue・ECO の識別子 | `python3 tools/check_id_uniqueness.py` |
