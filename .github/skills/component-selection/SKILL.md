@@ -1,6 +1,10 @@
 ---
 name: component-selection
-description: Standard procedure for comparing and recommending electronic components from a requirement, comparing at least 3 candidates on datasheet-verified electrical specs, package, lifecycle/EOL risk, availability, reference designs, and development ecosystem. Use this whenever selecting or recommending a part for a hardware design.
+description: "Standard procedure for comparing and recommending electronic components from a requirement, comparing at least 3 candidates on datasheet-verified electrical specs, package, lifecycle/EOL risk, availability, reference designs, and development ecosystem. Use this whenever selecting or recommending a part for a hardware design. 日本語: 部品選定、候補比較。"
+metadata:
+  discipline: electrical
+  phase: selection
+  kind: workflow
 ---
 
 # Skill: Component Selection

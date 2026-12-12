@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hardware-maker-toolkit",
+  "version": "2.0.0",
+  "description": "Reusable electronics, enclosure, firmware and simulation procedures. 電子工作・筐体・基板の検証手順。",
+  "repository": "https://github.com/ktanino10/ai-hardware-engineering-team",
+  "keywords": ["electronics", "kicad", "enclosure", "firmware", "simulation"]
+}

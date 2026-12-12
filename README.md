@@ -8,6 +8,15 @@ hardware design from requirements through independent review, with every
 non-trivial claim grounded in manufacturer datasheets and every major
 decision gated by explicit human approval.
 
+**ver2** separates 17 project workflows from the 13 reusable electronics,
+enclosure, firmware and simulation skills in
+[`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/).
+The [generated skills catalog](docs/skills-catalog.md) classifies all 30 skills
+by discipline and phase and lists their consumers. The 14 role IDs are unchanged.
+In this repository, roles read the canonical plugin skill files directly:
+no manual installation or global configuration is required. Other electronics
+repositories can install the plugin; see [usage and limits](docs/architecture.md#18-ver2-skills-and-plugin).
+
 This is not "have an AI write a plausible-looking circuit." It's a process:
 different agents own different responsibilities so mistakes get caught by a
 *different* reasoning pass than the one that made them, and every decision
@@ -96,6 +105,7 @@ validation/          Reviews, open issues, FMEA, change log (ECO), change
 docs/                Architecture, workflow, evaluation methodology,
                      standard kickoff prompt
 tools/               CI gate parser scripts
+plugins/             Single-source hardware-maker-toolkit reusable skills
 ```
 
 ## Key principles
@@ -133,3 +143,19 @@ actual results, unperformed work and remaining blockers separately.
 Do not install a generic tool stack or rewrite existing configuration just
 to complete an asset checklist. Engineering changes retain independent
 review, source provenance and all named human/physical gates.
+
+## References
+
+The ver2 organization uses [GitHub Docs](https://docs.github.com/en/copilot/reference/custom-agents-configuration),
+[Agent Skills](https://agentskills.io/specification),
+[github/awesome-copilot](https://github.com/github/awesome-copilot),
+[KiCad](https://docs.kicad.org/10.0/en/cli/cli.html),
+[build123d](https://github.com/build123d/build123d),
+[CadQuery](https://github.com/CadQuery/cadquery),
+[FreeCAD](https://wiki.freecad.org/FreeCAD_Scripting_Basics),
+[PlatformIO](https://github.com/platformio/platformio-core),
+[Zephyr](https://github.com/zephyrproject-rtos/zephyr) and
+[MuJoCo](https://github.com/google-deepmind/mujoco).
+The [reference register](docs/architecture.md#182-reference-register) records
+URLs, licenses, verification dates and actual use, including secondary MCP
+evaluations. Popularity is not a safety or compatibility endorsement.

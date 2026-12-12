@@ -1,6 +1,10 @@
 ---
 name: hardware-review
-description: Checklist and failure-analysis procedure for an independent, adversarial hardware review of a schematic — voltage/current/thermal violations, missing decoupling, floating pins, pull-up/down errors, logic voltage mismatch, interface timing, power sequencing, grounding, EMI/EMC. Use this whenever reviewing a circuit design that was not authored by the reviewer.
+description: "Checklist and failure-analysis procedure for an independent, adversarial hardware review of a schematic — voltage/current/thermal violations, missing decoupling, floating pins, pull-up/down errors, logic voltage mismatch, interface timing, power sequencing, grounding, EMI/EMC. Use this whenever reviewing a circuit design that was not authored by the reviewer. 日本語: 回路レビュー、PCBの独立検証。"
+metadata:
+  discipline: electrical
+  phase: review
+  kind: workflow
 ---
 
 # Skill: Hardware Review
@@ -179,3 +183,11 @@ Severity definitions: `docs/architecture.md` §7.1.
   without independently re-running/re-checking them; accepting a
   CAD-tool-default clearance or trace width as automatically adequate
   without checking it against the net's real voltage/current.
+
+## Reusable tool procedures (ver2)
+
+Read the needed canonical file directly; no manual plugin install is
+required in this repository. These procedures do not replace the gates above.
+
+- [pcb-layout-review](../../../plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md)
+- [kicad-cli-verification](../../../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md)

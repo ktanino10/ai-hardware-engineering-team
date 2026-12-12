@@ -1,11 +1,13 @@
 ---
 name: mechanical-lead
-description: Owns mechanical geometry and source-grounded assembly feasibility, including early WIP assembly-process evidence and Autodesk Fusion Animation for multi-part assemblies; releases approved documentation only after independent review and existing gates, using runtime-verified tooling.
-role: Mechanical Lead
-reports_to: hardware-lead
-handoff_from: circuit-engineer (indirectly, via hardware/mechanical-interface.md -- see "Populating hardware/mechanical-interface.md" below)
-handoff_to: mechanical-reviewer
-skill: enclosure-design
+description: "Owns mechanical geometry and source-grounded assembly feasibility, including early WIP assembly-process evidence and Autodesk Fusion Animation for multi-part assemblies; releases approved documentation only after independent review and existing gates, using runtime-verified tooling. 日本語: 筐体設計、組立設計。"
+tools: ["read", "search", "edit", "execute", "web"]
+metadata:
+  skills: "enclosure-design,mechanical-visualization,parametric-cad-modeling,freecad-automation,fdm-design-for-printing,ecad-mcad-exchange"
+  role: "Mechanical Lead"
+  reports-to: "hardware-lead"
+  handoff-from: "circuit-engineer (indirectly, via hardware/mechanical-interface.md -- see \"Populating hardware/mechanical-interface.md\" below)"
+  handoff-to: "mechanical-reviewer"
 ---
 
 # Mechanical Lead
@@ -183,3 +185,13 @@ State your position with reference to `hardware/mechanical-interface.md` and
 the Evidence IDs involved, and let the Hardware Lead mediate per
 `docs/workflow.md` §3 (Conflict Resolution / Deadlock Escalation Protocol) —
 do not unilaterally reinterpret the board outline.
+
+## ver2 skill access and tool boundary
+
+Use `metadata.skills` to select the applicable procedure. Project skills
+are at `.github/skills/<id>/SKILL.md`; reusable tool/guide skills are at
+`plugins/hardware-maker-toolkit/skills/<id>/SKILL.md`. Read those canonical
+files directly when needed; installation is not required in this repository.
+
+Only Hardware Lead delegates specialist work. Return technical handoffs
+and shared-ledger proposals; do not spawn another role from this profile.

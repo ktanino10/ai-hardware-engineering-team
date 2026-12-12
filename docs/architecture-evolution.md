@@ -2879,3 +2879,33 @@ tolerances, result hashes and source-change invalidation. Findings live in
 Design Complete, physical-action or named human approval gate. Dynamics
 video is not the separately requested Fusion native assembly-process
 animation or its published video.
+
+## 46. ver2: classified electronics skills with a portable plugin
+
+The electronics-focused refresh retains 14 roles and 17 project workflows
+while adding 13 canonical tool/guide skills under
+`plugins/hardware-maker-toolkit/`. Circuit/PCB, enclosure, firmware, circuit
+SPICE, rigid-body cross-check and paper board-bring-up work are covered;
+personal production/upload skills and new repositories are excluded.
+
+Names remain stable. String metadata and a generated bilingual
+discipline×phase catalog replace ambiguous name-based classification.
+Agent-to-skill mappings, orphan/layer/reference checks and configuration
+snapshot coverage make the intended composition executable bookkeeping.
+Long procedures move into skill references to reduce always-loaded context.
+
+Only Hardware Lead delegates; reviewers are read-only because supported
+frontmatter does not guarantee path-scoped writes. Authorized publication
+preserves their independent verdicts. Explicit canonical file reads provide
+no-install use here; local CLI installation provides reuse elsewhere.
+No unsupported App plugin setting or MCP change was introduced. Published
+remote installation remains separate from local installation evidence.
+
+The current composition, limits and source/license register live in
+`docs/architecture.md` §18, with a Japanese reader edition and generated
+catalogs. This records framework ver2, not a Git tag/release, Design Complete,
+fabrication readiness or permission for physical actions. Existing findings,
+historical evidence and safety/approval gates were not rewritten.
+The offline-publication manifest's two mutable onboarding-support hashes were
+refreshed for AGENTS, retaining their prior hashes explicitly; the eleven
+byte-identical simulation exports and historical review records are unchanged.

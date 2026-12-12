@@ -6,6 +6,12 @@ GitHub Copilot 上で動く、再利用可能な**マルチエージェント型
 1つの AI がすべてを設計するのではなく、専門エージェントが要件整理から独立レビューまでを分担します。
 重要な技術的主張はメーカーの一次資料に結び付け、主要な意思決定には人間の明示的な承認を必要とします。
 
+**ver2** では、固有ワークフロー17件と、電子工作に再利用する汎用スキル13件を分離しました。
+汎用スキルの正本は [`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/) にあります。
+[自動生成のスキル一覧](docs/skills-catalog.ja.md)で全30件の分野・工程・利用する役割を確認できます。
+14役のIDは変更していません。このリポジトリでは正本を固定パスで読むため手動導入は不要です。
+他の電子工作リポジトリでの導入と制約は[構成ガイド](docs/architecture.ja.md#18-ver2-のスキルとプラグイン)に記載しています。
+
 「もっともらしい回路を AI に書かせる」ことが目的ではありません。設計者とは別のレビュー担当が誤りを探し、
 何を、なぜ、どの根拠で決め、誰が承認したかを後から追跡できる開発プロセスを提供します。
 
@@ -67,6 +73,7 @@ PCB 専用の別レビュアーは作らず、Hardware Reviewer が独立評価�
 | `validation/` | レビュー、未解決課題、FMEA、ECO、変更影響、実機立ち上げ手順 |
 | `docs/` | 構成、開発フロー、実行契約、評価方法、言語別の読者向け説明 |
 | `tools/` | CI と証拠・実行契約のチェック |
+| `plugins/` | 電子工作用 `hardware-maker-toolkit` の汎用スキル正本 |
 | `visualization/` | GitHub Pages の紹介、回路・組立ビューアー、ダッシュボード |
 
 ## 原則
@@ -96,3 +103,19 @@ PCB 専用の別レビュアーは作らず、Hardware Reviewer が独立評価�
 [PR テンプレート](.github/PULL_REQUEST_TEMPLATE.md)を使って、実際の結果と未実施事項・阻害要因を分けて報告します。
 資料の体裁を整えるためだけに不要なツールや設定を導入しません。
 独立レビュー、一次資料との対応、人間の承認、実機操作のゲートは翻訳後も変わりません。
+
+## 参考文献
+
+構成には [GitHub Docs](https://docs.github.com/en/copilot/reference/custom-agents-configuration)、
+[Agent Skills](https://agentskills.io/specification)、
+[github/awesome-copilot](https://github.com/github/awesome-copilot)、
+[KiCad](https://docs.kicad.org/10.0/en/cli/cli.html)、
+[build123d](https://github.com/build123d/build123d)、
+[CadQuery](https://github.com/CadQuery/cadquery)、
+[FreeCAD](https://wiki.freecad.org/FreeCAD_Scripting_Basics)、
+[PlatformIO](https://github.com/platformio/platformio-core)、
+[Zephyr](https://github.com/zephyrproject-rtos/zephyr)、
+[MuJoCo](https://github.com/google-deepmind/mujoco) を参照しました。
+URL・ライセンス・確認日・用途と第三者 MCP の評価は、共通の
+[参照記録](docs/architecture.md#182-reference-register)に集約しています。
+スター数だけで信頼性や安全性、動作を保証しません。

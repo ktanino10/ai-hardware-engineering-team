@@ -60,8 +60,11 @@ python3 tools/agent_workflow.py start /absolute/path/task.json --session coordin
 Only after exit **0** may the coordinator invoke that specialist once using
 the tools actually exposed by its Copilot surface. Retain the returned
 `run_id`. The script reserves work; it does **not** invoke, monitor or stop
-an agent, install hooks, or change App settings. Custom frontmatter such as
-`handoff_to` describes a role, not an executable dependency scheduler.
+an agent, install hooks, or change App settings. String metadata such as
+`metadata.handoff-to` describes a role, not an executable dependency scheduler.
+ver2 includes `plugins/hardware-maker-toolkit/` in the configuration snapshot;
+portable-skill changes invalidate reservations just like project instructions.
+`metadata.skills` selects canonical project/plugin files, not a scheduler.
 
 The guard refuses:
 

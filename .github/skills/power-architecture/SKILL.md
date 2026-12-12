@@ -1,6 +1,10 @@
 ---
 name: power-architecture
-description: Standard procedure for defining a system-level, multi-rail power architecture (topology, physical source, sequencing) across subsystems once complexity exceeds ad hoc tracking, aggregating real per-subsystem current/voltage/thermal data into named architecture options for human decision. Use this whenever a new subsystem's power needs may not fit an existing rail, or when subsystem count/power complexity is judged to exceed what Circuit Engineer can track ad hoc in hardware/power-budget.md alone.
+description: "Standard procedure for defining a system-level, multi-rail power architecture (topology, physical source, sequencing) across subsystems once complexity exceeds ad hoc tracking, aggregating real per-subsystem current/voltage/thermal data into named architecture options for human decision. Use this whenever a new subsystem's power needs may not fit an existing rail, or when subsystem count/power complexity is judged to exceed what Circuit Engineer can track ad hoc in hardware/power-budget.md alone. 日本語: 電源構成、複数レールの予算。"
+metadata:
+  discipline: electrical
+  phase: design
+  kind: workflow
 ---
 
 # Skill: Power Architecture
