@@ -75,8 +75,13 @@
     },
     {
       "path": "docs/language-coverage.json",
-      "bytes": 5974,
-      "sha256": "65b9673b13d71cbdbf5cc729b7e65193f16c6074595a2475b72bb0d9a468bdda",
+      "bytes": 6059,
+      "sha256": "5d534e420d8ff2f5c867922a3dfd95a0a3e72bfe54897bec015a7dc488152b17",
+      "prior_publication_support": {
+        "bytes": 5974,
+        "sha256": "65b9673b13d71cbdbf5cc729b7e65193f16c6074595a2475b72bb0d9a468bdda",
+        "reason": "ver2 classifies the plugin skills and the EN/JA skills catalog; frozen simulation exports and review verdicts unchanged"
+      },
       "disposition": "DERIVED_OFFLINE_PUBLICATION_SUPPORT"
     },
     {
@@ -223,8 +228,8 @@
     },
     {
       "path": "tools/tests/test_rev5_offline_publication.py",
-      "bytes": 15318,
-      "sha256": "bcb2c85414b2b053ec6c4fcf6e6547dadc14dff333960e40fdc981af222997f3",
+      "bytes": 15454,
+      "sha256": "69ea86dcc0e9b846366862bed8686b8852edaa572c977aaebc95ca97caaf2220",
       "prior_publication_support": {
         "bytes": 14271,
         "sha256": "345fbd3c4da009104d262e770d2b2ac52574c2aeaebd0fb8feed037cbd3c506b",

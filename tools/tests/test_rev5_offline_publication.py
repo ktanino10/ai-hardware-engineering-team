@@ -97,6 +97,8 @@ class OfflinePublicationTests(unittest.TestCase):
         published = {
             "AGENTS.ja.md": (4210, "029c06131e707883ab7ed48fe8bcec497932269cb0f588a04586a67133c62fcf"),
             "AGENTS.md": (3761, "9e10d828adb2a61c0ad42d40af050c0960b0341bce373a13133079bd1775a60f"),
+            "docs/language-coverage.json": (
+                5974, "65b9673b13d71cbdbf5cc729b7e65193f16c6074595a2475b72bb0d9a468bdda"),
             "tools/tests/test_rev5_offline_publication.py": (
                 14271, "345fbd3c4da009104d262e770d2b2ac52574c2aeaebd0fb8feed037cbd3c506b"),
         }
