@@ -211,10 +211,9 @@ def check_skills() -> list[str]:
     return violations
 
 
-PROJECT_DIRS = (
-    ".github", "bom", "datasheets", "docs", "firmware", "hardware",
-    "requirements", "simulation", "tools", "validation", "visualization",
-)
+PROJECT_DIRS = (".github", "bom", "datasheets", "docs", "requirements", "tools", "validation", "visualization")
+DISCIPLINE_DIRS = ("firmware", "hardware", "simulation")
+ROOT_PATHS = (*PROJECT_DIRS, *DISCIPLINE_DIRS, "plugins", "AGENTS.md", "AGENTS.ja.md")
 URL = re.compile(r"""(?:https?|ftp)://[^\s<>"'`\]]+""", re.IGNORECASE)
 LINK = re.compile(
     r"(?:\[[^\]\n]*\]\(\s*|^ {0,3}\[([^\]\n]+)\]:\s*)"
@@ -231,13 +230,13 @@ def _project_terms(roles: list[str], workflows: list[str]) -> re.Pattern:
     terms.extend("`" + re.escape(name).replace(r"\-", r"[ \t]+") + "`" for name in workflows)
     names = "|".join(terms)
     directories = "|".join(map(re.escape, PROJECT_DIRS))
+    disciplines = "|".join(DISCIPLINE_DIRS)
     return re.compile(
-        r"(?<![a-z0-9_])(?:\.github/|agents(?:\.ja)?\.md\b|evidence[ _-]+ids?\b"
+        rf"(?<![\w-])(?:(?:{directories})/|agents(?:\.ja)?\.md\b|evidence[ _-]+ids?\b"
         r"|(?:REQ|ISS|MISS|ECO|DS)(?:-[a-z0-9]+)*-\d+\b|SIM-R\d+[a-z]*\b"
-        # Require a directory, a path-like suffix or a quoted path, not
-        # an ordinary pair of words such as "firmware/debug".
-        rf"|(?:{directories})/(?=$|[\s`'\"<>)]|[\w-]+[./`'\"]))"
-        + (rf"|(?<![a-z0-9_-])(?:{names})(?![a-z0-9_-])" if names else ""),
+        # Bare word pairs like "firmware/debug" are not necessarily paths.
+        rf"|(?:{disciplines})/(?=$|[^\w-]|[\w-]+(?:/|\.\w|[`'\"])))"
+        + (rf"|(?<![\w-])(?:{names})(?![\w-])" if names else ""),
         re.IGNORECASE | re.MULTILINE | re.ASCII,
     )
 
@@ -246,8 +245,8 @@ def _literal_path(value: str) -> bool:
     if re.search(r"[\s<>{}*?$|]|\.\.\.|://", value):
         return False
     return (value.startswith(("./", "../", "references/", "scripts/", "assets/"))
-            or ("/" in value and value.partition("/")[0] in (*PROJECT_DIRS, "plugins"))
-            or value.endswith(".md"))
+            or ("/" in value and value.partition("/")[0] in ROOT_PATHS)
+            or value.partition("#")[0].endswith(".md"))
 
 
 def _check_links(path: pathlib.Path, text: str, portable: bool) -> list[str]:
@@ -266,10 +265,11 @@ def _check_links(path: pathlib.Path, text: str, portable: bool) -> list[str]:
 
     # Markdown links are file-relative. Project instructions also quote
     # canonical repository-relative paths in inline code.
-    for value in re.findall(r"(?<!\[)`([^`\n]+)`", text):
-        if not _literal_path(value):
+    for span in re.finditer(r"`([^`\n]+)`", text):
+        value = span.group(1)
+        if text.startswith(("](", "]["), span.end()) or not _literal_path(value):
             continue
-        rooted = value.partition("/")[0] in (*PROJECT_DIRS, "plugins", "AGENTS.md", "AGENTS.ja.md")
+        rooted = value.partition("/")[0].partition("#")[0] in ROOT_PATHS
         targets.add((value, REPO_ROOT if rooted and not portable else path.parent))
     for target, base in sorted(targets):
         if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", target, re.IGNORECASE):
@@ -293,6 +293,7 @@ def check_references() -> list[str]:
     known = {p.parent.name for p in paths}
     referenced = set()
     agents = sorted(AGENTS_DIR.glob("*.agent.md"))
+    roles = {p.name.removesuffix(".agent.md") for p in agents}
     for path in agents:
         try:
             data = _read_frontmatter(path) or {}
@@ -301,6 +302,11 @@ def check_references() -> list[str]:
         metadata = data.get("metadata")
         if not isinstance(metadata, dict) or not isinstance(metadata.get("skills"), str):
             continue
+        display = metadata.get("role")
+        if isinstance(display, str):
+            words = display.partition("/")[0].split()
+            if len(words) > 1:
+                roles.add("-".join(words).lower())
         for name in (v.strip() for v in metadata["skills"].split(",")):
             if name not in known:
                 violations.append(f"{path.relative_to(REPO_ROOT)}: undefined skill: {name}")
@@ -308,7 +314,7 @@ def check_references() -> list[str]:
     for name in sorted(known - referenced):
         violations.append(f"orphan skill has no agent consumer: {name}")
     forbidden = _project_terms(
-        [p.name.removesuffix(".agent.md") for p in agents],
+        sorted(roles),
         [p.parent.name for p in paths if p.is_relative_to(SKILLS_DIR)],
     )
     for path in [*agents, *sorted(SKILLS_DIR.rglob("*")), *sorted(PLUGIN_DIR.rglob("*"))]:

@@ -118,11 +118,20 @@ metadata:
 
     def test_project_paths_and_record_namespaces_are_not_portable(self):
         for token in (".github/agents", "firmware/board/main.c", "simulation/", "bom/items.csv",
-                      "tools/build.py", "AGENTS.ja.md", "REQ-405", "ISS-001", "MISS-034",
+                      "tools/build.py", "tools/verify", "firmware/,", "AGENTS.ja.md",
+                      "REQ-405", "ISS-001", "MISS-034",
                       "ECO-007", "DS-IC-001", "SIM-R2a-001", "Evidence IDs", "REQ-004を参照"):
             with self.subTest(token=token):
                 self.skill("portable-check", "tool", f"Read {token}")
                 self.assertIn("project-specific", "\n".join(lint.check_references()))
+
+    def test_role_display_name_is_detected_without_banning_generic_job_words(self):
+        path = self.agent(role="hardware-lead")
+        path.write_text(path.read_text().replace("metadata:", "metadata:\n  role: Hardware Engineering Lead / Orchestrator"))
+        self.skill("portable-check", "tool", "Ask Hardware Engineering Lead.")
+        self.assertIn("project-specific", "\n".join(lint.check_references()))
+        self.skill("portable-check", "tool", "The lead and reviewer check hardware/software.")
+        self.assertEqual(lint.check_references(), [])
 
     def test_external_urls_examples_and_generic_language_are_portable(self):
         self.skill("pcb-layout", "workflow")
@@ -154,6 +163,8 @@ See `https://example.org/firmware/bom/AGENTS.md`.
                 self.assertIn("hardware-reviewer.agent.md: missing reference", errors)
         self.agent(body="See [procedure][missing].")
         self.assertIn("undefined reference label", "\n".join(lint.check_references()))
+        self.agent(body="See [`guide.md`](../skills/local-workflow/SKILL.md), then `tools/gone.py`.")
+        self.assertIn("missing reference: tools/gone.py", "\n".join(lint.check_references()))
         self.agent(body="Read `.github/skills/local-workflow/SKILL.md` and `docs/<board>.md`.")
         self.file(".github/skills/local-workflow/references/use case.md", "# Use")
         self.skill("local-workflow", "workflow", """
