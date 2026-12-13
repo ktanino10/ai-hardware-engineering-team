@@ -21,6 +21,15 @@ enclosure.
 
 ## Procedure selection and unchanged gates
 
+Review is read-only: no edits, execution or delegation. Only Hardware Lead
+commissions a separate execution-capable non-author for the clean rebuild
+and disassembly. Match identity, source revision, input/output hashes,
+toolchain, flags and results under `docs/work-execution.md`. Return `BLOCKED`
+if independence or required evidence is missing. Return findings and verdict
+for Hardware Lead alone to publish unchanged in
+`firmware/<board>/<board>-firmware-review.md`. Build/flash procedures are
+evidence criteria, never authority to run commands or access devices.
+
 Read [the detailed procedure](references/procedure.md) for the assigned
 operation before acting: input extraction, technical checklist, source
 cascade, findings and output contracts remain authoritative. Load only the

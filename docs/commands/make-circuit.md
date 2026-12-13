@@ -33,9 +33,9 @@ Rules:
   stop_when. A refusal means no dispatch; do not rename the task to bypass it.
 - Do not perform detailed circuit design yourself; delegate to the
   Component Engineer, Circuit Engineer, and Hardware Reviewer custom agents
-  (.github/agents/*.agent.md) — invoke them natively where supported, or via
-  the task tool passing each the relevant .github/agents/*.agent.md +
-  .github/skills/*/SKILL.md content explicitly.
+  (.github/agents/*.agent.md). Prefer native profiles. Use an alternative
+  only if it preserves their tool limits and independence; otherwise BLOCKED.
+  Read the needed canonical skills from metadata.skills.
 - Never guess a component spec. Cite Evidence IDs (datasheets/evidence-log.md)
   for every non-trivial numeric claim. Mark anything unconfirmed as UNKNOWN
   and escalate to me rather than guessing.
@@ -45,8 +45,14 @@ Rules:
 - Resolve upstream interface/source decisions before polishing affected
   downstream evidence. Re-review changed and affected scope after an actual
   fix; an unchanged open finding is not a reason to replay the same review.
-- Specialists return shared-ledger proposals; Hardware Lead alone serializes
-  canonical publication, without altering independent verdicts.
+- Only Hardware Lead assigns independent rechecks, each as a separate
+  reserved task for a qualified execution-capable non-author. Freeze results
+  for a distinct read-only reviewer to compare runner identity, revisions,
+  input/output hashes, conditions and results. No reviewer edits, execution
+  or delegation. Missing independence or required evidence means BLOCKED;
+  do not substitute an author or Lead run. Capture the response verbatim.
+- Hardware Lead alone reserves serial publication of shared ledgers and
+  discipline reports, preserving independent findings and verdicts unchanged.
 - Stop and ask me for explicit approval at every Human-in-the-loop gate in
   docs/architecture.md section 10 (architecture decisions, key component
   decisions, missing datasheet, safety-critical changes, major BOM changes,

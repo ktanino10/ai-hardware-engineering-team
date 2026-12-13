@@ -36,6 +36,51 @@ class WorkflowInstructionTests(unittest.TestCase):
         self.assertIn("firmware/<board>/<board>-firmware-review.md", text)
         self.assertIn("first", text.lower())
 
+    def test_review_entrypoints_require_read_only_evidence_handoffs(self):
+        for discipline in ("hardware", "mechanical", "firmware", "simulation"):
+            profile = ROOT / f".github/agents/{discipline}-reviewer.agent.md"
+            skill = ROOT / f".github/skills/{discipline}-review"
+            with self.subTest(discipline=discipline):
+                data = yaml.safe_load(profile.read_text(encoding="utf-8").split("---", 2)[1])
+                self.assertLessEqual(set(data["tools"]), {"read", "search", "web"})
+            for path in (profile, skill / "SKILL.md"):
+                with self.subTest(path=path):
+                    text = path.read_text(encoding="utf-8")
+                    self.assertIn("docs/work-execution.md", text)
+                    self.assertIn("BLOCKED", text)
+                    self.assertIn("Hardware Lead", text)
+                    self.assertIn("read-only", text)
+
+    def test_active_review_procedures_do_not_require_reviewer_execution_or_writes(self):
+        stale = re.compile(
+            r"independently re-?run DRC yourself|independently rebuild the firmware|"
+            r"run the manifest checker|run it yourself|independently re-render/re-measure|"
+            r"re-run representative trajectories|run tests plus representative|decode/play the video|"
+            r"record every finding in|save the cycle report|store `simulation/reviews/",
+            re.IGNORECASE,
+        )
+        paths = [*(ROOT / ".github/agents").glob("*-reviewer.agent.md"),
+                 *(ROOT / ".github/skills").glob("*-review/**/*.md"),
+                 ROOT / ".github/prompts/independent-review.prompt.md"]
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertIsNone(stale.search(" ".join(path.read_text(encoding="utf-8").split())))
+
+    def test_kicad_instructions_match_profile_grants(self):
+        for path in (ROOT / ".github/agents").glob("*.agent.md"):
+            data, body = path.read_text(encoding="utf-8").split("---", 2)[1:]
+            profile = yaml.safe_load(data)
+            for name in profile["metadata"]["skills"].split(","):
+                skill = ROOT / ".github/skills" / name.strip()
+                for part in skill.rglob("*.md"):
+                    body += "\n" + part.read_text(encoding="utf-8")
+            with self.subTest(role=profile["name"]):
+                grants = {t for t in profile["tools"] if t.startswith("kicad/")}
+                self.assertEqual(set(re.findall(r"`(kicad/[\w*]+)`", body)), grants)
+                self.assertNotRegex(body, r"`(?:run_drc_check|extract_project_netlist|validate_project|"
+                                          r"generate_(?:pcb|project)_thumbnail|analyze_bom|"
+                                          r"extract_schematic_netlist|identify_circuit_patterns)`")
+
     def test_dispatch_entrypoints_use_the_same_execution_contract(self):
         paths = (
             "AGENTS.md",

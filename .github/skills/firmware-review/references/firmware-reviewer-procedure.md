@@ -44,9 +44,9 @@
    (`.github/agents/firmware-engineer.agent.md` "Out of scope").
 9. **Tooling-honesty compliance** — no claim of "tested," "verified on
    hardware," or "flashed" without a real, disclosed toolchain/hardware
-   basis; where a toolchain is available, independently rebuilding and
-   inspecting the actual compiled output is meaningfully stronger evidence
-   than reading the source alone (see Independence mandate).
+   basis. Inspect the independent non-author runner's clean build and
+   disassembly evidence. Missing required evidence means `BLOCKED` under
+   `docs/work-execution.md`, not permission to run a build yourself.
 10. **Evidence traceability** — every register-level numeric claim cites an
     Evidence ID or is explicitly marked `UNKNOWN` with an escalation, never
     silently asserted.
@@ -100,8 +100,8 @@ notes" below rather than silently dropping it.
   `docs/architecture.md` §7.1 (the same definitions Hardware Reviewer and
   Mechanical Reviewer use — reused, not redefined)
 
-Record every finding in a new, per-board firmware review document,
-`firmware/<board>/<board>-firmware-review.md` (a new file convention
+Return every finding and the exact verdict to Hardware Lead for unchanged
+publication in `firmware/<board>/<board>-firmware-review.md` (a file convention
 mirroring `validation/design-review.md`'s per-cycle report shape) —
 **deliberately not** `validation/open-issues.md`. This is disclosed, not
 silent: `validation/open-issues.md`'s CI gate
@@ -112,11 +112,8 @@ but wrong for Firmware findings, which do not block PCB fabrication or the
 Design Complete Gate (`docs/architecture.md` §14, `docs/workflow.md` Phase
 11) — the same coupling risk `docs/architecture-evolution.md` §32 already
 identified and deliberately did not solve while no Firmware Reviewer role
-existed. No `<board>-firmware-review.md` template is created by this
-framework-introduction change; the first real one is populated once a real
-review cycle needs it, the same disclosed choice
-`.github/agents/manufacturing-engineer.agent.md` made for its own
-per-part output file.
+existed. Preserve each previous cycle and return a distinct entry for the
+current frozen handoff.
 
 ## Foresight notes (optional)
 
@@ -131,4 +128,3 @@ adding, not that this step was skipped. It is never a substitute for
 filing a real finding (full Issue/Rationale/Datasheet Source/Failure
 Mechanism/Affected Component/Recommended Fix/Severity) once something is
 concrete enough to be one.
-

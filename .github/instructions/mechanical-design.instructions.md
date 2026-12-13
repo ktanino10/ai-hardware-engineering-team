@@ -51,7 +51,10 @@ applyTo: 'hardware/mechanical/**,hardware/mechanical-interface.md,visualization/
   `validation/change-impact-matrix.md` entry (its existing "Mechanical" row)
   before human approval, same rule as `hardware/**`/`bom/**`
   (`.github/instructions/hardware-design.instructions.md`).
-- Mechanical Reviewer findings are recorded in the same
+- Hardware Lead assigns independent checker, measurement and playback work
+  to a separate qualified non-author. Mechanical Reviewer only assesses the
+  frozen evidence. Hardware Lead publishes the unchanged report linked as
+  `independent_review` and records the findings in the same
   `validation/open-issues.md` backlog Hardware Reviewer uses, tagged
   `Source: mechanical-reviewer` — do not create a separate backlog file.
 - Do not finalize a mechanical design past a Mechanical Reviewer verdict with

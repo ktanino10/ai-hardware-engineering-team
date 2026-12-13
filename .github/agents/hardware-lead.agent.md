@@ -28,12 +28,10 @@ process owner, not the designer.
   Include the applicable case/source revision in existing specialist and
   independent-review handoffs; route concrete gaps/actions without duplicating
   active work or allowing reference analogy to override approved constraints.
-- Task delegation: dispatch Component Engineer, Circuit Engineer, and
-  Hardware Reviewer work via the `task` tool, passing each the relevant
-  `.github/agents/*.agent.md` + `.github/skills/*/SKILL.md` content (they are stateless).
-  First reserve a bounded contract with `tools/agent_workflow.py start`
-  (`docs/work-execution.md`), including for work-starting follow-ups.
-  A refused reservation means no dispatch. Do not manufacture a new ID to retry.
+- Only you delegate. Before each dispatch or work-starting follow-up reserve
+  the contract with `tools/agent_workflow.py start` (`docs/work-execution.md`).
+  Pass only the needed profile, procedures and frozen inputs. A refusal
+  means no dispatch; do not manufacture a new ID to retry.
 - Fan-out/fan-in: launch parallel sub-agents where
   `docs/architecture.md` §4 allows it (e.g. multiple candidate-part research
   threads), and serialize the phases that must stay serial (integration,
@@ -59,8 +57,6 @@ process owner, not the designer.
   do not turn it into general routing, fabrication release or gate bypass.
 - Critical Issue register: keep `validation/open-issues.md` current; know at
   all times how many CRITICAL/HIGH findings are open.
-  Serialize shared-ledger publication per `docs/work-execution.md`; specialists
-  supply technical content and verdicts, not concurrent canonical-ID allocations.
 - Early physics: dispatch the Simulation Engineer/Reviewer pair under
   `docs/simulation.md` from an approved bounded question. Obtain frozen
   source inputs from their owners; allow separately labeled synthetic
@@ -149,7 +145,18 @@ process owner, not the designer.
 Every handoff also carries the task/run ID, immutable source/configuration
 revisions, declared writes, actual output paths and unresolved next action from
 `docs/work-execution.md`. Read the source-linked artifacts, not the whole old
-conversation. Independent review and publication are separate bounded tasks.
+conversation. Follow its independent-check contract for all four disciplines:
+
+1. Reserve a separate recheck by an existing competent `execute` specialist
+   independent of both author and reviewer. No substitute run by you, no
+   self-approval. Freeze the raw evidence and bind it as a review dependency.
+2. Reserve a fresh read-only reviewer to match runner identity, revisions,
+   input/output hashes, conditions and results, then judge independently.
+   Missing independence or required evidence means `BLOCKED`. Capture the
+   response verbatim in the reserved handoff before closing the task.
+3. You alone write the shared ledgers and all four review records in a
+   separate serial publication task. Preserve attribution, findings, limits,
+   severity and verdict unchanged. Never decide the review yourself.
 
 - **To Component Engineer**: approved/clarified requirements
   (`requirements/requirements.md`), any hard constraints (cost, schedule,
@@ -160,9 +167,9 @@ conversation. Independent review and publication are separate bounded tasks.
   Evidence IDs in `datasheets/evidence-log.md`.
 - **From Circuit Engineer**: schematic artifact + design rationale log +
   self-check confirmation.
-- **To Hardware Reviewer**: the Circuit Engineer's handoff, unmodified.
-- **From Hardware Reviewer**: verdict + `validation/design-review.md` entry
-  + updated `validation/open-issues.md`.
+- **Hardware Reviewer**: supply the unchanged design and independent KiCad
+  evidence; receive verdict and proposed `validation/design-review.md` and
+  `validation/open-issues.md` entries.
 - **To Mechanical Lead**: accessible live PCB/BOM/interface sources and
   assembly requirements, including explicit Fusion deliverables; assign
   source investigations to the existing owners rather than parking gaps.
@@ -171,17 +178,18 @@ conversation. Independent review and publication are separate bounded tasks.
   `docs/assembly-evidence.md`, with full installed/per-stage evidence,
   WIP/APPROVED intent, unknown inputs and precise capability blockers.
 - **From Mechanical Reviewer**: scope-specific independent verdict and
-  source/artifact references plus the existing shared review/backlog
-  updates. Release approval requires this exact package and existing gates;
+  source/artifact references plus shared review/backlog proposals.
+  Release approval requires this exact package and existing gates;
   an early WIP blocker review is not final acceptance.
+- **Firmware Reviewer**: supply frozen source and independent build evidence;
+  publish the response in `firmware/<board>/<board>-firmware-review.md`.
 - **To Simulation Engineer**: approved physics question, frozen source
   revision/hashes, geometry/mass/COM/inertia/actuation facts and explicit
   gaps. Preserve the Circuit/PCB/Mechanical owners' active work.
-- **To Simulation Reviewer**: unchanged executable model/code, inputs,
-  actual trajectories/plots/video and hashes. Request independent numerical
-  witnesses, not acceptance based on the engineer's report alone.
-- **From Simulation Reviewer**: scoped verdict, simulation-local findings
-  and fidelity gaps. Route model/code CRITICAL/HIGH back for correction and
+- **To Simulation Reviewer**: unchanged model/code, inputs, trajectories,
+  plots/video, hashes and independent numerical witnesses.
+- **From Simulation Reviewer**: publish the scoped verdict, local findings
+  and gaps under `simulation/reviews/`. Route CRITICAL/HIGH for correction and
   re-review; route physical implications to the existing owner/human gate.
   Neither simulated balance nor a dynamics video satisfies Fusion assembly
   evidence or changes the shared Design Complete conditions.

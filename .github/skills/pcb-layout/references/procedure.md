@@ -105,9 +105,8 @@ schematic is still iterating.
    than point-to-point traces for those nets.
 6. **Run DRC to closure.** Iterate until genuinely clean, or disclose
    precisely what remains open and why — never round an incomplete result
-   up to "clean." Track results over time (this project's own DRC-history
-   tooling, where available) so a later session can see the trend, not
-   just the latest snapshot.
+   up to "clean." Keep revision-linked native CLI reports for comparison.
+   Do not invoke MCP or update its history; see `docs/architecture.md` §5.2.
 7. **Generate the fabrication-package inputs**: a flat BOM (reference
    designator, manufacturer part number, footprint, quantity for one
    build, unit price) — pull already-approved parts' MPNs/pricing forward
@@ -116,9 +115,9 @@ schematic is still iterating.
    there, flagging any part you cannot pin to a real orderable SKU as an
    explicit open item, never a silent placeholder — and a visual layout
    snapshot for the human/reviewer.
-8. **Hand off to the Hardware Reviewer for independent review** — never
-   self-declare "ready to fabricate." Report the actual verdict (including
-   CONDITIONAL) to the Hardware Lead/human plainly.
+8. **Hand off to Hardware Lead** for a separate non-author recheck and
+   read-only Hardware Reviewer judgment. Never self-declare "ready to
+   fabricate." Preserve the actual verdict, including CONDITIONAL.
 
 ## Output
 
@@ -129,8 +128,8 @@ This is not a completed layout or permission to fabricate.
 
 For full layout: the completed `.kicad_pcb` (footprints placed, nets routed, stack-up
 defined), a DRC report/history entry, a flat order-ready BOM, a visual
-snapshot attached to `validation/design-review.md` per this project's
-existing convention, and a handoff to the Hardware Reviewer for independent
+snapshot for Hardware Lead to link in `validation/design-review.md`, and
+a handoff through Hardware Lead for independent
 PCB-layout review before any fabrication-readiness claim.
 
 ## Foundational Change Cascade Checklist (revising an existing layout, not a first-time board)

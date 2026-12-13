@@ -112,8 +112,13 @@ plugins/             Single-source hardware-maker-toolkit reusable skills
 
 - **Source of Truth**: never guess a spec. Every number traces to a
   manufacturer datasheet (Evidence ID), or is marked `UNKNOWN`.
-- **Independent review**: the Hardware Reviewer did not design the circuit
-  and actively tries to break it.
+- **Independent review**: only Hardware Lead assigns a separate qualified
+  non-author to run checks. The four reviewers have read/search/web only.
+  They compare frozen evidence and return an independent judgment, or
+  `BLOCKED` if evidence or independence is missing. Hardware Lead alone
+  publishes their findings and verdicts unchanged in the shared and
+  discipline records. See the [execution contract](docs/work-execution.md)
+  and [KiCad read limits](docs/architecture.md#52-kicad-mcp-tools).
 - **No fake completion**: a design cannot be marked complete with an
   unresolved CRITICAL finding — enforced by both process and CI
   (`.github/workflows/hardware-gate.yml`).

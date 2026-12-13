@@ -22,6 +22,15 @@ The phase loop-backs below describe engineering dependencies, not permission
 to rerun unchanged blocked inputs indefinitely. Task `DONE`/`BLOCKED` is
 separate from Design Complete, independent acceptance and physical permission.
 
+Only Hardware Lead commissions an execution-capable non-author for independent
+checks. Reserve that task, a fresh read-only review and serial publication
+separately. The reviewer checks runner identity, revisions, input/output
+hashes, conditions and raw results; no editing, execution or delegation.
+Return `BLOCKED` if required evidence or independence is missing. Hardware
+Lead alone records the response unchanged in the shared or discipline records.
+The diagrams show dependencies, not permission to bypass
+[this contract](work-execution.md#independent-checks-and-read-only-review).
+
 ## 1. Phase Sequence
 
 ```mermaid
@@ -131,6 +140,8 @@ existing Design Complete / independent review / named human approval path.
   update `hardware/power-budget.md`, then integrate serially. When Power
   Engineer is engaged, "fix rails" means implementing its approved
   architecture (Phase 12), not deciding the rail topology from scratch.
+  For KiCad, confirm connections from same-input native results. MCP is
+  advisory only; hold unresolved mismatches (architecture.md §5.2).
 - **Exit criteria**: schematic artifact + design rationale log + self-check
   against the Hardware Reviewer's checklist completed, handed off.
 - **Parallel-safe?** Sub-blocks: yes, after interfaces are fixed. Integration:
@@ -177,7 +188,8 @@ existing Design Complete / independent review / named human approval path.
   witnesses; produce timestamp-linked plots and playable computed video.
 - **Exit criteria**: executable model/runner, source/assumption/UNKNOWN
   record, actual state/plot/video evidence and source/model/output hashes,
-  plus an independent scoped verdict and unresolved fidelity gaps.
+  plus a scoped verdict on independent reruns and decoded-frame evidence
+  and a list of unresolved fidelity gaps.
 - **Loop-back**: model/code CRITICAL/HIGH findings return to Simulation
   Engineer, followed by independent re-review. Changed sources invalidate
   affected conclusions; preserve old evidence and regenerate a new version.
@@ -196,12 +208,11 @@ existing Design Complete / independent review / named human approval path.
   run in parallel against the same handoff. Uses
   `.github/skills/hardware-review/SKILL.md`.
 - **Entry criteria**: Circuit Engineer handoff received.
-- **Activities**: run the full adversarial checklist (architecture.md §7.1);
-  where a KiCad project exists, cross-check with `extract_schematic_netlist`
-  / `identify_circuit_patterns` / `run_drc_check` (architecture.md §5.2);
-  classify findings CRITICAL/HIGH/MEDIUM/LOW with Evidence IDs; record in
-  `validation/design-review.md` (this cycle's report) and
-  `validation/open-issues.md` (living backlog).
+- **Activities**: assess the full adversarial checklist (architecture.md §7.1).
+  For KiCad, compare the actual design with an independent native netlist,
+  ERC and, for a PCB, fresh DRC report (architecture.md §5.2). Return
+  CRITICAL/HIGH/MEDIUM/LOW findings with Evidence IDs for Hardware Lead
+  to publish in `validation/design-review.md` and `validation/open-issues.md`.
 - **Exit criteria**: a single consolidated verdict — PASS / FAIL /
   CONDITIONAL.
 - **Loop-back rule**: any CRITICAL or HIGH → back to Phase 4, then re-review
@@ -253,9 +264,9 @@ multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
   Phase 7 need not have passed. Mark assumptions/UNKNOWNs and re-enter this
   phase when upstream geometry changes.
 - **Activities**: Mechanical Lead populates `hardware/mechanical-interface.md`
-  from the existing KiCad project (via the same read-only tools documented in
-  architecture.md §5.2) or from Circuit-Engineer-/human-supplied facts if no
-  KiCad project exists yet. Every field is marked `CONFIRMED` / `ASSUMPTION` /
+  from frozen board files and source-linked Circuit/PCB/human inputs, never
+  a project listing alone (architecture.md §5.2).
+  Every field is marked `CONFIRMED` / `ASSUMPTION` /
   `ESTIMATE` / `UNKNOWN` (`.github/instructions/mechanical-design.instructions.md`).
   Include populated/mated electronics, all required boards/sensors/drivers/
   power interfaces, mounting/insulation and retained connector/harness
@@ -302,15 +313,16 @@ multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
 - **Owner**: Mechanical Reviewer. Uses `.github/skills/mechanical-review/SKILL.md`.
 - **Entry criteria**: Mechanical Lead handoff received, including incomplete
   WIP evidence when reviewing blockers early rather than claiming readiness.
-- **Activities**: run the full adversarial mechanical checklist
+- **Activities**: assess the full adversarial mechanical checklist
   (`.github/agents/mechanical-reviewer.agent.md`); classify findings
   CRITICAL/HIGH/MEDIUM/LOW with the same taxonomy Hardware Reviewer uses
-  (architecture.md §7.1); record in `validation/design-review.md` (a new
-  dated instance) and `validation/open-issues.md` (`Source=mechanical-reviewer`
+  (architecture.md §7.1); return proposals for Hardware Lead to publish in
+  `validation/design-review.md` and `validation/open-issues.md` (`Source=mechanical-reviewer`
   — the same living backlog Hardware Reviewer uses, so it feeds the same
-  Design Complete Gate). Inspect the revision manifest and full installed/
-  per-stage evidence; independently inspect native storyboards and published
-  video when accepting the requested Fusion package. Animation is not
+  Design Complete Gate). Inspect the revision manifest, independent checker
+  reports, remeasurements and full installed/per-stage evidence. For Fusion
+  acceptance inspect native storyboards, published video and independent
+  evidence of reopen and playback. Animation is not
   collision/continuous-path, support-removal, strength or safety proof.
 - **Exit criteria**: a single consolidated verdict — PASS / FAIL / CONDITIONAL,
   naming early WIP blocker scope or final evidence acceptance and the exact
@@ -345,9 +357,10 @@ evolution — `docs/architecture-evolution.md` §32)*
   (Evidence-ID-cited, mirroring the schematic's own style) + self-check
   results + tooling/compile-status disclosure handed off to the Hardware
   Lead. This completes the implementation task, not independent acceptance.
-- **Review exit criteria**: Hardware Lead obtains a separate Firmware
-  Reviewer verdict against the frozen source/build handoff. Findings stay
-  in `firmware/<board>/<board>-firmware-review.md`; CRITICAL/HIGH corrections
+- **Review exit criteria**: Hardware Lead commissions a separate non-author
+  rebuild and disassembly, obtains Firmware Reviewer's judgment on the
+  frozen source and independent outputs, and records it unchanged in
+  `firmware/<board>/<board>-firmware-review.md`. CRITICAL/HIGH corrections
   return to Firmware Engineer and then to affected-scope independent review.
   A blocked review is reported as blocked, not replaced with self-review.
 - **Loop-back rule**: if the schematic's pin/interface facts change after
@@ -461,7 +474,7 @@ severity.
 Three layers, used together — see architecture.md §3 for the invocation model:
 
 - **File-based (durable, git-tracked, the actual Source of Truth)**:
-  `requirements/`, `bom/`, `hardware/`, `validation/`, `simulation/`, `docs/`. This is what
+  `requirements/`, `bom/`, `hardware/`, `firmware/`, `validation/`, `simulation/`, `docs/`. This is what
   survives across sessions and is what a human audits. Every phase's real
   exit criteria is a file being in a specific state, not a chat message.
 - **Repository-local execution state**: `tools/agent_workflow.py` records
@@ -477,8 +490,9 @@ Three layers, used together — see architecture.md §3 for the invocation model
   `component-comparison-consolidate` (depends on all three) →
   `circuit-design-power` / `circuit-design-mcu-periphery` /
   `circuit-design-sensor-if` (parallel, after interfaces fixed) →
-  `circuit-integrate` (depends on all three) → `independent-review`
-  (review + rubber-duck, parallel) → conditional `circuit-rework` or
+  `circuit-integrate` (depends on all three) → `independent-recheck`
+  → `independent-review` (review + rubber-duck, parallel) → `publish-review`
+  → conditional `circuit-rework` or
   `design-complete-gate`. This layer is not the cross-session execution
   authority and is not where engineering evidence or human decisions live.
   Check the persistent execution record before starting any planned item;
@@ -487,7 +501,8 @@ Three layers, used together — see architecture.md §3 for the invocation model
 Once physical interfaces are identified, the same chain extends (Phase 1,
 Mechanical — §2 Phase 8-10 above): `circuit-integrate` → (fork)
 `mechanical-interface-extract` → `mechanical-design` →
-`wip-assembly-evidence` → `independent-mechanical-review` →
+`wip-assembly-evidence` → `mechanical-recheck` → `independent-mechanical-review`
+→ `publish-mechanical-review` →
 conditional `mechanical-rework` or
 `design-complete-gate` — the *same* `design-complete-gate` todo both chains
 converge on, matching the single shared `validation/open-issues.md` backlog
@@ -496,7 +511,8 @@ converge on, matching the single shared `validation/open-issues.md` backlog
 not a dependency on Design Complete or on general routing. Once pin/interface
 allocation is fixed, a third fork
 (Phase 2, Firmware — §2 Phase 11 above) can run independently:
-`circuit-integrate` → (fork) `firmware-bringup` → `independent-firmware-review`
+`circuit-integrate` → (fork) `firmware-bringup` → `firmware-recheck` →
+`independent-firmware-review` → `publish-firmware-review`
 — this branch does **not**
 converge on `design-complete-gate` (§2 Phase 11's own note on why), so it
 has no todo dependency on the other two chains' gate step. When Power
@@ -847,6 +863,11 @@ is deliberately preserved rather than tidied away:
 **Resolution convention, empirically grounded (judgment still applies —
 this is not a rigid rule):**
 
+The commands and publication actions below are for authorized operators,
+not reviewer permissions. Read-only reviewers inspect the supplied complete
+diff and decision evidence and report gaps to Hardware Lead; they never
+run commands, change a record or merge a change.
+
 1. **Read the whole changed line on single-line records.** For a diff
    touching `validation/open-issues.md` or `validation/change-log.md`,
    read the full before/after of each changed row — `git diff -U0 --
@@ -891,9 +912,6 @@ ahead of demonstrated need.
 ## 5. How to Start a New Design Cycle
 
 Use `docs/commands/make-circuit.md` for the copy-pasteable kickoff prompt.
-Mechanical Lead / Mechanical Reviewer, Firmware Engineer, and Power Engineer
-all follow the same invocation model as the 4 Electronics agents
-(architecture.md §3): native custom-agent invocation where the running
-surface supports it, or the `task` tool loading their
-`.github/agents/*.agent.md` + `.github/skills/*/SKILL.md` content explicitly
-where it doesn't.
+All roles follow the invocation model in architecture.md §3. Hardware Lead
+uses the named profile and required canonical skills; an alternative surface
+must preserve the same tool boundaries and independence or the task is blocked.

@@ -48,7 +48,14 @@ placements; Mechanical Lead for geometry, retention and assembly paths;
 Manufacturing Engineer for process-dependent fits, supports and structural
 assumptions. Mechanical Lead populates the interface file; Systems Engineer
 retains technical boundary/trade-off ownership when genuine conflicts arise.
-Mechanical Reviewer independently accepts or rejects the evidence.
+Hardware Lead separately commissions a qualified non-author to run the
+manifest and applicable sync checks, remeasure exports, and verify native
+reopen and video playback. The read-only Mechanical Reviewer compares this
+evidence with the frozen package and independently accepts or rejects it.
+Missing independence or required evidence means `BLOCKED` for that scope.
+Hardware Lead alone publishes the unchanged `independent_review` report
+and shared entries. The reviewer remains the decision owner, not the runner
+or publisher ([execution contract](work-execution.md)).
 
 PCB Engineer can supply bounded **WIP physical-interface preparation** before
 Design Complete (`docs/workflow.md` Phase 4a): source-grounded package/

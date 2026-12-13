@@ -29,8 +29,10 @@ applyTo: 'simulation/**'
 - Store code/input/model/scenario/engine/output hashes and actual playable
   media. Source/model changes invalidate affected conclusions; generate
   new evidence versions and obtain independent re-review.
-- Simulation Reviewer owns `simulation/reviews/` verdicts. Do not self-pass
-  a numerical model or edit the hardware/mechanical findings backlog.
+- Hardware Lead assigns independent reruns and media checks to a separate
+  qualified non-author. Simulation Reviewer owns the read-only judgment;
+  Hardware Lead alone publishes it unchanged under `simulation/reviews/`.
+  Do not self-pass a numerical model or edit the hardware/mechanical backlog.
 - Simulation-only controllers are not deployable firmware. Dynamics MP4s
   are not Fusion assembly-process videos or native storyboards. All
   existing physical-action, Design Complete and assembly-evidence gates remain.

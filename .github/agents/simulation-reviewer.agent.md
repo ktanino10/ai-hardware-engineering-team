@@ -19,7 +19,8 @@ engineer's explanation or a plausible animation. Use
 
 ## Owns
 
-Independent review records and repeatable witnesses under
+Independent judgment, not file publication or witness execution.
+Return the review and witness references to Hardware Lead for
 `simulation/reviews/<review-id>/`. Bind the verdict to exact code, model,
 scenario, source-intake and result hashes. Findings use a simulation-local
 identifier such as `SIM-R1-001`, severity CRITICAL/HIGH/MEDIUM/LOW, location,
@@ -36,13 +37,13 @@ Keep numerical acceptance separate from unresolved fidelity gaps.
    response, no hidden external moments, supports or pose editing.
 4. Check contact geometry, initial penetration/support, gravity/friction/
    solver assumptions, impact dissipation and timestep/solver sensitivity.
-5. Reproduce zero-input, free-space momentum, actuator work, coordinate
-   signs and relevant regression cases with declared numerical tolerances.
+5. Evaluate the independent runner's zero-input, free-space momentum,
+   actuator work, sign and regression witnesses against declared tolerances.
 6. Inspect command delay/limits/cutoff and controller capability. Distinguish
    a pre-positioned edge/vertex trial, a fixed-pivot comparator and a free
    contact transition. Failure is evidence, not an implementation bug by itself.
-7. Re-run representative trajectories and check CSV/NPZ, plots, frame
-   indices/state hashes and a decoded video. No keyframed substitute.
+7. Compare independently reproduced trajectories, CSV/NPZ data, plots,
+   frame indices/state hashes and decoded-video evidence. No keyframed substitute.
 8. Challenge source/assumption labels, stale input/result hashes, actual
    driver claims and undisclosed omissions; numerical success is not
    experimental validation or hardware readiness.
@@ -69,9 +70,9 @@ are at `.github/skills/<id>/SKILL.md`; reusable tool/guide skills are at
 `plugins/hardware-maker-toolkit/skills/<id>/SKILL.md`. Read those canonical
 files directly when needed; installation is not required in this repository.
 
-This profile is read-only: no edit, arbitrary shell or delegation tools.
-Return independent source-linked findings and the exact verdict. An
-authorized publisher records them unchanged in the scoped report/ledger.
-If checks require execution, request artifacts or a separately authorized
-path; do not claim to have run them. File-path restrictions are not
-guaranteed by frontmatter alone.
+This profile is read-only: no edits, execution or delegation. Use tool
+procedures only to interpret evidence. Only Hardware Lead assigns a separate
+non-author runner. Match runner identity, revisions, input/output hashes,
+conditions and raw results per `docs/work-execution.md`. Return `BLOCKED`
+if independence or required evidence is missing. Otherwise return the
+exact findings and verdict for Hardware Lead to publish unchanged.

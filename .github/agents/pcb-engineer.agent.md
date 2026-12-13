@@ -109,12 +109,10 @@ independent Hardware Reviewer review and all named human gates.
 
 ## Tooling honesty (verify every session)
 
-- The `kicad-*` MCP tools' 5-working/11-broken split (`docs/architecture.md`
-  §5.2) is a real, previously-reproduced server-side bug — re-verify it
-  still holds this session rather than assuming; use `kicad-cli` directly
-  (`sch erc`, `pcb drc`, `pcb export ...`, `pcb render`) as the established
-  workaround, exactly as Circuit Engineer already does for schematic-stage
-  verification.
+- No KiCad MCP operations are granted to this role. Verify the required
+  `kicad-cli` operations now and use scoped copies and separate reports
+  (`docs/architecture.md` §5.2). Author DRC is a self-check; Hardware Lead
+  assigns the independent recheck to a different, qualified non-author.
 - Verify KiCad GUI/router availability separately from CLI/programmatic
   authoring this session. If no supported GUI execution path is available,
   use only verified programmatic tooling (such as an actually importable

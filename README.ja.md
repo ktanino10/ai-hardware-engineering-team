@@ -81,7 +81,11 @@ PCB 専用の別レビュアーは作らず、Hardware Reviewer が独立評価�
 **一次資料優先**: 部品仕様を推測しません。数値の根拠をメーカー資料と Evidence ID で示し、
 確認できない値は `UNKNOWN` とします。絶対最大定格、推奨動作条件、代表特性を混同しません。
 
-**独立レビュー**: 自分の設計を自分だけで承認しません。
+**独立レビュー**: Hardware Lead だけが設計者・判定者以外の実行担当に別タスクで再検査を割り当てます。
+4分野のレビュアーは read/search/web のみで固定証跡を照合し、独立性や必要な証跡が欠ければ
+`BLOCKED` を返します。共有台帳と分野別記録への記入は Hardware Lead のみが行い、所見と判定を変えません。
+[実行契約](docs/work-execution.ja.md)・[KiCad の読み取り制限](docs/architecture.ja.md#52-kicad)を参照してください。
+
 **完了を偽らない**: 未解決の `CRITICAL` がある設計を Design Complete としません。
 全条件は[構成ガイドのゲート説明](docs/architecture.ja.md#8-design-complete-ゲート)を参照してください。
 

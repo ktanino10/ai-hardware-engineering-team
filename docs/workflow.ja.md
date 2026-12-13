@@ -19,6 +19,11 @@
 工程の差し戻しは依存関係の説明であり、不変の BLOCKED 入力を無期限に再実行する許可ではありません。
 タスク `DONE` / `BLOCKED`、独立受け入れ、Design Complete、実機操作の許可を分けます。
 
+全4分野で、Hardware Lead だけが作成者・判定者とは別の実行可能な専門担当に再検査を割り当てます。
+再検査、独立レビュー、直列公開は別々に予約します。レビュアーは読み取り専用で、編集・実行・委任をせず、
+実行者、版、入出力ハッシュ、条件と生の結果を照合します。独立性・必要な証跡の不足は `BLOCKED`。
+Hardware Lead だけが共有台帳・分野別レビュー記録に所見・判定を変えずに記録します。
+
 ## 1. 段階のつながり
 
 要件 → 部品 → 資料確認 → 回路 → 独立レビュー → 検証 → 共通ゲートが基軸です。
@@ -64,6 +69,7 @@ Power Engineer 起用時は電源サブブロックだけが Phase 12 の人間�
 非電源ブロック全体をそれだけで止めません。
 電源・接地・ピンを直列で固定後、スキルとプロファイルの全 checklist に沿って設計し、
 Evidence ID と設計理由、power budget、自己点検をまとめて引き継ぎます。
+KiCad の接続は同一入力の本体結果と照合します。MCP は参考情報のみで、未解決の差異は保留します。
 独立ブロックは固定後に並列可、統合は直列です。
 
 ### Phase 4a — WIP PCB 物理インターフェース準備
@@ -90,7 +96,7 @@ Phase 4 完了も電子回路全体も Design Complete も不要です。
 ツールを確認し、rotor の質量二重計上を避け、内部反力・接触・受動試験・反応試験・feedback、
 数値 witness、時刻付き図・動画を作ります。
 実行可能なモデル・runner、入力信頼度、実際の出力とハッシュ、
-独立判定・残る再現性の限界を引き継ぎます。
+別担当の再実行・動画復号結果に対する独立判定と、残る再現性の限界を引き継ぎます。
 
 モデル・コードの `CRITICAL` / `HIGH` は実装者へ戻し、再レビューします。
 入力変更は影響する結論を無効化し、古い証拠を保存して新版を生成します。
@@ -102,7 +108,7 @@ Phase 4 完了も電子回路全体も Design Complete も不要です。
 ### Phase 5 — 独立レビュー
 
 **担当**: Hardware Reviewer と必要な別視点の前提確認。
-回路の固定引き継ぎを受け、全 checklist と実在する KiCad 検査で確認します。
+固定した回路と全 checklist、別担当の KiCad 本体のネットリスト・ERC・該当する最新 DRC 報告を照合します。
 Evidence ID 付き重大度を分類し、レビュー報告と共有 backlog への提案を返します。
 最終判定は1つの `PASS` / `FAIL` / `CONDITIONAL` です。
 `CRITICAL` / `HIGH` は Phase 4 へ戻し、修正・影響範囲を再評価します。
@@ -132,7 +138,7 @@ Evidence ID 付き重大度を分類し、レビュー報告と共有 backlog �
 外形、穴、部品高さ、connector は最終値として扱う前に安定した一次入力が必要ですが、
 それを解決する WIP 証拠の作成を待たせません。
 
-`hardware/mechanical-interface.md` を実 KiCad または設計担当・人間の出典付き入力で埋め、
+`hardware/mechanical-interface.md` をファイル一覧だけでなく、固定した基板ファイルや設計担当・人間の出典付き入力で埋め、
 各欄を `CONFIRMED` / `ASSUMPTION` / `ESTIMATE` / `UNKNOWN` とします。
 搭載・嵌合状態、全 board/sensor/driver/power、支持・絶縁・保持 harness を含めます。
 必須欄に暫定値または具体的な UNKNOWN 調査担当・次の対応があれば WIP を進められますが、
@@ -153,7 +159,8 @@ interface が変われば Phase 8 へ戻します。形状状態は1つなので
 ### Phase 10 — 独立機械レビュー
 
 **担当**: Mechanical Reviewer。WIP 阻害確認か最終受け入れかを明示して証拠を受け取ります。
-全反証 checklist、マニフェスト、搭載状態、各工程、必要な Fusion native storyboard と動画を独立検査します。
+全反証 checklist、マニフェスト、別担当の検査・再計測報告、搭載状態、各工程、
+必要な Fusion native storyboard と動画、再読込・再生証跡を独立評価します。
 共有 backlog の `Source=mechanical-reviewer` とレビュー報告への提案を出します。
 アニメーションを衝突・連続経路・支持材除去・強度・安全の証明にはしません。
 単一判定に範囲と正確な source/artifact hash を記録します。
@@ -169,8 +176,8 @@ Design Complete は前提ではありません。
 必要な opaque data は許される条件と attribution を守って使用します。
 コード、Evidence ID 付き設計理由、自己点検、実際の compile 状態を引き継ぎます。
 
-独立レビュアーが固定ソース・ビルドを評価し、指摘は
-`firmware/<board>/<board>-firmware-review.md` に記録します。
+独立レビュアーが固定ソースと別担当の再ビルド・逆アセンブル証跡を評価し、Hardware Lead が
+`firmware/<board>/<board>-firmware-review.md` に判定を変えず記録します。
 `CRITICAL` / `HIGH` は実装者へ戻して再レビューします。
 レビュー阻害を自己レビューで置き換えません。
 回路の pin/interface が変われば該当 driver を更新します。
@@ -206,8 +213,8 @@ repository-local の guard は試行、入力・設定、出力ハッシュを�
 session SQL `todos` / `todo_deps` は計画用であり、共有実行の権威ではありません。
 新 todo で完了済み・阻害済み仕事をやり直しません。
 
-機械は必要に応じ Phase 4a → interface → design → WIP evidence → independent review →
-共通ゲートへ進みます。firmware は実装 → independent firmware review の別経路、
+機械は必要に応じ Phase 4a → interface → design → WIP evidence → 再検査 → 独立レビュー →
+直列記録 → 共通ゲートへ進みます。firmware は実装 → 再検査 → 独立レビュー → 直列記録の別経路、
 power は candidate → proposal → human gate → power circuit と先行します。
 組立の永続引き継ぎは[リビジョン manifest](assembly-evidence.ja.md)であり、「見た目は大丈夫」ではありません。
 Simulation は独自の model/run manifest と実軌道を使い、組立用 `current.json` を作りません。
@@ -253,6 +260,7 @@ interface ファイルは upstream の live query ではなく、一度抽出し
 期待する日付・語だけを grep すると、同じ変更で追加された根拠を見落とせます。
 変更行の before/after 全文を読み、人間判断に触れる場合は原文を確認します。
 未確認・取得不能と「承認が存在しない」を混同しません。
+レビュアーは提供された差分と判断根拠を読み、不足を統括役へ返します。コマンド実行、記録の変更、マージは行いません。
 
 人間の記録は、一方的な revert より可逆的な blocking review を優先します。
 `PENDING` / `NOT AI-approved` と書いて自分でマージする二重基準を避け、

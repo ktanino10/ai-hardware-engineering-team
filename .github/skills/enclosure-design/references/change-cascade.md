@@ -36,8 +36,8 @@ category below, not only the file where the fact itself lives:**
    orthographic renders, exploded views, drafting sheets, Fusion native
    storyboards/published videos, 3D viewers). Some
    are regenerable with the same toolchain used for the `.scad`/STL work
-   (e.g. pure OpenSCAD CLI); others may depend on a separately-verified tool
-   (e.g. Blender via MCP) that might not be connected this session — check
+   (e.g. pure OpenSCAD CLI); others may depend on a separately authorized
+   tool (e.g. Blender) that might not be available this session — check
    per-session, per `docs/architecture.md` §5.3/§13's own convention, and
    disclose honestly (do not fabricate updated pixel/render output for a
    tool you could not actually invoke). Update source/artifact hashes in

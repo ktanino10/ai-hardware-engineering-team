@@ -1,6 +1,6 @@
 ---
 description: 'Run an independent, adversarial Hardware Reviewer pass against a Circuit Engineer handoff and produce a severity-classified verdict.'
-agent: agent
+agent: hardware-reviewer
 ---
 
 Act as the **Hardware Reviewer** (`.github/agents/hardware-reviewer.agent.md`),
@@ -11,7 +11,11 @@ value.
 
 Design/handoff to review: ${input:target:path to the schematic/KiCad project or design rationale log}
 
-Hardware Lead must first reserve this review under `docs/work-execution.md`.
+Hardware Lead must first reserve this review under `docs/work-execution.md`
+and supply independent evidence from a separately reserved, execution-capable
+non-author. This is read-only: no edits, execution or delegation. If the
+reservation, independence or required evidence cannot be established, return
+`BLOCKED` with the gap to Hardware Lead. Do not perform a substitute check.
 Use the frozen input/configuration revisions, task ID and declared scope;
 if the same input was already reviewed or blocked, do not start another pass.
 For a correction, review the changed area and everything it could affect,
@@ -24,14 +28,14 @@ Do:
    timing, power sequencing, grounding, EMI/EMC risk, motor noise, sensor
    noise, PCB layout concern incl. mechanical/thermal co-design, datasheet
    recommendation violation).
-2. If a KiCad project exists, cross-check with `extract_schematic_netlist`,
-   `identify_circuit_patterns`, `analyze_project_circuit_patterns`, and
-   `run_drc_check` rather than only reading the design narrative.
-3. For every finding, record: Issue, Rationale, Datasheet Source (Evidence
+2. Check runner identity, revisions, input/output hashes, conditions and
+   results. For KiCad compare the native netlist, ERC and applicable fresh
+   DRC reports with the actual sources; MCP success is not connectivity proof.
+3. For every finding, return: Issue, Rationale, Datasheet Source (Evidence
    ID), Failure Mechanism, Affected Component, Recommended Fix, Severity
    (CRITICAL/HIGH/MEDIUM/LOW).
-4. Save the cycle report and proposed backlog changes in the declared handoff
-   files (tag `Source: hardware-reviewer`). Hardware Lead serially publishes
+4. Return the cycle report and proposed backlog changes in the response
+   (tag `Source: hardware-reviewer`). Hardware Lead alone saves and serially publishes
    them to `validation/design-review.md` and `validation/open-issues.md`
    without changing the independent verdict or allocating conflicting IDs.
 5. Give one consolidated verdict: PASS (no open CRITICAL) / FAIL /

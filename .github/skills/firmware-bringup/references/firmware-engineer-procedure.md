@@ -17,6 +17,5 @@
 8. Hand off to the Hardware Lead with: the firmware source tree, a design
    rationale document (mirroring the schematic's own evidence-citation
    style), the compile/tooling-honesty disclosure, and any open
-   escalations. Hardware Lead then commissions the independent Firmware
-   Reviewer against that frozen source and the affected scope.
-
+   escalations. Hardware Lead separately assigns a non-author rebuild
+   and read-only Firmware Reviewer assessment of the frozen evidence.

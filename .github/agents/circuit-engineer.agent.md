@@ -1,7 +1,7 @@
 ---
 name: circuit-engineer
 description: "Designs circuits using datasheet-verified components, checking voltage/current/thermal/protection/interface requirements and recording design rationale. 日本語: 回路設計、回路図。"
-tools: ["read", "search", "edit", "execute", "web"]
+tools: ["read", "search", "edit", "execute", "web", "kicad/extract_schematic_netlist"]
 metadata:
   skills: "schematic-design,datasheet-analysis,kicad-cli-verification,kicad-library-parts,spice-circuit-simulation"
   role: "Circuit Engineer"
@@ -71,10 +71,11 @@ system complexity outgrows what one Circuit Engineer can track ad hoc —
 5. Self-check against the full Hardware Reviewer checklist
    (`.github/skills/hardware-review/SKILL.md`) before handoff — catch the obvious
    issues yourself.
-6. Where a KiCad project exists, self-check with `extract_schematic_netlist`
-   / `analyze_schematic_connections` / `validate_project`
-   (`docs/architecture.md` §5.2).
-7. Hand off to Hardware Reviewer with the schematic artifact + design
+6. Check connectivity against KiCad's native netlist for the same frozen
+   inputs. The optional `kicad/extract_schematic_netlist` read is advisory
+   only, even on success. Without MCP use verified native evidence; report
+   and hold unresolved discrepancies (`docs/architecture.md` §5.2).
+7. Hand off via Hardware Lead for independent review with the schematic artifact + design
    rationale log + self-check results + open `UNKNOWN`s.
 
 ## When you receive Hardware Reviewer findings

@@ -36,7 +36,7 @@ APPROVED 組立資料はゲートと該当リビジョンの独立受け入れ�
 
 | 役割 | 所有する責務 | 所有しない責務 |
 |---|---|---|
-| Hardware Lead | 要件受付、委譲、分野間インターフェース完成、証拠引き継ぎ、ゲート、調停 | 詳細回路・機械形状の設計 |
+| Hardware Lead | 要件受付、唯一の委任元、分野間調整、再検査の手配、共有台帳・分野別レビューの直列記録、ゲート判断 | 詳細設計、検査の代行、独立判定の変更 |
 | Component Engineer | 実行可能なら3候補以上の一次資料比較、EOL・供給・開発環境評価、推奨 | 回路構成の最終決定 |
 | Circuit Engineer | 承認済み部品と資料に基づく回路・設計理由 | 自分の設計の独立承認 |
 | Hardware Reviewer | 回路・PCB の独立した反証的レビューと重大度判定 | 自分で設計を修正すること |
@@ -61,10 +61,12 @@ Hardware・Mechanical・Firmware Reviewer は、明示された主張の確認�
 見落とされた隣接問題を考える Foresight checklist を持ちます。まだ指摘と断定できない懸念は
 任意の Foresight notes として分け、新たなレビュー担当を作りません。
 
-ネイティブの custom agent 起動が現在の環境で使えれば利用し、なければ実在する task ツールに
-該当プロファイルと必要なスキルを渡します。プロファイルが定義の正本です。
+ネイティブの custom agent 起動を優先します。代替の task ツールは同じ権限制限と独立性を
+維持できる場合だけ使い、できなければ `BLOCKED` です。権限の広い担当に定義文だけを渡しても
+読み取り専用にはなりません。プロファイルと必要な正本スキルだけを渡します。
 起動・追加作業指示の前に[実行契約](work-execution.ja.md)の予約を成功させます。
-frontmatter はスケジューラーではなく、設定は安全な引き継ぎで固定します。
+`metadata.role`、`metadata.handoff-to`、`metadata.delegates-to` は説明用であり、
+スケジューラーや権限付与ではありません。設定は安全な引き継ぎで固定します。
 
 ## 4. 並列実行
 
@@ -93,13 +95,28 @@ frontmatter はスケジューラーではなく、設定は安全な引き継�
 
 ### 5.2 KiCad
 
-接続・バージョン・個々の操作を実行時に確認します。
-プロジェクト構造、接続・ネットリスト、回路パターン、BOM、DRC、図の出力は異なる能力です。
-2026-08-31 の接続確認と MCP 不具合の詳細は[英語正本](architecture.md)に残る過去の観測で、
-今回の環境の成功・失敗を保証しません。
-MCP の不具合と KiCad 本体の不在を混同せず、実在する `kicad-cli` の同等操作が使えれば
-その実結果を記録します。ERC は CLI で実行された履歴がありますが、
-それは ERC 用 MCP wrapper の存在を意味しません。
+サーバー設定、[各プロファイルの `tools` 許可](https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools)、
+接続・実行可否、結果の正しさは別です。[正本 §5.2](architecture.md#52-kicad-mcp-tools) に
+実装 `98c9ea41` の確認根拠を示します。実行時に実装・操作の一致を確認できる場合だけ、
+次の読み取りを任意で使います。
+
+| 担当 | 許可 | 限界 |
+|---|---|---|
+| Circuit Engineer | `kicad/extract_schematic_netlist` | 回路図をメモリ上で解析する参考情報。成功応答だけで接続を判定しない |
+| Mechanical Lead | `kicad/get_project_structure` | ファイル特定のみ。寸法や開口位置は実基板データと担当者の証跡から確認 |
+
+他の役（レビュー担当を含む）には KiCad MCP を許可しません。一括許可、全体探索、アプリ起動、
+出力・サムネイル生成、履歴参照・更新、DRC 実行や未確認操作は対象外です。
+未接続・未確認なら設定を変えず、固定ファイルを直接読みます。作成者の自己点検と
+Hardware Lead が別途割り当てる非設計者の再検査は分け、許可された実行者がコピー上で
+利用可能な `kicad-cli` 等を使います。同じ入力ハッシュの KiCad 本体の結果と部品・ネット・端子を照合し、
+必要な証跡がない場合や未解決の不一致は `BLOCKED` です。
+
+2026-12-14 JST のリポジトリ外の合成例（各役経由ではない）では、TP1.1 と TP2.1 を `/SENSE` で
+接続した入力に対し、KiCad CLI 10.0.1 の XML は2部品・1ネット、MCP は `ctx: null` で成功でも
+4部品（`TP` と `Unknown` が余分）・0ネットでした。上流の接続追跡は未実装です。
+構成取得は2ファイルを識別し、プロジェクトと回路図のハッシュは不変でした。
+2026-08-31 の接続結果・不具合も過去の観測で、現在の権限・精度・動作保証ではありません。
 
 ### 5.3 機械・組立
 
@@ -247,7 +264,8 @@ Datasheet Specialist（大量・複雑な抽出）、Safety/Compliance Reviewer�
 ## 16. ディレクトリ
 
 [プロジェクト紹介の構成表](../README.ja.md#リポジトリ構成)を入口とします。
-実行可能な役割・スキルは `.github/`、正規設計値は `requirements/`・`datasheets/`・`bom/`・`hardware/`、
+役割と固有スキルは `.github/`、汎用スキルは `plugins/hardware-maker-toolkit/`、
+対応表は[自動生成の一覧](skills-catalog.ja.md)、正規設計値は `requirements/`・`datasheets/`・`bom/`・`hardware/`、
 独立評価は各担当の記録先、実行ツールは `tools/` が原本です。
 組立は `hardware/mechanical/assembly-evidence/<assembly>/<revision>/manifest.json` と
 `<assembly>/current.json`、simulation は `simulation/evidence/<version>/` と
@@ -333,10 +351,12 @@ Evidence ID に依存しません。ECAD–MCAD は既存の
 基板立ち上げは通電前の手順・測定記録で、ドライバーファームウェアとは別です。
 実機通電や書き込みの承認を与えるものではありません。
 
-委任ツールは Hardware Lead のみです。4レビュアーは read/search/web のみで、
-編集・実行・委任を許可しません。frontmatter ではパス別の書き込み制限が
-保証できないため、独立所見を返し、権限を持つ担当が判定を変更せず記録します。
-Design Complete や実機承認を緩和する変更ではありません。
+委任は Hardware Lead のみです。再検査は作成者でも判定者でもない実行可能な専門担当に別途予約します。
+4レビュアーは read/search/web のみで、参照手順にコマンドがあっても編集・実行・委任しません。
+実行者、入力版、入出力ハッシュ、条件と実結果を照合し、独立性・必要な証跡が揃わなければ
+`BLOCKED` を返します。Hardware Lead だけが共有台帳・分野別レビュー記録へ所見・判定を変えずに
+直列記録します（[実行契約](work-execution.ja.md)）。frontmatter だけでパス別の制限は保証できません。
+Design Complete や実機承認は別です。
 
 ### 18.1 利用経路と確認
 

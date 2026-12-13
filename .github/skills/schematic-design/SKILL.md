@@ -48,11 +48,16 @@ defensible schematic, with every decision's "why" recorded.
    (`.github/skills/hardware-review/SKILL.md`) before handing off — the goal is to
    catch the obvious issues yourself so independent review finds the
    subtler ones, not to skip review.
-7. **Where a KiCad project exists**, self-check with
-   `extract_schematic_netlist` / `analyze_schematic_connections` /
-   `validate_project` (`docs/architecture.md` §5.2) to confirm the actual
-   netlist matches your stated design intent.
-8. **Hand off** to the Hardware Reviewer: schematic artifact + design
+7. **Where a KiCad project exists**, compare expected components, nets and
+   pin endpoints with the native KiCad netlist from the same hashed inputs.
+   Use a verified `kicad-cli sch export netlist` on a scoped copy or a
+   matching native report. The sole optional MCP read,
+   `kicad/extract_schematic_netlist`, is advisory: even `success: true`
+   can omit nets. Check the implementation and connection first; skip it
+   if unavailable. Preserve conflicting results and mark affected claims
+   `BLOCKED` if unresolved or native evidence is missing. Do not infer
+   connectivity from MCP or ERC alone (`docs/architecture.md` §5.2).
+8. **Hand off** via Hardware Lead for independent review: schematic artifact + design
    rationale log + self-check results + `hardware/power-budget.md` update +
    any open `UNKNOWN`s.
 
@@ -84,7 +89,7 @@ now reflects the new fact" as sufficient. Additionally:
    component-driven change, confirm the current `bom/component-selection.md` +
    `datasheets/evidence-log.md` entries still match the live datasheet/manufacturer
    source; for a layout/netlist-driven change, re-extract from the current
-   KiCad project or netlist tool output rather than trusting a previously-made
+   KiCad project and same-input native netlist rather than trusting a previously-made
    snapshot note. Mirrors `docs/workflow.md` §4.2.1's "re-derive from the live
    upstream file, not the snapshot" rule in schematic form.
 2. **Trace every place the changed fact is cited, not only the symbol/net you
