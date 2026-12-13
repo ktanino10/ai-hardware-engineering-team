@@ -1279,9 +1279,11 @@ No tag, release, marketplace registration or MCP alternative was installed.
 `tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
 agent body lengths, mappings/orphans and role-specific tool lists. This
 repository allows `name`, `description`, `metadata`, `compatibility` and
-`license` at the top of `SKILL.md`, not tool pre-approval or arbitrary keys.
-The Japanese trigger check requires at least two consecutive kana/kanji
-apart from the `日本語` label; it cannot judge wording or discoverability.
+`license` at the top of `SKILL.md`. The Agent Skills specification recognizes
+experimental `allowed-tools`; this project disallows skill-level tool
+pre-approval. A Japanese trigger needs a term of two or more consecutive
+kana/kanji containing kana, or a term of that length after `日本語:` or
+`日本語：`. This heuristic cannot judge wording or discoverability.
 
 The static reference check covers the agent profiles and UTF-8 text without
 NULs throughout `.github/skills/` and the entire plugin, including its root,

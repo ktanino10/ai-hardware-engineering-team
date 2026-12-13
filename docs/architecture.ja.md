@@ -361,8 +361,9 @@ Copilot CLI 1.0.125 でローカル導入と独立した利用先から13件の�
 
 `tools/check_agent_frontmatter.py` は分類語彙、配置、description、エージェント本文の長さ、
 対応・孤立、役別のツール権限を検査します。`SKILL.md` の最上位項目は `name`、`description`、
-`metadata`、`compatibility`、`license` に限定し、ツールの事前許可は認めません。
-日本語の起動語は「日本語」ラベルを除き、仮名・漢字が2文字以上連続することを確認します。
+`metadata`、`compatibility`、`license` に限定します。Agent Skills 仕様の実験的な任意項目
+`allowed-tools` は、スキルによるツール事前許可を避けるため本プロジェクトでは認めません。
+起動語は仮名・漢字が2文字以上連続し、仮名を含むか `日本語:` / `日本語：` 欄にあることを確認します。
 語義や実際の起動率を判定するものではありません。
 
 エージェント定義、`.github/skills/` とプラグイン全体（直下・スクリプト・素材を含む）の

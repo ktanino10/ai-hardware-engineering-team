@@ -43,7 +43,9 @@ KICAD_TOOLS = {
     "circuit-engineer": {"kicad/extract_schematic_netlist"},
     "mechanical-lead": {"kicad/get_project_structure"},
 }
-SKILL_FIELDS = {"name", "description", "metadata", "compatibility", "license"}
+SKILL_FIELDS = {"name", "description", "metadata", "compatibility", "license", "allowed-tools"}
+JAPANESE_TERM = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff]{2,}")
+KANA = re.compile(r"[\u3041-\u3096\u30a1-\u30fa]")
 
 
 def _read_frontmatter(path: pathlib.Path) -> dict | None:
@@ -73,9 +75,13 @@ def _description(data: dict, path: pathlib.Path) -> list[str]:
     label = str(path.relative_to(REPO_ROOT))
     if not isinstance(value, str) or not value.strip() or len(value) > 1024:
         return [f"{label}: description must be a nonempty string of at most 1024 characters"]
-    if not re.search(r"[\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff]{2,}", value.replace("日本語", "")):
-        return [f"{label}: description requires Japanese trigger words"]
-    return []
+    # Unmarked Han text alone is not evidence of a Japanese trigger.
+    marked = re.split(r"日本語\s*[:：]", value, maxsplit=1)
+    if len(marked) == 2 and JAPANESE_TERM.search(marked[1]):
+        return []
+    if any(KANA.search(word) for word in JAPANESE_TERM.findall(value)):
+        return []
+    return [f"{label}: description requires Japanese trigger words with kana or a 日本語: label"]
 
 
 def _metadata(data: dict, path: pathlib.Path) -> tuple[dict, list[str]]:
@@ -161,6 +167,8 @@ def check_skills() -> list[str]:
         if unknown:
             violations.append(f"{path.relative_to(REPO_ROOT)}: unsupported skill frontmatter fields: "
                               + ", ".join(sorted(map(str, unknown))))
+        if "allowed-tools" in data:
+            violations.append(f"{path.relative_to(REPO_ROOT)}: project policy forbids experimental allowed-tools")
         name = data.get("name")
         if not name or not str(name).strip():
             violations.append(f"{path.relative_to(REPO_ROOT)}: missing/empty required 'name' field")

@@ -1,6 +1,6 @@
 ---
 name: freecad-automation
-description: Automate FreeCAD enclosure and mounting-part operations with verified scripts, imports and reopen checks. Use for FreeCAD操作、筐体CAD、STEP読込、寸法確認.
+description: "Automate FreeCAD enclosure and mounting-part operations with verified scripts, imports and reopen checks. 日本語: FreeCAD操作、筐体CAD、STEP読込、寸法確認。"
 compatibility: FreeCAD 1.x Python interface; verify actual application/console version and API availability each session. Existing MCP access is optional and separately tested.
 metadata:
   discipline: enclosure
@@ -20,8 +20,9 @@ metadata:
    relevant intersections numerically. Recompute before reading shapes.
 5. Save the native document and export required STEP/mesh files with confirmed
    APIs. Reopen and remeasure them; do not claim persistence from save alone.
-6. If an existing MCP is connected, inspect its schema and verify a bounded
-   operation. A documented API is not an exposed MCP capability. Do not install
+6. Only if the host explicitly grants the operation and the MCP is connected,
+   inspect its schema and verify a bounded operation. Connection alone is
+   not permission. A documented API is not an exposed MCP capability. Do not install
    a new server or silently change application preferences to overcome a blocker.
 
 Return operation/version/results, native/export hashes and numerical checks.

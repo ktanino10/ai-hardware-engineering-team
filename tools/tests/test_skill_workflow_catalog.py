@@ -212,8 +212,8 @@ See `https://example.org/firmware/bom/AGENTS.md`.
                 self.agent(role="circuit-engineer", tools=json.dumps(["read", tool]))
                 self.assertTrue(lint.check_agents())
 
-    def test_japanese_trigger_requires_more_than_a_label_or_one_character(self):
-        for trigger in ("電", "日本語:", "日本語: 電", "・。"):
+    def test_japanese_trigger_requires_kana_or_marked_japanese_terms(self):
+        for trigger in ("電", "日本語:", "日本語: 電", "・。", "电路设计和测试", "中文说明 日本語:"):
             with self.subTest(trigger=trigger):
                 path = self.agent()
                 path.write_text(path.read_text().replace("日本語: 独立レビュー。", trigger))
@@ -221,6 +221,11 @@ See `https://example.org/firmware/bom/AGENTS.md`.
                 path = self.skill("portable-check", "tool")
                 path.write_text(path.read_text().replace("日本語: 入力を検証。", trigger))
                 self.assertIn("Japanese trigger", "\n".join(lint.check_skills()))
+        for trigger in ("入力を検証", "日本語: 回路設計", "日本語：基板"):
+            with self.subTest(trigger=trigger):
+                path = self.agent()
+                path.write_text(path.read_text().replace("日本語: 独立レビュー。", trigger))
+                self.assertEqual(lint.check_agents(), [])
 
     def test_skill_frontmatter_rejects_misspelled_or_agent_only_keys(self):
         for field in ("compatiblity: typo", "tools: ['execute']"):
@@ -228,6 +233,9 @@ See `https://example.org/firmware/bom/AGENTS.md`.
                 path = self.skill("local-workflow", "workflow")
                 path.write_text(path.read_text().replace("metadata:", f"{field}\nmetadata:"))
                 self.assertIn("unsupported skill frontmatter", "\n".join(lint.check_skills()))
+        path = self.skill("portable-check", "tool")
+        path.write_text(path.read_text().replace("metadata:", "allowed-tools: Bash\nmetadata:"))
+        self.assertIn("project policy", "\n".join(lint.check_skills()))
 
     def test_numeric_project_evidence_identifier_is_not_portable(self):
         self.skill("portable-check", "tool", "Uses DS-123.")
