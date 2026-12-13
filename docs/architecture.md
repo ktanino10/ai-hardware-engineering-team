@@ -1277,7 +1277,24 @@ form is documented, not yet verified against a published ver2 revision.
 No tag, release, marketplace registration or MCP alternative was installed.
 
 `tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
-body lengths, mappings/orphans, portability, local links and permissions.
+agent body lengths, mappings/orphans and role-specific tool lists. This
+repository allows `name`, `description`, `metadata`, `compatibility` and
+`license` at the top of `SKILL.md`, not tool pre-approval or arbitrary keys.
+The Japanese trigger check requires at least two consecutive kana/kanji
+apart from the `日本語` label; it cannot judge wording or discoverability.
+
+The static reference check covers the agent profiles and UTF-8 text without
+NULs throughout `.github/skills/` and the entire plugin, including its root,
+scripts and assets regardless of extension. It checks local Markdown links
+(including titles and reference definitions) and literal backtick paths
+(`./`, `../`, `references/`, `scripts/`, `assets/`, repository paths and
+`.md` names). Links resolve from the containing file; project instructions
+can quote repository-root paths. Plugin links must stay in the plugin.
+Outside URLs, plugin text is also checked for project paths, role names,
+workflow IDs and record identifiers (REQ, ISS, MISS, ECO, DS, SIM-R).
+These are lexical checks, not a Markdown interpreter or dependency proof:
+they do not verify anchors, remote content, binaries, command arguments,
+globs, placeholder paths or dynamically constructed references.
 `tools/generate_skills_catalog.py --check` detects catalog drift; regenerate
 without `--check` after metadata changes. Both run in the existing metadata
 CI job. Plugin files are part of the bounded-execution configuration snapshot.

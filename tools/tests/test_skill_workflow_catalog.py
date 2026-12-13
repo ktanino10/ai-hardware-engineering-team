@@ -56,9 +56,10 @@ metadata:
 {extra}
 """)
 
-    def agent(self, mapped="local-workflow,portable-check", tools='["read", "search", "web"]', body="Independent review."):
-        return self.file(".github/agents/hardware-reviewer.agent.md", f"""---
-name: hardware-reviewer
+    def agent(self, mapped="local-workflow,portable-check", tools='["read", "search", "web"]',
+              body="Independent review.", role="hardware-reviewer"):
+        return self.file(f".github/agents/{role}.agent.md", f"""---
+name: {role}
 description: "Review actual inputs. 日本語: 独立レビュー。"
 tools: {tools}
 metadata:
@@ -98,6 +99,78 @@ metadata:
         self.skill("portable-check", "tool", "[official](https://example.org/docs/Hardware-Reviewer)")
         self.assertEqual(lint.check_references(), [])
 
+    def test_portability_includes_plugin_root_and_bundled_text_of_any_extension(self):
+        for filename, text in (
+            ("README.md", "See .github/skills/"),
+            ("notes.txt", "Ask Hardware_Reviewer."),
+            ("scripts/check.FCMacro", "owner = 'HardwareReviewer'"),
+            ("skills/portable-check/references/input", "Load local-workflow"),
+            ("skills/portable-check/example.txt", "See `Local_Workflow`."),
+            ("skills/portable-check/snippet.md", "Use the `Local Workflow` skill."),
+            ("skills/portable-check/helper.py", "from pathlib import Path\np = Path('AGENTS.md')"),
+        ):
+            with self.subTest(filename=filename):
+                path = self.file(f"plugins/hardware-maker-toolkit/{filename}", text)
+                errors = "\n".join(lint.check_references())
+                self.assertIn(filename, errors)
+                self.assertIn("project-specific", errors)
+                path.unlink()
+
+    def test_project_paths_and_record_namespaces_are_not_portable(self):
+        for token in (".github/agents", "firmware/board/main.c", "simulation/", "bom/items.csv",
+                      "tools/build.py", "AGENTS.ja.md", "REQ-405", "ISS-001", "MISS-034",
+                      "ECO-007", "DS-IC-001", "SIM-R2a-001", "Evidence IDs", "REQ-004を参照"):
+            with self.subTest(token=token):
+                self.skill("portable-check", "tool", f"Read {token}")
+                self.assertIn("project-specific", "\n".join(lint.check_references()))
+
+    def test_external_urls_examples_and_generic_language_are_portable(self):
+        self.skill("pcb-layout", "workflow")
+        self.agent(mapped="local-workflow,portable-check,pcb-layout")
+        self.skill("portable-check", "tool", """
+PCB layout review, local workflow, firmware/debug and hardware/software tools.
+Use `pcb-layout-review`, `input.kicad_sch`, `out/<name>.csv` or `*.md`.
+[reference](https://example.org/.github/tools/REQ-001 "API")
+[API]: https://example.org/docs/HardwareReviewer/local-workflow
+See `https://example.org/firmware/bom/AGENTS.md`.
+""")
+        (self.plugin / "image.bin").write_bytes(b"\xff\x00")
+        self.file("plugins/hardware-maker-toolkit/parse.py", "value = records[key][index]")
+        self.assertEqual(self.all_errors(), [])
+
+    def test_links_and_literal_paths_in_skills_and_agent_bodies(self):
+        for link in ('[procedure](references/gone.md "details")',
+                     "[procedure][ref]\n\n[ref]: <references/gone.md> 'details'",
+                     "`references/gone.md`", "`../gone.md`"):
+            with self.subTest(link=link):
+                self.skill("local-workflow", "workflow", link)
+                self.assertIn("missing reference", "\n".join(lint.check_references()))
+        self.skill("local-workflow", "workflow")
+        for body in ("Read `.github/skills/local-workflow/references/gone.md`",
+                     "[record](../../docs/gone.md#part 'title')", "`tools/gone.py`"):
+            with self.subTest(body=body):
+                self.agent(body=body)
+                errors = "\n".join(lint.check_references())
+                self.assertIn("hardware-reviewer.agent.md: missing reference", errors)
+        self.agent(body="See [procedure][missing].")
+        self.assertIn("undefined reference label", "\n".join(lint.check_references()))
+        self.agent(body="Read `.github/skills/local-workflow/SKILL.md` and `docs/<board>.md`.")
+        self.file(".github/skills/local-workflow/references/use case.md", "# Use")
+        self.skill("local-workflow", "workflow", """
+[read][Ref]
+[ref]: <references/use case.md> "title"
+[also](references/use%20case.md#use 'example')
+""")
+        self.assertEqual(self.all_errors(), [])
+
+    def test_plugin_links_cannot_cross_the_boundary_even_if_the_file_exists(self):
+        self.file("private.md", "not in the plugin")
+        for link in ('[outside](../../private.md "details")', "[x][doc]\n[doc]: ../../private.md",
+                     "`../../private.md`", "[x](%2E%2E/%2E%2E/private.md)"):
+            with self.subTest(link=link):
+                self.file("plugins/hardware-maker-toolkit/README.md", link)
+                self.assertIn("escapes plugin", "\n".join(lint.check_references()))
+
     def test_unknown_and_orphan_skill_consumers_are_rejected(self):
         self.agent("unknown")
         errors = "\n".join(lint.check_references())
@@ -117,6 +190,44 @@ metadata:
         errors = "\n".join(lint.check_agents())
         self.assertIn("supported tool aliases", errors)
         self.assertIn("read-only", errors)
+
+    def test_kicad_grants_are_role_specific_not_server_wide(self):
+        structure = "kicad/get_project_structure"
+        netlist = "kicad/extract_schematic_netlist"
+        for role, tool in (("mechanical-lead", structure), ("circuit-engineer", netlist)):
+            with self.subTest(role=role):
+                self.agent(role=role, tools=json.dumps(["read", tool]))
+                self.assertEqual(lint.check_agents(), [])
+        for role, tool in (("hardware-reviewer", netlist), ("hardware-lead", structure),
+                           ("mechanical-lead", netlist), ("pcb-engineer", structure),
+                           ("circuit-engineer", structure)):
+            with self.subTest(role=role, tool=tool):
+                path = self.agent(role=role, tools=json.dumps(["read", tool]))
+                self.assertTrue(lint.check_agents())
+                path.unlink()
+        for tool in ("*", "kicad/*", "other/extract_schematic_netlist", "kicad/open_project",
+                     "kicad/export_bom_csv", "kicad/run_drc_check", "kicad/generate_pcb_thumbnail",
+                     "kicad/get_drc_history_tool", "kicad/unknown", "todo"):
+            with self.subTest(tool=tool):
+                self.agent(role="circuit-engineer", tools=json.dumps(["read", tool]))
+                self.assertTrue(lint.check_agents())
+
+    def test_japanese_trigger_requires_more_than_a_label_or_one_character(self):
+        for trigger in ("電", "日本語:", "日本語: 電", "・。"):
+            with self.subTest(trigger=trigger):
+                path = self.agent()
+                path.write_text(path.read_text().replace("日本語: 独立レビュー。", trigger))
+                self.assertIn("Japanese trigger", "\n".join(lint.check_agents()))
+                path = self.skill("portable-check", "tool")
+                path.write_text(path.read_text().replace("日本語: 入力を検証。", trigger))
+                self.assertIn("Japanese trigger", "\n".join(lint.check_skills()))
+
+    def test_skill_frontmatter_rejects_misspelled_or_agent_only_keys(self):
+        for field in ("compatiblity: typo", "tools: ['execute']"):
+            with self.subTest(field=field):
+                path = self.skill("local-workflow", "workflow")
+                path.write_text(path.read_text().replace("metadata:", f"{field}\nmetadata:"))
+                self.assertIn("unsupported skill frontmatter", "\n".join(lint.check_skills()))
 
     def test_numeric_project_evidence_identifier_is_not_portable(self):
         self.skill("portable-check", "tool", "Uses DS-123.")

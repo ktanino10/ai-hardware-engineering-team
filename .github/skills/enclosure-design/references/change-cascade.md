@@ -1,8 +1,7 @@
 # Enclosure design: foundational change cascade checklist
 
 Read this when revising an existing enclosure design, not for a first pass.
-It is moved verbatim from `SKILL.md`; every item still applies.
-
+It was moved from [the enclosure design skill](../SKILL.md); every item still applies.
 
 Added following MISS-034 (CRITICAL, `validation/open-issues.md`): the
 enclosure was dimensioned around a 100×50mm PCB proposal for two days and
@@ -78,4 +77,3 @@ category below, not only the file where the fact itself lives:**
    NOT re-derive as a new, separate, honestly-scoped finding (cross-
    referencing any FMEA entry that already anticipated the gap), not a
    silent omission.
-
