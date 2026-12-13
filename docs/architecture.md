@@ -1252,6 +1252,12 @@ and agent-to-skill mapping; its Japanese edition is generated from the same
 frontmatter. No personal production/upload workflows or new repositories
 are included.
 
+The [migration record](architecture-evolution.md#46-ver2-classified-electronics-skills-with-a-portable-plugin)
+identifies the four offline-publication support hashes refreshed in
+[#84](https://github.com/ktanino10/ai-hardware-engineering-team/pull/84).
+Their `642b453f` sizes and hashes remain in `prior_publication_support`;
+the eleven frozen exports and prior verdicts are unchanged.
+
 Skill metadata is a string map: `discipline` is `cross`, `electrical`,
 `enclosure`, `firmware` or `simulation`; `phase` is `requirements`,
 `selection`, `design`, `verification`, `review`, `fabrication-assembly` or
@@ -1287,7 +1293,7 @@ automatic nested skill discovery. The App configuration schema does not
 provide `enabledPlugins`; no unsupported key, automatic setup, MCP
 configuration, hook or duplicate `.github/skills/` copy was added.
 
-Other electronics repositories can use the current CLI plugin contract:
+The following direct-install forms were tested separately with CLI 1.0.125:
 
 ```sh
 copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
@@ -1295,13 +1301,18 @@ copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-m
 copilot skill list --json
 ```
 
-The GitHub form requires a reachable revision containing the plugin.
-Local install/discovery was verified with Copilot CLI 1.0.125 in an isolated
-consumer checkout: 13 plugin skills, no bundled agents, MCP or hooks.
-That CLI warns direct installs will be deprecated in a future version;
-this is not a promise of permanent marketplace compatibility. The remote
-form is documented, not yet verified against a published ver2 revision.
-No tag, release, marketplace registration or MCP alternative was installed.
+- **2026-12-12, local path:** an isolated consumer checkout discovered 13
+  plugin skills, no bundled agents, MCP configuration or hooks. The GitHub
+  form was not tested before merge.
+- **2026-12-14 JST, GitHub subdirectory:** a separate check with isolated
+  `COPILOT_HOME` installed `hardware-maker-toolkit` v2.0.0 successfully.
+  The manifest and all 13 installed skills matched
+  [`main` at `8f00e758`](https://github.com/ktanino10/ai-hardware-engineering-team/tree/8f00e758c54a223118745a4083afccd80dea2428/plugins/hardware-maker-toolkit)
+  byte for byte. This does not verify later plugin edits or skill behavior.
+
+CLI 1.0.125 warned that direct installation is deprecated in favor of
+`plugin@marketplace`. No marketplace registration, tag, release or
+alternative MCP installation is claimed.
 
 `tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
 agent body lengths, mappings/orphans and role-specific tool lists. This
@@ -1356,9 +1367,11 @@ specifications take precedence over community examples and repository stars.
 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | MIT | Secondary API/tool-surface comparison only; not installed |
 | [lamaalrajih/kicad-mcp](https://github.com/lamaalrajih/kicad-mcp) | MIT | Existing integration context, last push 2025-10-17; not a recommendation |
 
-The existing KiCad MCP project-structure query succeeded in this worktree;
+In the 2026-12-12 check the KiCad MCP project-structure query succeeded;
 netlist extraction failed with `Context is not available outside of a request`.
-Thus the connection is partially operational, not blanket verified.
+See [§5.2](#52-kicad-mcp-tools) for the separate 2026-12-14 synthetic
+comparison, source inspection and profile limits. Neither check validates
+the whole connection.
 Alternative repositories were assessed from public metadata/documentation,
 not installed or executed. Uncertain-license/small personal skill repositories
 were excluded from this register.
@@ -1383,7 +1396,7 @@ acceptance. Original CAD, circuit, firmware and findings were not changed.
 | MuJoCo analytic fixtures | MuJoCo **3.10.0** from the local package cache (the package host was unreachable; the repository simulator pins 3.12.0, so this is a different patch release). RK4 contact-free free fall over 1 s: error 3.8e−14 m (limit 1e−9 m). Torque-free asymmetric body spun near its unstable intermediate axis for 2 s: relative world-frame angular-momentum change 1.6e−9 (limit 1e−6). Euler timestep halving error ratio 2.000 (accepted 1.8–2.2). Limits were set before running. Same engine as the existing simulator, so this is an analytic model check, **not** independent-engine validation |
 | build123d / CadQuery | Not available: neither in local caches nor reachable from the package host. No execution of those CAD packages or their 3MF export is claimed |
 | Paper boundary evaluation | One combined bring-up/STEP-mismatch case, with skills and baseline: both 4/4 assertions. This does not demonstrate incremental skill benefit or full 13-skill behavioral coverage; human evaluation pending |
-| Remote plugin installation | Requires an authorized reachable ver2 revision; not executed or claimed from local installation |
+| Remote plugin installation | Not run on 2026-12-12. The separate post-merge GitHub result is recorded in [§18.1](#181-usage-and-verification). |
 
 The copied PCB source SHA-256 is
 `9e7f4e8e4474ae94ce4fee92a27cac9865064980bbf782fe76089893762c66e7`;

@@ -337,6 +337,12 @@ plan の調査中と承認待ちは metadata 上で似て見えます。
 [生成スキル一覧](skills-catalog.ja.md)が分野×工程と役割の対応表です。
 個人制作・投稿スキル、新リポジトリの作成は対象外です。
 
+[#84](https://github.com/ktanino10/ai-hardware-engineering-team/pull/84) でオフライン公開用の
+補助記録を更新したのは `AGENTS.md`、`AGENTS.ja.md`、`docs/language-coverage.json`、
+`tools/tests/test_rev5_offline_publication.py` の4件です。
+`642b453f` 時点のバイト数と SHA-256 は `prior_publication_support` に残し、
+凍結した11件の出力と過去の判定は変更していません（[移行記録](architecture-evolution.md#46-ver2-classified-electronics-skills-with-a-portable-plugin)）。
+
 `metadata` は文字列マップで、`discipline`、`phase`、`kind` を分類に使います。
 各役割の `metadata.skills` はカンマ区切りの文字列です。名前は変えず、
 description に日本語の起動語を入れ、1024文字以下にしました。
@@ -363,9 +369,9 @@ Design Complete や実機承認は別です。
 このリポジトリでは汎用 `SKILL.md` の正本を固定パスで読み、手動導入は不要です。
 これは明示的なファイル読込であり、ネストされたスキルの自動検出ではありません。
 App の公式設定に `enabledPlugins` はないため、未対応の設定、自動導入、
-MCP変更、フック、スキルの複製を追加していません。
+MCP サーバー設定、フック、スキルの複製を追加していません。
 
-他の電子工作リポジトリでは現在の CLI 契約を使います。
+以下は Copilot CLI 1.0.125 で個別に確認した直接導入の形式です。
 
 ```sh
 copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
@@ -373,11 +379,14 @@ copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-m
 copilot skill list --json
 ```
 
-Copilot CLI 1.0.125 でローカル導入と独立した利用先から13件の検出を確認しました。
-プラグインにエージェント、MCP、フックは含みません。このCLIは直接導入の将来の
-廃止を警告します。GitHub形式は新構成を含む到達可能なリビジョンが必要で、
-公開済みver2に対する検証は未実施です。タグ・リリース・マーケットプレイスの
-公開や代替MCPの導入はしていません。
+- **2026-12-12、ローカルパス**: 独立した利用先で13件の検出を確認しました。
+  エージェント、MCP 設定、フックは同梱しません。マージ前の GitHub 経由の確認は未実施でした。
+- **2026-12-14 JST、GitHub サブディレクトリ**: 隔離した `COPILOT_HOME` で v2.0.0 の直接導入に成功し、
+  manifest と全13スキルが [`main` の `8f00e758`](https://github.com/ktanino10/ai-hardware-engineering-team/tree/8f00e758c54a223118745a4083afccd80dea2428/plugins/hardware-maker-toolkit)
+  とバイト単位で一致しました。その後の変更版の導入やスキルの動作を保証するものではありません。
+
+この CLI は直接導入を非推奨とし、今後は `plugin@marketplace` を使うよう警告しました。
+マーケットプレイス登録、タグ、リリース、代替 MCP の導入はしていません。
 
 `tools/check_agent_frontmatter.py` は分類語彙、配置、description、エージェント本文の長さ、
 対応・孤立、役別のツール権限を検査します。`SKILL.md` の最上位項目は `name`、`description`、
@@ -406,8 +415,9 @@ URL、ライセンス、2026-12-12の確認日、実際の用途を
 公式仕様を優先し、GitHub組織のコミュニティ事例は公式仕様と区別します。
 参照元のコード・データシート・文書の転載はしていません。
 
-既存KiCad MCPのプロジェクト構造取得は成功しましたが、
+2026-12-12 の既存 KiCad MCP のプロジェクト構造取得は成功しましたが、
 ネットリスト抽出は `Context is not available outside of a request` で失敗しました。
+2026-12-14 の別の合成例と実装の確認、役別の権限は [§5.2](#52-kicad) に記載しています。
 接続全体が正常とは主張しません。代替MCPは公開情報による評価のみで、
 インストール・実行・設定変更をしていません。
 
@@ -429,5 +439,5 @@ RK4 による自由落下の誤差は 3.8e−14 m（基準 1e−9 m）、中間�
 基準は実行前に決めています。既存シミュレーターと同じエンジンなので、独立エンジンでの検証ではありません。
 build123d と CadQuery は取得できず、実行も 3MF 出力も未検証です。
 机上の境界評価はスキル有無とも4項目を満たしましたが、改善効果や全13件の行動評価の証明ではなく、
-人間の評価も未実施です。GitHub経由の導入確認は公開可能なver2リビジョン待ちです。
+人間の評価も当時は未実施です。マージ後の GitHub 経由の導入確認は [§18.1](#181-利用経路と確認) を参照してください。
 実機操作・設計承認・過去レビューの変更はしていません。
