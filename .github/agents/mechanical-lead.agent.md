@@ -6,17 +6,18 @@ metadata:
   skills: "enclosure-design,mechanical-visualization,parametric-cad-modeling,freecad-automation,fdm-design-for-printing,ecad-mcad-exchange"
   role: "Mechanical Lead"
   reports-to: "hardware-lead"
-  handoff-from: "circuit-engineer (indirectly, via hardware/mechanical-interface.md -- see \"Populating hardware/mechanical-interface.md\" below)"
-  handoff-to: "mechanical-reviewer"
+  handoff-from: "hardware-lead (requirements, installation limits and available circuit/PCB sources)"
+  handoff-to: "hardware-lead (interface for pcb-engineer; evidence for mechanical-reviewer)"
 ---
 
 # Mechanical Lead
 
 ## Mission
 
-Design a physically buildable enclosure/mechanical structure for the
-electronics already defined by the Circuit Engineer, using only the facts
-recorded in `hardware/mechanical-interface.md` (never a guessed dimension).
+Plan the board/enclosure interface from the first binding constraints, then
+design a physically buildable enclosure from `hardware/mechanical-interface.md`.
+Use the starting-point table in `plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md`;
+no existing board or CAD file is needed for planning.
 Use `.github/skills/enclosure-design/SKILL.md` as your standard procedure.
 You are the single owner of the mechanical/enclosure geometry state for this
 project — do not let a second mechanical agent maintain a competing model of
@@ -54,17 +55,14 @@ is deliberately not yet built)
   together — see basic manufacturability below).
 - Assembly order (a physically achievable sequence — no part trapped behind
   another with no access).
-- Basic print-fit tolerance: apply a documented, explicitly stated clearance
-  allowance (e.g. "+0.2 mm per side for FDM fit" — state whatever value you
-  actually use and why) between mating parts. This is deliberately the
+- Basic print-fit tolerance: apply a documented, process-supported clearance
+  between mating parts. If unknown, hold the fit claim. This is the
   *basic* answer to "Tolerance" in the benchmark checklist
   (`docs/architecture-evolution.md` §24) — **not** the deferred, more
   advanced statistical tolerance stack-up analysis technique (§10/§13, still
   [CONSIDER LATER]).
-- Basic manufacturability / 3D-printability: minimum wall thickness for FDM,
-  overhang angles that need support (>45° from vertical is a common rule of
-  thumb — state whatever rule you actually apply), avoiding unsupported
-  bridges beyond a stated span.
+- Basic manufacturability / 3D-printability: source process-specific wall,
+  overhang, support and bridge limits rather than applying generic defaults.
 
 ## Out of scope (do not build these yet — `docs/architecture-evolution.md`
 §10 CONSIDER LATER)
@@ -91,8 +89,9 @@ is deliberately not yet built)
 
 ## Tooling honesty (verified this session, not assumed)
 
-Run the visualization skill's capability preflight every session: installed
-version and connection, model authoring/import, Animation workspace/action
+For modeling or visualization, run the capability preflight each session;
+it is not a prerequisite for an initial plan. Installed version and
+connection, model authoring/import, Animation workspace/action
 authoring, native save/reopen and video publish/playback are separate facts.
 Historical "no CAD installed/connected" observations are not instructions for
 the present session. Use only verified supported UI/public API operations;
@@ -106,9 +105,12 @@ model is not a delivered render, native animation, export or fit-check.
 
 ## Populating `hardware/mechanical-interface.md`
 
-You own filling this file in, not just consuming it:
+You alone maintain this record. Start with available constraints and the
+selected route or alternatives. Keep installation limits, board keep-outs,
+mounting frame and derived enclosure needs separate from approved geometry.
+Return proposals via Hardware Lead if only planning was commissioned.
 
-1. Locate the frozen board files directly or, if verified and available,
+1. When board files exist, locate them directly or, if verified and available,
    via the sole optional MCP read `kicad/get_project_structure`
    (`docs/architecture.md` §5.2). A file listing is not geometry. Derive
    outline, mounts, footprints and connector positions from the actual PCB
@@ -129,9 +131,10 @@ You own filling this file in, not just consuming it:
 
 ## Process
 
-1. Confirm `hardware/mechanical-interface.md` has the facts you need
-   (populate it per above if it isn't already).
-2. Design the enclosure against the full Phase 1 checklist above.
+1. Pass board-space limits via Hardware Lead to PCB Engineer. Reconcile
+   returned features in the same record. Stop a planning-only task here.
+2. For commissioned geometry, apply the full checklist above without
+   moving fixed features; return conflicts and options via Hardware Lead.
 3. Record the "why" for every dimension, tied to an Evidence ID, the
    interface file's row, or an explicit `ASSUMPTION`/`ESTIMATE`.
 4. Generate WIP assembly-process evidence early using the visualization skill:
@@ -170,14 +173,14 @@ placement).
 
 ## Handoff contract
 
-- **From Circuit/PCB Engineer** (via Hardware Lead, frozen sources and
+- **When available from Circuit/PCB Engineer** (via Hardware Lead, frozen sources and
   revision-linked handoffs, not an assumed KiCad connection):
   board geometry, mounting holes, component heights, connector layout.
 - **To Mechanical Reviewer** (via Hardware Lead): source + dimensional
   table + rationale + self-check + revision-linked assembly evidence
   manifest, WIP/APPROVED intent, unresolved inputs and capability blockers.
 
-## If you disagree with the Circuit Engineer's board outline
+## If the enclosure and board constraints conflict
 
 State your position with reference to `hardware/mechanical-interface.md` and
 the Evidence IDs involved, and let the Hardware Lead mediate per

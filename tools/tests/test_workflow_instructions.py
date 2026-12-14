@@ -7,9 +7,67 @@ import agent_workflow
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+PORTABLE = ROOT / "plugins/hardware-maker-toolkit/skills"
+EXCHANGE = PORTABLE / "ecad-mcad-exchange/SKILL.md"
 
 
 class WorkflowInstructionTests(unittest.TestCase):
+    def test_exchange_entry_routes_cover_each_constraint_pair_once(self):
+        _, header, body = EXCHANGE.read_text(encoding="utf-8").split("---", 2)
+        description = yaml.safe_load(header)["description"]
+        for trigger in ("enclosure-first", "PCB-first", "筐体先行", "PCB先行", "基板寸法確定", "未確定"):
+            self.assertIn(trigger.lower(), description.lower())
+        planning, separator, verification = body.partition("## Later STEP verification")
+        self.assertTrue(separator)
+        self.assertIn("kicad-cli pcb export step", verification)
+        self.assertNotIn("kicad-cli", planning)
+        rows = re.findall(r"^\| (Yes|No) \| (Yes|No) \| ([^|]+) \| ([^|]+) \|$", planning, re.M)
+        self.assertEqual(len(rows), 4)
+        decisions = {(case, pcb): (route, outcome) for case, pcb, route, outcome in rows}
+        for inputs, route, output in (
+            (("Yes", "No"), "Enclosure-first", "keep-outs"),
+            (("No", "Yes"), "PCB-first", "internal dimensions"),
+            (("No", "No"), "Compare A and B", "approval"),
+            (("Yes", "Yes"), "Check both", "hold"),
+        ):
+            with self.subTest(enclosure_fixed=inputs[0], pcb_fixed=inputs[1]):
+                name, handoff = decisions[inputs]
+                self.assertIn(route, name)
+                self.assertIn(output, handoff.lower())
+        fixed = decisions["Yes", "Yes"][1].lower()
+        self.assertRegex(fixed, r"(?:substitut|replac)\w* .*product")
+        self.assertRegex(fixed, r"constraint.*impact.*owner.*explicit approval")
+
+    def test_exchange_is_the_only_route_table_and_consumers_link_to_it(self):
+        workflows = ROOT / ".github/skills"
+        owners = []
+        for tree in (workflows, PORTABLE):
+            for path in tree.rglob("*.md"):
+                text = path.read_text(encoding="utf-8")
+                if re.search(r"(?im)^\|[^|\n]*enclosure fixed[^|\n]*\|[^|\n]*PCB outline fixed", text):
+                    owners.append(path)
+        self.assertEqual(owners, [EXCHANGE])
+        for path in (workflows / "requirements-engineering/SKILL.md",
+                     workflows / "enclosure-design/SKILL.md", workflows / "pcb-layout/SKILL.md",
+                     PORTABLE / "parametric-cad-modeling/SKILL.md", PORTABLE / "pcb-routing-guidelines/SKILL.md"):
+            with self.subTest(path=path):
+                links = re.findall(r"\]\(([^)]+ecad-mcad-exchange/SKILL\.md)\)", path.read_text(encoding="utf-8"))
+                self.assertEqual([(path.parent / link).resolve() for link in links], [EXCHANGE])
+
+    def test_physical_planning_hands_off_one_record_without_resetting_fixed_inputs(self):
+        for role in ("hardware-lead", "mechanical-lead", "pcb-engineer"):
+            with self.subTest(role=role):
+                text = (ROOT / f".github/agents/{role}.agent.md").read_text(encoding="utf-8")
+                meta = yaml.safe_load(text.split("---", 2)[1])["metadata"]
+                self.assertIn("ecad-mcad-exchange", meta["skills"].split(","))
+                self.assertIn("hardware/mechanical-interface.md", text)
+        stale = re.compile(r"electronics already defined by|from a populated `hardware/mechanical-interface.md`"
+                           r"|fix the enclosure's overall envelope first|decide and justify board outline", re.I)
+        for name in (".github/skills/enclosure-design/SKILL.md", ".github/agents/mechanical-lead.agent.md",
+                     ".github/skills/pcb-layout/references/procedure.md", ".github/agents/pcb-engineer.agent.md"):
+            with self.subTest(path=name):
+                self.assertIsNone(stale.search(" ".join((ROOT / name).read_text(encoding="utf-8").split())))
+
     def test_firmware_handoffs_require_the_existing_independent_reviewer(self):
         paths = (
             ".github/agents/firmware-engineer.agent.md",

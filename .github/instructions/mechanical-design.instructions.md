@@ -3,6 +3,11 @@ description: 'Mechanical/assembly artifacts require source-linked WIP versus app
 applyTo: 'hardware/mechanical/**,hardware/mechanical-interface.md,visualization/assembly-viewer/**'
 ---
 
+- Mechanical Lead maintains the one `hardware/mechanical-interface.md`
+  record from initial planning through verification. Use the starting-point
+  table in `plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md`.
+  Keep binding constraints distinct from proposals and unknowns; a plan
+  without geometry is not clearance evidence.
 - Every dimension in an enclosure design must trace to a
   `hardware/mechanical-interface.md` row, an Evidence ID
   (`DS-<CATEGORY>-<NNN>`, `datasheets/evidence-log.md`) for a mechanical
@@ -63,6 +68,8 @@ applyTo: 'hardware/mechanical/**,hardware/mechanical-interface.md,visualization/
   disciplines' findings live in one `validation/open-issues.md`).
 - A basic, explicitly stated print-fit clearance allowance and
   manufacturability rule set (minimum wall thickness, overhang angle, bridge
-  span) is required for Phase 1; a full statistical tolerance stack-up
-  analysis is deliberately out of scope until a real project needs it
+  span) remains required for Phase 1 mechanical design. During initial
+  planning, keep unsupported limits `UNKNOWN` and withhold fit claims.
+  A full statistical tolerance
+  stack-up analysis is deliberately out of scope until a real project needs it
   (`docs/architecture-evolution.md` §10/§13).

@@ -29,6 +29,8 @@ GitHub Copilot 上で動く**マルチエージェント型ハードウェア開
 - **必要な箇所だけ読む**: [構成ガイド](docs/architecture.ja.md)と[開発フロー](docs/workflow.ja.md)で、
   役割、証拠、ゲート、各段階の前提条件を確認します。毎回すべての過去記録を読む必要はありません。
 - **設計を始める**: [make-circuit](docs/commands/make-circuit.ja.md)の開始プロンプトを使います。
+  [基板と筐体の初期計画](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)には
+  固定条件を伝えます。基板データや CAD がない段階でも、筐体先行と PCB 先行を比較できます。
 - **組立を扱う**: [組立証拠](docs/assembly-evidence.ja.md)で、早期 WIP 証拠、Fusion の
   ネイティブ成果物と動画、承認後に公開する組立資料を区別します。
 - **Cube の物理シミュレーション**: [実行・表示手順](simulation/README.md)と
@@ -48,7 +50,7 @@ GitHub Copilot 上で動く**マルチエージェント型ハードウェア開
 | 電子回路 | [Hardware Reviewer](.github/agents/hardware-reviewer.agent.md) | 回路・PCB の独立レビュー |
 | 電子回路 | [Power Engineer](.github/agents/power-engineer.agent.md) | 必要に応じたシステム電源構成 |
 | 電子回路 | [PCB Engineer](.github/agents/pcb-engineer.agent.md) | WIP 物理インターフェース準備と承認後の PCB 設計 |
-| 機械 | [Mechanical Lead](.github/agents/mechanical-lead.agent.md) | 形状設計と組立証拠 |
+| 機械 | [Mechanical Lead](.github/agents/mechanical-lead.agent.md) | 基板と筐体の共通記録、形状設計と組立証拠 |
 | 機械 | [Mechanical Reviewer](.github/agents/mechanical-reviewer.agent.md) | 形状・組立・製造条件の独立レビュー |
 | 機械 | [Manufacturing Engineer](.github/agents/manufacturing-engineer.agent.md) | 構造上の前提を実現する製造条件 |
 | ファームウェア | [Firmware Engineer](.github/agents/firmware-engineer.agent.md) | 実際のピン割り当てに沿ったドライバー実装 |

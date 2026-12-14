@@ -11,8 +11,8 @@ metadata:
 
 ## Purpose
 
-Standard procedure for going from a populated `hardware/mechanical-interface.md`
-to a defensible, physically buildable enclosure design, with every dimension's
+Plan the physical interface and, when commissioned, turn its supported
+constraints into a buildable enclosure design, with every dimension's
 "why" recorded — the standard operating procedure behind
 `.github/agents/mechanical-lead.agent.md`. Scoped to the Phase 1 subset only
 (`docs/architecture-evolution.md` §10/§13): spatial layout, PCB mounting,
@@ -20,47 +20,47 @@ connector accessibility, component-height clearance, internal clearance,
 fastener placement, wall thickness, assembly order, basic print-fit
 tolerance, and basic manufacturability/3D-printability.
 
-## Preconditions
+## Planning entry
 
-- `hardware/mechanical-interface.md` is populated (or you populate it
-  yourself as the first step — see `.github/agents/mechanical-lead.agent.md`,
-  "Populating hardware/mechanical-interface.md") with at least: board
-  outline, mounting hole positions, max component height (top+bottom), and
-  connector locations. Any field you cannot confirm is `UNKNOWN`/
-  `ASSUMPTION`/`ESTIMATE`, never a silent guess
-  (`.github/instructions/mechanical-design.instructions.md`).
-- Discover current model/animation/save/export capabilities using
-  `.github/skills/mechanical-visualization/SKILL.md`; do not treat a
-  historical no-CAD observation as current. Source/text-only output is
-  an honest WIP fallback, not a completed assembly package.
+Use the starting point and handoff in
+[ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md).
+Start from requirements even without a PCB, populated interface or CAD
+runtime. Mechanical Lead maintains `hardware/mechanical-interface.md`;
+preserve fixed features and distinguish sourced dimensions, derived limits,
+assumptions and `UNKNOWN` fields. Pass board-space constraints to PCB
+Engineer through Hardware Lead and incorporate returned facts in that
+same record. A planning-only task ends with the proposed record, options
+and next checks, not a model, STEP file or fit verdict.
 
-## Procedure
+## Geometry and assembly evidence
+
+For commissioned geometry, verify model/animation/save/export capabilities
+using `.github/skills/mechanical-visualization/SKILL.md`. A missing tool
+limits the corresponding output, not the initial planning step.
 
 1. **Confirm the interface data.** Read `hardware/mechanical-interface.md` in
    full. For UNKNOWN dependencies, route source investigation or a concrete
    alternative through Hardware Lead; stop relying on that value, not all
    WIP evidence generation. Preserve human architecture/safety decisions
    (`docs/architecture.md` §10); do not substitute a guessed number.
-2. **Fix the enclosure's overall envelope first, serially**: outer
-   dimensions, wall split (lid/base), wall thickness. This is the mechanical
-   equivalent of fixing shared rails/ground/pins before sub-block design in
-   `.github/skills/schematic-design/SKILL.md` — later checklist items depend
-   on this being stable.
+2. **Respect the selected constraints.** Develop only open enclosure
+   features. Check the internal and external limits against the board and
+   its service paths. Hold conflicts and return options; never silently
+   change an existing envelope, mounting pattern or approved board.
 3. **Design against the full mandatory checklist** — see
    `.github/agents/mechanical-lead.agent.md` for the exact list (enclosure/
    spatial layout, PCB mounting, connector accessibility, component-height
    clearance top+bottom, internal clearance/interference, fastener placement,
    wall thickness, assembly order, basic print-fit tolerance, basic
    manufacturability/3D-printability).
-4. **State a single, explicit print-fit clearance allowance** (e.g. "+0.2 mm
-   per side") and apply it consistently everywhere two parts mate. This is
-   the *basic* Phase 1 answer to tolerance — do not attempt a full tolerance
+4. **Document the process-supported print-fit allowance** and apply it
+   consistently at the relevant mating surfaces. An unspecified allowance
+   remains `UNKNOWN`, not a default. Do not attempt a full tolerance
    stack-up analysis (deferred, `docs/architecture-evolution.md` §10/§13).
-5. **State a single, explicit manufacturability rule set** you're designing
-   against (minimum wall thickness, maximum unsupported overhang angle,
-   maximum unsupported bridge span, assumed print material) as an
-   `ASSUMPTION` if the human hasn't specified a printer/material — do not
-   silently assume one without saying so.
+5. **State the process basis** for wall, overhang and bridge limits.
+   Separate proposed process assumptions from measured capabilities.
+   If material or printer data is missing, leave dependent dimensions
+   `UNKNOWN` and request the relevant process evidence.
 6. **Record the "why" for every dimension**, tied to a
    `hardware/mechanical-interface.md` row, an Evidence ID (for any mechanical
    part's manufacturer spec, e.g. a heat-set insert — reuse
@@ -84,7 +84,7 @@ tolerance, and basic manufacturability/3D-printability.
    (`.github/skills/mechanical-review/SKILL.md`) before handing off — the
    goal is to catch the obvious issues yourself so independent review finds
    the subtler ones, not to skip review.
-10. **Hand off** to the Mechanical Reviewer: source + dimensional table +
+10. **Hand off** via Hardware Lead for independent review: source + dimensional table +
     rationale + self-check + revision-linked assembly manifest and open
     UNKNOWN/capability blockers. Request early blocker review even if
     incomplete; APPROVED documentation remains behind independent acceptance,
@@ -111,7 +111,7 @@ derived visualizations, measured safety constants, previously accepted risks,
 live upstream re-verification and logging deliberately out-of-scope items as
 separate findings.
 
-## Output
+## Geometry output
 
 `.scad` file + dimensional-spec table (both under `hardware/mechanical/`) +
 design rationale log + self-check results + the WIP assembly evidence
@@ -120,9 +120,8 @@ manifest/package in `docs/assembly-evidence.md`, referencing
 
 ## Common failure modes to avoid
 
-- Designing fastener bosses/cutouts before the overall envelope (outer
-  dimensions, wall thickness) is fixed — later changes can silently
-  invalidate earlier placements.
+- Finalizing bosses or cutouts against tentative dimensions, or treating
+  an early space allocation as proof of fit.
 - Stating a print-fit clearance allowance once and then not actually applying
   it at every mating surface.
 - Claiming a dimension "should fit" without checking it against the actual
@@ -138,7 +137,6 @@ required in this repository. These procedures do not replace the gates above.
 
 - [parametric-cad-modeling](../../../plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md)
 - [freecad-automation](../../../plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md)
-- [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
 - [fdm-design-for-printing](../../../plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md)
 
 Run `python3 tools/check_mechanical_pcb_sync.py` separately when its

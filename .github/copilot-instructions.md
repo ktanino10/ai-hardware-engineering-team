@@ -36,7 +36,7 @@ profile, old review or evolution record. Full scope/history remains in
 | `component-engineer` | Compare at least three source-grounded candidates when feasible; recommend, do not self-approve key parts. |
 | `circuit-engineer` | Actual circuit from approved parts/sources, with rationale for each decision. |
 | `hardware-reviewer` | Independent electrical and PCB review, including current/thermal/layout and foresight checks. |
-| `mechanical-lead` | Sole mechanical geometry owner; interface contract and early WIP assembly-process evidence. |
+| `mechanical-lead` | Maintains the single enclosure/PCB interface record; sole mechanical geometry owner and producer of early WIP assembly evidence. |
 | `mechanical-reviewer` | Independent geometry, assembly and manufacturing-process assessment, including foresight. |
 | `firmware-engineer` | Driver bring-up from the stable actual pin/interface contract; not deployable attitude control. |
 | `firmware-reviewer` | Independent firmware and premise review; findings in `firmware/<board>/<board>-firmware-review.md`. |
@@ -138,6 +138,11 @@ before flashing firmware to real hardware for the first time. Full list:
 To start or resume a design cycle, use `docs/commands/make-circuit.md`. For
 phase-by-phase detail (entry/exit criteria per phase, parallelization
 rules, conflict resolution), see `docs/workflow.md`.
+
+For enclosure and PCB planning, Hardware Lead uses the
+[ECAD-MCAD starting-point table](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+at requirements intake. No existing board is required. Initial constraints
+are not permission for PCB work; Phase 4a and full layout retain their gates.
 
 For multi-part assemblies, follow `docs/assembly-evidence.md` and
 `.github/skills/mechanical-visualization/SKILL.md` during design, not only

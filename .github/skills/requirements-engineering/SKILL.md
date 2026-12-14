@@ -47,6 +47,13 @@ At the start of a design cycle, or whenever requirements change materially
      interfaces), environmental (temperature range, vibration if
      applicable), mechanical/form factor, safety/regulatory,
      non-functional (cost target, schedule)
+   - For a PCB and enclosure, apply the
+     [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+     starting-point table now, without requiring CAD files. Capture what
+     is binding, who can change it and the decision or comparison still
+     needed. Pass proposed fields to Mechanical Lead via Hardware Lead for
+     `hardware/mechanical-interface.md`. Link the requirements rather than
+     maintaining a second set of dimensions. This is not layout authority.
 5. **Write `requirements/requirements.md`** using its template. Every
    requirement gets a stable ID (e.g. `REQ-001`) so
    `requirements/traceability-matrix.md` can reference it later.

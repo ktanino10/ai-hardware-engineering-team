@@ -46,7 +46,10 @@ leaves an evidence trail a human can audit later.
   phase-specific prerequisites and conflict resolution. Read the applicable
   sections rather than loading all historical guidance for every task.
 - **To start a design cycle**: [`docs/commands/make-circuit.md`](docs/commands/make-circuit.md)
-  has a copy-pasteable kickoff prompt.
+  has a copy-pasteable kickoff prompt. For a PCB and enclosure, give the
+  [interface planner](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+  any fixed constraints. It can compare enclosure-first and PCB-first
+  approaches before board files or CAD exist.
 - **For assemblies**: [`docs/assembly-evidence.md`](docs/assembly-evidence.md)
   defines early WIP assembly evidence, requested Fusion native/video
   deliverables and separately gated approved documentation.

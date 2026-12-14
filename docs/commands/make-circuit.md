@@ -13,6 +13,13 @@ Even a rough draft is fine — Phase 1 (Requirements Engineering) will help
 sharpen it. If you don't have a requirements file yet, say so in your prompt
 and the Hardware Lead will start there.
 
+For an enclosure and PCB, list what cannot change, its source and revision,
+and what is still open. No board file or CAD model is needed for the
+[initial interface plan](../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md).
+An enclosure-first example is “The housing is fixed; show usable board
+space and keep-outs.” A PCB-first example is “Only the board outline is
+fixed; show the enclosure limits and which measurements are still needed.”
+
 ## 2. Standard kickoff prompt (copy-paste and adjust the bracketed parts)
 
 ```
@@ -39,6 +46,11 @@ Rules:
 - Never guess a component spec. Cite Evidence IDs (datasheets/evidence-log.md)
   for every non-trivial numeric claim. Mark anything unconfirmed as UNKNOWN
   and escalate to me rather than guessing.
+- For enclosure/PCB work, use ecad-mcad-exchange at intake. Fixed inputs:
+  <enclosure limits, PCB dimensions, sources and revisions, or undecided>.
+  Respect fixed constraints. If neither is fixed, compare both directions
+  and recommend a next check before approval. Hold conflicts with options.
+  Request one handoff for hardware/mechanical-interface.md, not two designs.
 - Parallelize candidate research and independent sub-blocks per
   docs/architecture.md section 4; keep integration, requirements sign-off,
   and the review verdict serial. Activate only roles needed now, not every role.
@@ -121,8 +133,9 @@ met; do not use scheduled prompts as an unlimited retry loop.
   (Phase 1 of the multidisciplinary evolution —
   `docs/architecture-evolution.md` §31; `docs/workflow.md` Phase 8-10): when
   required physical interfaces are identified, add to the kickoff:
-  "Have Hardware Lead route missing PCB facts through scoped WIP physical
-  preparation (Phase 4a), not wait for Design Complete or general routing.
+  "Use the initial interface record. Once the circuit source and approved
+  parts support Phase 4a, have Hardware Lead commission only the missing
+  board facts, without waiting for Design Complete or general routing.
   Use source-linked provisional inputs with explicit gaps; finalized board
   dimensions still require confirmed sources. Have Mechanical Lead populate
   `hardware/mechanical-interface.md` and design an enclosure

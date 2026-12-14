@@ -28,9 +28,8 @@ Hardware Lead だけが共有台帳・分野別レビュー記録に所見・判
 
 要件 → 部品 → 資料確認 → 回路 → 独立レビュー → 検証 → 共通ゲートが基軸です。
 レビュー・検証の欠陥は設計へ戻します。
-機械の Phases 8–10 は物理情報が分かった Phase 4 から分岐し、
-Design Complete を待たず WIP 証拠を作り、同じゲートへ戻ります。
-PCB 情報が不足すれば Phase 4a で限定的に準備します。
+筐体・基板の初期計画は Phase 1 から可能です。機械の Phases 8–10 は基板がない段階でも
+既知の物理制約を使い、Phase 4・4a の根拠を順次取り込んで WIP 証拠を作り、同じゲートへ戻ります。
 
 Firmware の Phase 11 もピン・インターフェース確定後に分岐しますが、ハードウェアのゲートに合流しません。
 Power の Phase 12 は実負荷が分かる Phase 2 から分岐して、電源回路設計の前に人間承認を得ます。
@@ -43,6 +42,9 @@ Simulation の Phase 4b は承認された物理の問いがあれば要件段�
 
 **担当**: Hardware Lead と人間。requirements-engineering スキルを使います。
 目標が提示されたら、曖昧さ、測定可能性、優先度、環境・安全・インターフェースの不足を整理します。
+筐体と基板はファイルの有無ではなく固定条件で
+[初期の進め方](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)を選びます。
+Phase 8 への引き継ぎ案を作り、推奨だけで寸法や構成を確定しません。
 `requirements/requirements.md` を人間が承認し、traceability の行を `Pending` で初期化したら引き継ぎます。
 単一の承認なので並列化しません。
 
@@ -77,8 +79,8 @@ KiCad の接続は同一入力の本体結果と照合します。MCP は参考�
 **担当**: Lead が範囲を定めた PCB Engineer。回路接続は Circuit Engineer、筐体形状は Mechanical Lead のままです。
 特定の回路入力リビジョンと承認済み部品で限定した物理の問いに答えます。
 Design Complete や最終 board outline は開始条件ではありません。
-package / footprint、両面の搭載 envelope、嵌合済み connector、暫定外形・穴・配置、
-挿入・工具余裕、実際の routing / DRC 状態を記録します。
+初期の記録にある制約を守り、未確定の外形・穴・配置だけを暫定提案します。
+package / footprint、両面の搭載 envelope、嵌合済み connector、挿入・工具余裕、実際の routing / DRC 状態を記録します。
 不明値には調査担当を付け、完成して見せるために部品や接続を発明しません。
 
 出力は出典・リビジョン付き **WIP - NOT ASSEMBLY READY** の証拠と不明点です。
@@ -130,16 +132,20 @@ Evidence ID 付き重大度を分類し、レビュー報告と共有 backlog �
 成功は人間へ報告し、組立の APPROVED 公開には同じリビジョンの独立受け入れも要求します。
 早期 WIP や CI はゲート・実機許可を免除しません。
 
-### Phase 8 — 電子回路から機械への引き継ぎ
+### Phase 8 — 基板と筐体のインターフェース引き継ぎ
 
-**担当**: Mechanical Lead が抽出、Hardware Lead が分野間完成と不足調査を調整。
+**担当**: Mechanical Lead が記録を一元管理し、Hardware Lead が分野間完成と不足調査を調整。
 真の分野間トレードオフは Systems Engineer が評価します。
 必要な物理 interface が特定されれば開始でき、Phase 7 は前提ではありません。
 外形、穴、部品高さ、connector は最終値として扱う前に安定した一次入力が必要ですが、
 それを解決する WIP 証拠の作成を待たせません。
 
-`hardware/mechanical-interface.md` をファイル一覧だけでなく、固定した基板ファイルや設計担当・人間の出典付き入力で埋め、
+Phase 1 の案と出典付き入力を `hardware/mechanical-interface.md` に集約します。
+利用可能な領域・禁止域を Hardware Lead 経由で PCB Engineer に渡し、戻った形状・支持・挿抜条件も
+同じ記録・座標系で照合します。基板データがあれば一覧だけでなく固定した実ファイルを使い、
 各欄を `CONFIRMED` / `ASSUMPTION` / `ESTIMATE` / `UNKNOWN` とします。
+矛盾は代案を示して保留し、形状が揃ってから同じスキルで STEP 照合と搭載・移動時の干渉確認を行います。
+計画段階の見積もりは適合の証明ではありません。
 搭載・嵌合状態、全 board/sensor/driver/power、支持・絶縁・保持 harness を含めます。
 必須欄に暫定値または具体的な UNKNOWN 調査担当・次の対応があれば WIP を進められますが、
 不明点があるまま最終受け入れにはしません。
@@ -213,7 +219,7 @@ repository-local の guard は試行、入力・設定、出力ハッシュを�
 session SQL `todos` / `todo_deps` は計画用であり、共有実行の権威ではありません。
 新 todo で完了済み・阻害済み仕事をやり直しません。
 
-機械は必要に応じ Phase 4a → interface → design → WIP evidence → 再検査 → 独立レビュー →
+機械は Phase 1 の計画 → interface（条件が揃えば Phase 4a の結果を反映）→ design → WIP evidence → 再検査 → 独立レビュー →
 直列記録 → 共通ゲートへ進みます。firmware は実装 → 再検査 → 独立レビュー → 直列記録の別経路、
 power は candidate → proposal → human gate → power circuit と先行します。
 組立の永続引き継ぎは[リビジョン manifest](assembly-evidence.ja.md)であり、「見た目は大丈夫」ではありません。

@@ -21,6 +21,10 @@ applyTo: 'hardware/**,bom/**'
   `validation/change-impact-matrix.md` entry before human approval.
 - Keep `hardware/power-budget.md` current whenever a subsystem's
   current/power draw changes.
+- Before PCB work, check `hardware/mechanical-interface.md` for binding
+  features, usable regions and keep-outs. A proposed allocation is not a
+  fixed outline. Return conflicts and options through Hardware Lead rather
+  than adjusting a fixed dimension to make layout fit.
 - For integrated assembly changes, provide the actual populated/mated
   PCB/module envelopes, mounts, connector/power interfaces and source
   references to Mechanical Lead via Hardware Lead. Sourceable gaps require

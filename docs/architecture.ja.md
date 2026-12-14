@@ -21,7 +21,7 @@
 Hardware Reviewer の `CRITICAL` / `HIGH` は Circuit Engineer へ戻し、
 修正箇所とその影響範囲を再レビューします。形式的な追認で済ませません。
 
-物理インターフェースが分かれば機械設計・組立証拠を WIP として始められます。
+要件整理から筐体・基板の条件を検討し、物理インターフェースが分かれば機械設計・組立証拠を WIP として始められます。
 Mechanical Reviewer の重大指摘は Mechanical Lead へ戻し、
 電子回路と機械の指摘は同じ `validation/open-issues.md` と同じゲートに集約します。
 不足する PCB 寸法は Phase 4a の限定物理準備で供給できますが、
@@ -40,7 +40,7 @@ APPROVED 組立資料はゲートと該当リビジョンの独立受け入れ�
 | Component Engineer | 実行可能なら3候補以上の一次資料比較、EOL・供給・開発環境評価、推奨 | 回路構成の最終決定 |
 | Circuit Engineer | 承認済み部品と資料に基づく回路・設計理由 | 自分の設計の独立承認 |
 | Hardware Reviewer | 回路・PCB の独立した反証的レビューと重大度判定 | 自分で設計を修正すること |
-| Mechanical Lead | 機械形状、筐体、WIP 組立・搭載・各工程の証拠、Fusion 成果物 | 電子回路の編集、可視化中の無断再設計、自己承認 |
+| Mechanical Lead | 基板と筐体の共通記録、機械形状、筐体、WIP 組立・搭載・各工程の証拠、Fusion 成果物 | 電子回路の編集、可視化中の無断再設計、自己承認 |
 | Mechanical Reviewer | 形状、組立証拠、製造条件の独立評価。WIP 阻害評価と最終受け入れを区別 | 形状修正、動画・CI による安全認証 |
 | Firmware Engineer | 安定した実ピン・インターフェースに沿ったドライバー初期化と設計理由 | 実機向け制御・センサー融合、回路変更、自己承認、flash 許可 |
 | Power Engineer | 起用時のシステム電源構成提案、複数レール予算 | 変換回路の詳細実装、特定部品選定、電源構成の自己承認 |
@@ -350,8 +350,12 @@ description に日本語の起動語を入れ、1024文字以下にしました�
 長い手順は対象スキルの `references/` を必要時に読みます。
 
 参照方向は固有から汎用への一方向です。汎用スキルは固有の役割、パス、
-Evidence ID に依存しません。ECAD–MCAD は既存の
-`tools/check_mechanical_pcb_sync.py` を補完し、置き換えません。
+Evidence ID に依存しません。要件整理に分類した
+[ECAD–MCAD 連携](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+が、初期方針の選択と後段の STEP 照合の正本です。Hardware Lead が調整し、Mechanical Lead が
+`hardware/mechanical-interface.md` を一元管理し、PCB Engineer はその制約内で作業します。
+初期計画には CAD は不要で、Phase 4a や全配線の許可にはなりません。
+後段の確認は既存の `tools/check_mechanical_pcb_sync.py` を補完し、置き換えません。
 そのチェックだけで開口・高さ・組立全体のクリアランスを保証しません。
 回路SPICEは回路担当、剛体シミュレーションは従来の担当範囲です。
 基板立ち上げは通電前の手順・測定記録で、ドライバーファームウェアとは別です。

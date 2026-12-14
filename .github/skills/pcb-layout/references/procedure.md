@@ -25,8 +25,12 @@ geometry for assembly evidence before Design Complete. Do not expand that
 exception into general routing or a fabrication-ready claim while the
 schematic is still iterating.
 
-## Inputs
+## Inputs for PCB work, not initial space planning
 
+- The current `hardware/mechanical-interface.md` handoff: fixed features,
+  available regions, keep-outs, permitted heights, datum and open inputs.
+  Return constraints and conflicts through Hardware Lead; Mechanical Lead
+  maintains the record. Do not restart the choice of planning direction.
 - The real KiCad project (`hardware/schematic/<board>/`) and its schematic
   design document (`hardware/schematic/<board>-design.md`) — the net-by-net
   and parts-list sections are your authoritative connectivity source.
@@ -46,8 +50,8 @@ schematic is still iterating.
    Circuit Engineer. Do not fill missing facts with guessed dimensions.
 2. Source package/footprint dimensions and populate physical envelopes on
    both board faces, including fully mated connectors, mounting/insulation
-   and insertion/tool-access allowances. Prepare provisional outline,
-   hole/mount and placement geometry only as needed for assembly planning;
+   and insertion/tool-access allowances. Retain fixed outline and mounts.
+   Propose geometry only for open features within the supplied limits;
    distinguish sourced dimensions, engineering allocations and UNKNOWNs.
 3. Hand off revision-linked **WIP - NOT ASSEMBLY READY** geometry and
    measurements to Mechanical Lead via Hardware Lead, including owners/
@@ -82,7 +86,10 @@ schematic is still iterating.
    stated power rating) constrains which footprint is physically valid —
    check it before defaulting to whatever package size the rest of the
    board uses.
-3. **Decide and justify board outline + layer stack-up.** Never default to
+3. **Check the board outline and layer stack-up against the handoff.**
+   Keep fixed features unchanged; only propose and justify open choices.
+   On conflict, hold the affected work and return alternatives for approval
+   rather than resizing or overwriting constraints. Never default to
    a layer count or size. Real inputs to weigh: summed footprint/courtyard
    area plus assembly/routing margin, any stated board-size requirement,
    and whether the design's own record already flags a real reason a

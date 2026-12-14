@@ -43,7 +43,9 @@ flowchart LR
     E -- "clear" --> F["6. Validation"]
     F -- "issue found" --> D
     F --> G["7. Design Complete\nGate"]
-    D -- "known/provisional physical interfaces" --> H8["8. Electronics->Mechanical\nHandoff"]
+    A -- "installation and fixed constraints" --> I["Enclosure/PCB plan\nno layout"]
+    I --> H8["8. Shared physical\ninterface handoff"]
+    D -- "available circuit facts" --> H8
     D -- "bounded source snapshot" --> P4A["4a. PCB WIP\nphysical preparation only"]
     P4A -- "populated/mated envelopes + provisional mounts" --> H8
     H8 --> H9["9. Mechanical Design\n+ WIP assembly evidence"]
@@ -60,11 +62,11 @@ flowchart LR
     SR -- "conditional design implications, no gate approval" --> A
 ```
 
-Phases 8-10 (Mechanical, Phase 1 of the multidisciplinary evolution —
-`docs/architecture-evolution.md` §27) fork from Phase 4 rather than waiting
-for Phase 7, and feed back into the same Phase 7 gate — see Phase 8's entry
-criteria below for why. Phase 11 (Firmware, Phase 2 of the multidisciplinary
-evolution — `docs/architecture-evolution.md` §32) also forks from Phase 4,
+Planning starts in Phase 1. Phases 8-10 can use available physical
+constraints before a board exists and incorporate Phase 4/4a evidence as
+it becomes available. They feed back into the same Phase 7 gate — see
+Phase 8's entry criteria. Phase 11 (Firmware, Phase 2 of the multidisciplinary
+evolution — `docs/architecture-evolution.md` §32) forks from Phase 4,
 for the same data-driven reasoning, but does **not** feed back into Phase
 7's gate — see Phase 11's entry/exit criteria below for why firmware
 bring-up is intentionally not a sixth Design Complete condition. Phase 12
@@ -90,6 +92,10 @@ existing Design Complete / independent review / named human approval path.
 - **Activities**: detect ambiguity, quantify (turn vague statements into
   measurable, testable requirements), prioritize (Must/Should/Could), detect
   conflicts/gaps (missing environmental, safety, interface requirements).
+  For enclosure and board work apply the
+  [initial planning table](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+  to binding constraints, not file availability. Return a proposed handoff
+  for Phase 8; a recommendation fixes neither dimensions nor architecture.
 - **Exit criteria**: `requirements/requirements.md` filled in and
   human-approved (architecture-defining requirements are a HITL gate per
   architecture.md §10).
@@ -155,9 +161,10 @@ existing Design Complete / independent review / named human approval path.
   Missing facts are explicit UNKNOWNs with source-investigation owners.
   Design Complete and a finalized outline are **not** entry conditions for
   this preparation, because the resulting geometry helps resolve Phases 8-10.
-- **Activities**: source packages/footprints, populate board-face and mated
-  connector envelopes, and prepare provisional outline, mounts and placement
-  geometry needed for assembly planning. State source dimensions versus
+- **Activities**: respect the existing interface limits. Source packages
+  and footprints, populate board-face and mated connector envelopes, and
+  propose only open outline, mount and placement features needed for
+  assembly planning. State source dimensions versus
   allocations/UNKNOWNs, insertion/tool-access allowances and actual routing/
   DRC status. Route schematic gaps to Circuit Engineer; do not invent parts,
   connectivity or safety decisions to make an envelope look complete.
@@ -251,9 +258,9 @@ existing Design Complete / independent review / named human approval path.
   planning/animation and blocker review occur before this gate to expose
   faults; they do not waive it or the named physical-action safety gates.
 
-### Phase 8 — Electronics → Mechanical Handoff *(Phase 1 of the
+### Phase 8 — PCB and enclosure interface handoff *(Phase 1 of the
 multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
-- **Owner**: Mechanical Lead (extraction), Hardware Lead (overall interface
+- **Owner**: Mechanical Lead (single record), Hardware Lead (overall interface
   completion and source-gap routing to existing Circuit/PCB/Mechanical/
   Manufacturing specialists; Systems Engineer for genuine boundary trade-offs).
 - **Entry criteria**: Required physical subassemblies/interfaces are
@@ -263,9 +270,14 @@ multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
   evidence needed to resolve them. This is **data-driven, not gate-driven**:
   Phase 7 need not have passed. Mark assumptions/UNKNOWNs and re-enter this
   phase when upstream geometry changes.
-- **Activities**: Mechanical Lead populates `hardware/mechanical-interface.md`
-  from frozen board files and source-linked Circuit/PCB/human inputs, never
-  a project listing alone (architecture.md §5.2).
+- **Activities**: Mechanical Lead maintains `hardware/mechanical-interface.md`
+  from the Phase 1 plan and source-linked inputs. Send board-space limits
+  and keep-outs to PCB Engineer via Hardware Lead; reconcile returned
+  geometry and mounting/access requirements in the same frame and record.
+  Use frozen board files when available, never a project listing alone.
+  Hold incompatible constraints for a decision with alternatives. Check
+  installed and moving clearances once geometry exists; earlier estimates
+  are not proof of fit. Use the same exchange skill for later STEP checks.
   Every field is marked `CONFIRMED` / `ASSUMPTION` /
   `ESTIMATE` / `UNKNOWN` (`.github/instructions/mechanical-design.instructions.md`).
   Include populated/mated electronics, all required boards/sensors/drivers/
@@ -498,17 +510,16 @@ Three layers, used together — see architecture.md §3 for the invocation model
   Check the persistent execution record before starting any planned item;
   a fresh todo does not authorize replaying completed or blocked work.
 
-Once physical interfaces are identified, the same chain extends (Phase 1,
-Mechanical — §2 Phase 8-10 above): `circuit-integrate` → (fork)
-`mechanical-interface-extract` → `mechanical-design` →
+For mechanical work (§2 Phases 8-10), extend the Phase 1 interface plan
+with available source facts: `mechanical-interface-extract` → `mechanical-design` →
 `wip-assembly-evidence` → `mechanical-recheck` → `independent-mechanical-review`
 → `publish-mechanical-review` →
 conditional `mechanical-rework` or
 `design-complete-gate` — the *same* `design-complete-gate` todo both chains
 converge on, matching the single shared `validation/open-issues.md` backlog
-(architecture.md §8). When board facts are missing, insert the bounded
-`wip-pcb-physical-preparation` handoff (Phase 4a) before interface extraction,
-not a dependency on Design Complete or on general routing. Once pin/interface
+(architecture.md §8). When board facts are missing and the source and part
+prerequisites hold, feed `wip-pcb-physical-preparation` (Phase 4a) back into
+the same interface record. It is not a prerequisite for planning. Once pin/interface
 allocation is fixed, a third fork
 (Phase 2, Firmware — §2 Phase 11 above) can run independently:
 `circuit-integrate` → (fork) `firmware-bringup` → `firmware-recheck` →
@@ -521,8 +532,7 @@ Engineer is engaged (Phase 3 — §2 Phase 12 above), a chain precedes
 consolidate` → (fork) `power-architecture-propose` → `power-architecture-
 gate` (the human decision) → `circuit-design-power` (now unblocked, feeds
 into the same `circuit-integrate` step every other sub-block does) — this
-is the one fork in the framework that runs *before* Circuit Design rather
-than alongside/after it, since Phase 12 by definition must finish before
+is an upstream dependency of the power sub-block: Phase 12 must finish before
 Circuit Engineer can correctly design the power sub-block at all.
 
 The assembly chain's durable handoff is the revision manifest in

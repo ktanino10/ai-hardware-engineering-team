@@ -30,6 +30,7 @@ not specific to any one product. See §9 for the current benchmark project.
 flowchart TD
     H["Human / Product Owner"] --> L["Hardware Engineering Lead\n(Orchestrator)"]
     L --> RE["Requirements Engineering\n(skill, run by Lead + Human)"]
+    RE -- "installation constraints" --> IF["Initial PCB/enclosure plan\nno layout authority"]
     RE --> CE["Component Engineer"]
     CE --> CIR["Circuit Engineer"]
     CE -- "power complexity warrants it" --> PE["Power Engineer\n(Phase 3)"]
@@ -40,6 +41,7 @@ flowchart TD
     VAL -- "issue found" --> CIR
     VAL --> GATE{"Design Complete\nGate (see §8)"}
     CIR -- "known/provisional physical interfaces" --> ML["Mechanical Lead\nWIP design + assembly evidence"]
+    IF -- "bounds and open questions" --> ML
     CIR -- "bounded source snapshot" --> PCBWIP["PCB Engineer\nWIP physical preparation only"]
     PCBWIP -- "source-linked envelopes/mounts" --> ML
     ML --> MREV["Mechanical Reviewer\n(independent)"]
@@ -89,7 +91,7 @@ WIP evidence and an early blocker verdict cannot bypass the shared gate.
 | **Component Engineer** | Candidate sourcing (≥3 when feasible), datasheet-grounded comparison, EOL/availability/ecosystem evaluation, recommendation | Final schematic topology |
 | **Circuit Engineer** | Schematic design from approved parts + datasheets, design rationale log | Marking own work reviewed/complete |
 | **Hardware Reviewer** | Independent, adversarial review; severity-classified findings | Fixing the design itself |
-| **Mechanical Lead** *(Phase 1)* | Enclosure/mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
+| **Mechanical Lead** *(Phase 1)* | Single PCB/enclosure interface record, mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
 | **Mechanical Reviewer** *(Phase 1)* | Independent geometry/evidence acceptance, distinguishing early WIP blocker review from final acceptance; severity-classified findings (shared `validation/open-issues.md`) | Fixing the design itself; treating animation or structural CI as safety certification |
 | **Firmware Engineer** *(Phase 2)* | Driver-level bring-up firmware from the stable actual pin/interface contract (workflow Phase 11): peripheral initialization, register-level configuration, design rationale log (`firmware/<board>/`) | Control loops/sensor fusion/unit conversion (Control Engineer's future territory, §14 — not yet triggered); editing Electronics artifacts; self-declaring independent acceptance or permission to flash. Mandatory self-check is followed by Firmware Reviewer assessment (`docs/architecture-evolution.md` §36); bounded task completion is separate. |
 | **Power Engineer** *(Phase 3)* | System power-tree/rail-topology proposal (`hardware/power-architecture.md`), multi-rail `hardware/power-budget.md` bookkeeping, once engaged (a Hardware Lead judgment call per project/revision, `.github/agents/power-engineer.agent.md`) | Implementing the actual regulator/converter circuit (Circuit Engineer); selecting the specific part (Component Engineer); self-approving a rail/source architecture decision (always HITL, §10) |
@@ -1268,7 +1270,13 @@ Agent bodies are limited to 200 lines. Detailed procedures are progressively
 loaded from the relevant skill's `references/`, not duplicated into profiles.
 
 Project workflows may load portable skills; portable skills must not depend
-on this project's roles, paths or Evidence IDs. ECAD–MCAD exchange supplements
+on this project's roles, paths or Evidence IDs.
+[ECAD–MCAD exchange](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+is indexed at requirements intake. It owns the initial choice of planning
+direction as well as later STEP checks. Hardware Lead coordinates that
+choice; Mechanical Lead maintains `hardware/mechanical-interface.md` and
+PCB Engineer works within its constraints. Planning needs no CAD inputs and
+does not authorize Phase 4a or full layout. The later checks supplement
 `tools/check_mechanical_pcb_sync.py`; that narrow check remains authoritative
 only for its supported dimensions/hole pair, not full assembly clearance.
 Circuit SPICE work belongs to the circuit workflow, not rigid-body simulation.
