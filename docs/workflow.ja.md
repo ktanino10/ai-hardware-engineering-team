@@ -45,24 +45,27 @@ Simulation の Phase 4b は承認された物理の問いがあれば要件段�
 筐体と基板はファイルの有無ではなく固定条件で
 [初期の進め方](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)を選びます。
 Phase 8 への引き継ぎ案を作り、推奨だけで寸法や構成を確定しません。
-`requirements/requirements.md` を人間が承認し、traceability の行を `Pending` で初期化したら引き継ぎます。
+`requirements/requirements.md` を人間が承認し、Hardware Lead が直列公開タスクで
+`requirements/traceability-matrix.md` の初期行を `Pending` として記録したら引き継ぎます。
 単一の承認なので並列化しません。
 
 ### Phase 2 — 部品選定
 
 **担当**: Component Engineer。承認済みの対象要件から、可能なら3候補以上を調査し、
 各資料確認を Phase 3 で行い、電気仕様、package、EOL、供給、参照設計、開発環境を比較します。
-`bom/component-selection.md` の推奨をまとめ、主要部品・構成判断は人間承認を得ます。
+専門担当は比較表と推奨を根拠付きの案として返し、Hardware Lead だけが
+`bom/component-selection.md` に比較と実際の承認状況を記録します。主要部品・構成判断は人間承認を得ます。
 真剣に検討する候補の資料が見つからなければ推測せず停止・エスカレーションします。
-候補調査は並列可、最終推奨は直列です。
+並列の候補調査を予約・割り当てできるのは Hardware Lead だけです。最終推奨は直列です。
 
 ### Phase 3 — データシート確認
 
 **担当**: 選定中は Component Engineer、設計前・中は Circuit Engineer。
-資料のメタデータだけを登録し、必要制約を `Parameter | Min | Typ | Max | Unit | Source` で抽出します。
-絶対最大、推奨、代表を分け、Evidence ID の提案を引き継いで正規ログへ公開します。
+専門担当は個別資料のメタデータを整備し、必要制約を `Parameter | Min | Typ | Max | Unit | Source` で抽出します。
+絶対最大、推奨、代表を分け、既存 ID を引用し、新規・変更分は出典を付けた行案を返します。
+Hardware Lead だけが直列公開を予約し、正規 Evidence ID を採番して `datasheets/evidence-log.md` に記録します。
 設計依存値のすべてが Evidence ID または明示的 `UNKNOWN` になれば次へ進めます。
-資料ごとの独立抽出は並列化できます。
+資料ごとの独立抽出は並列化できますが、公開は直列です。
 
 ### Phase 4 — 回路設計
 
@@ -121,7 +124,7 @@ Evidence ID 付き重大度を分類し、レビュー報告と共有 backlog �
 **担当**: 現段階では Lead と人間。将来は必要に応じ Test/Validation Engineer。
 レビュー PASS（open CRITICAL なし）を入口に、bring-up procedure と該当する検証を使います。
 実通電前は人間の承認が必要です。実測を traceability と推奨動作条件に照合し、
-行を `Verified` または `Failed` にします。失敗は設計へ戻します。
+Hardware Lead が予約した直列公開タスクで `Verified` または `Failed` を記録します。失敗は設計へ戻します。
 剛体シミュレーションの判定は物理検証ではなく、SPICE は別の将来統合です。
 独立テストは並列可、最終検証判定は直列です。
 
@@ -209,7 +212,8 @@ sequence/coupling を評価し、人間の構成判断を `hardware/power-archit
 Systems Engineer に渡します。検証済み制約と未確認前提、変更コスト・リスク、
 独立評価済み成果への影響、波及を比較します。
 推奨は自己実行されず、構成・安全・事業・日程など人間に留保された判断は Chief Engineer に渡します。
-解決は ECO・指摘に根拠とともに記録します。
+専門担当は根拠と必要なレビュー・人間判断を添えた変更案を返し、Hardware Lead だけが
+直列公開を予約して元の判定を変えずに ECO・指摘に記録します。
 
 ## 4. 引き継ぎ
 
@@ -228,7 +232,8 @@ Simulation は独自の model/run manifest と実軌道を使い、組立用 `cu
 ### 4.1 共有 ID の衝突
 
 予防策は Lead による直列公開です。専門担当は提案を返し、兄弟ブランチで別々に正規 ID を確保しません。
-既存 branch・別 clone の衝突は Git が clean merge でも発生します。復旧時は次を守ります。
+既存 branch・別 clone の衝突は Git が clean merge でも発生します。復旧時も正規 ID の変更と台帳記入は
+Hardware Lead が予約した直列公開で行い、各担当はその引き継ぎに基づき自分の成果物を修正します。
 
 1. `python3 tools/check_id_uniqueness.py` で早期検出します。
 2. レビュー済み・参照が多い・閉じた記録など影響を比較し、どちらを維持するか判断します。
@@ -246,7 +251,8 @@ Git にまだ記録されていないメッセージ内予約は静的検索で�
 導出元を修正しても引用側が自動更新されるとは限りません。単一ブランチの編集でも起こります。
 指摘・ECO を閉じる前に、旧数値の単位、範囲、丸め、別表記を含めて全体を検索し、
 各引用を修正するか、当時値との比較であることを明記します。
-何を検索してどこを修正したかを closing ECO に記録し、それから波及完了とします。
+専門担当は検索・修正箇所を根拠付きの ECO 案として返します。Hardware Lead だけが
+新規 ID を採番し、直列公開で ECO に記録してから波及完了とします。
 値の表記が多様なので汎用 grep だけで完了を保証する CI は追加しません。
 過去の熱・回転・質量等の具体的事例は[原本 §4.2](workflow.md#42-stale-load-bearing-figure-propagation-cross-document-citations)に残し、
 当時の open/resolved を現在の状態として再掲しません。
@@ -255,6 +261,8 @@ Git にまだ記録されていないメッセージ内予約は静的検索で�
 
 interface ファイルは upstream の live query ではなく、一度抽出した snapshot です。
 上流がその後変われば各分野が内部整合していても組立が成立しなくなります。
+ずれがあれば出典担当が照合結果と ECO・指摘案を返し、Hardware Lead だけが正規 ID を採番して
+[実行契約](work-execution.ja.md)に従いレビュー済みの判断を記録します。
 機械可読の上流がある場合は外形・穴などの必要構造値を再導出して直接比較します。
 `tools/check_mechanical_pcb_sync.py` は対応する実 PCB と SCAD の寸法・穴配置を比較する例です。
 全機械形状の受け入れではありません。

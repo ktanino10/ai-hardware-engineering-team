@@ -30,7 +30,8 @@ Hardware Reviewer finding).
 
 1. **Identify the official datasheet.** Record manufacturer, part number,
    revision/version, publication date, and the **official URL** it was
-   retrieved from. Create/update its metadata record in `datasheets/`
+   retrieved from. Within your reserved scope, create or update the
+   individual metadata record in `datasheets/`
    (filename convention in `datasheets/README.md`) — this is what actually
    gets committed, not the PDF.
 2. **Separate the three categories explicitly — never blend them:**
@@ -48,10 +49,13 @@ Hardware Reviewer finding).
    | Supply Voltage (VDD) | 1.71 | 3.3 | 3.6 | V | DS-MCU-001 |
    ```
 
-   `Source` is an Evidence ID (`docs/architecture.md` §6.3), not a bare page
-   number — register the full citation in `datasheets/evidence-log.md`
-   (metadata record + §section + Table N + p.page + which parameter/claim
-   it supports).
+   For a published row, `Source` is a registered Evidence ID
+   (`docs/architecture.md` §6.3), not a bare page number. For a new or
+   changed claim, return a proposed `datasheets/evidence-log.md` row to
+   Hardware Lead with the metadata record, section, table, page and
+   supported parameter or claim. Link pending rows by claim, not an
+   invented ID. Hardware Lead alone reserves serial publication and
+   allocates IDs; wait for the committed handoff before citing a new ID.
 4. **Extract application/reference circuit notes**: decoupling capacitor
    values and placement guidance, pull-up/pull-down ranges, power-sequencing
    requirements, timing diagrams (setup/hold, rise/fall, bus timing).
@@ -69,11 +73,9 @@ Hardware Reviewer finding).
 ## Output
 
 - One metadata record per datasheet in `datasheets/`.
-- Evidence ID entries in `datasheets/evidence-log.md`.
-- The consolidated `Parameter | Min | Typ | Max | Unit | Source` table(s),
-  attached to whichever artifact needs them (`bom/component-selection.md`
-  during selection, the Circuit Engineer's design rationale log during
-  design).
+- Citation proposals and existing Evidence IDs, not direct ledger edits.
+- Consolidated `Parameter | Min | Typ | Max | Unit | Source` tables for
+  Hardware Lead's selection publication or the design owner's rationale.
 - A list of UNKNOWNs and contradictions found.
 
 ## Common pitfalls to avoid

@@ -258,7 +258,7 @@ ceilings separately; never infer a need to launch every role.
 
 | Phase / Activity | Parallel-safe? | Notes |
 |---|---|---|
-| Component candidate research (per candidate, per part category) | Yes | e.g. 3 MCU candidates + 3 IMU candidates + 3 power-IC candidates can all be researched concurrently. Use `explore`/`research` agent types for independent research threads. |
+| Component candidate research (per candidate, per part category) | Yes | Hardware Lead alone reserves and dispatches independent research; Component Engineer consolidates the comparison. |
 | Datasheet extraction (per datasheet) | Yes | Each datasheet's constraint extraction is independent. |
 | Circuit sub-block design (e.g. power / MCU periphery / sensor interface) | Conditional | Only after shared resources (rails, ground scheme, pin allocation) are fixed **serially** first. Otherwise parallel sub-blocks can silently conflict. |
 | Hardware Reviewer checklist scanning (by topic: power/thermal, interface/timing, protection/EMI) | Yes, for the scan | Sub-scans may run in parallel. |
@@ -305,13 +305,17 @@ access, DRC or unverified operations are granted. In particular the upstream
 [DRC tool invokes the CLI and saves history](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/tools/drc_tools.py#L102-L110).
 Other profiles, including all reviewers, have no KiCad MCP grant.
 
-Read the frozen files directly if disconnected. For actual connectivity,
-compare components, nets and pin endpoints to native KiCad results for the
-same hashed inputs. An authorized author may self-check on a copy using a
+Read the frozen files directly if disconnected. For connectivity, follow
+[KiCad CLI verification](../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md).
+Compare expectations and any MCP output with the official CLI netlist or a
+report traceable to that export for the same hashed inputs. Compare each
+net's component references and pins, not just counts. Missing native evidence,
+different input hashes or unresolved discrepancies mean `BLOCKED`; neither MCP
+success nor ERC alone proves connectivity. MCP is not required.
+An authorized author may self-check on a copy using a
 verified `kicad-cli` (netlist, ERC, DRC, BOM as applicable); independent
 reports require a separate non-author runner assigned by Hardware Lead.
-Record exact errors and native results separately. Keep claims `BLOCKED`
-if required evidence is missing or discrepancies remain unresolved.
+Record exact errors and native results separately.
 
 **Synthetic observation, 2026-12-14 JST** (outside this repository and
 not through the role profiles): KiCad CLI 10.0.1 XML showed two parts and
@@ -522,6 +526,9 @@ DS-<CATEGORY>-<NNN>
   the order the evidence is first recorded.
 - Example: `DS-IMU-003` = the 3rd piece of IMU-related evidence recorded.
 
+Specialists maintain individual metadata records and submit source-linked
+proposals. Hardware Lead alone allocates IDs and publishes the shared log
+under [the serial publication contract](work-execution.md#one-publisher-for-shared-and-discipline-review-records).
 Every Evidence ID **must** be registered in `datasheets/evidence-log.md` with
 its full citation (which metadata record it points to, section/table/page,
 and the specific parameter/claim it supports). `validation/open-issues.md`,
@@ -608,8 +615,9 @@ part choice; Circuit Engineer vs. Hardware Reviewer on a finding's severity):
    business/schedule trade-off) — escalate to the human Chief Engineer with a
    short decision brief: both positions, evidence, trade-offs, Lead's
    recommendation (if any).
-4. Record the resolution in `validation/change-log.md` and/or
-   `validation/open-issues.md` with cross-references.
+4. Specialists return proposed changes with cross-references. Hardware Lead
+   records the resolution in `validation/change-log.md` and/or
+   `validation/open-issues.md` without changing the independent judgment.
 
 Full process detail: `docs/workflow.md` §"Conflict Resolution / Deadlock
 Escalation Protocol".
@@ -931,8 +939,9 @@ must not be treated as self-sufficient justification on its own.
    (not a "hiding a CRITICAL" framing) — this is a human-reserved decision
    (§10), not an autonomous-session self-authorization.
 4. **Whenever an override is used** (by human authorization, case 3 only),
-   record in the same PR and in `validation/change-log.md` or a future
-   `docs/architecture-evolution.md` addendum: the reason, the authorizing
+   document it in the same PR and have Hardware Lead publish the supporting
+   evidence in `validation/change-log.md` under the serial contract or in
+   a future `docs/architecture-evolution.md` addendum: the reason, the authorizing
    human, exactly which check(s) were bypassed, that the bypass was scoped
    to this one PR (not a standing change to branch protection), and a
    same-day follow-up dispositioning the underlying finding. This mirrors
@@ -1061,7 +1070,8 @@ reason to skip checking.
   gap was noticed rather than silently skipped.
 - **Once verified**, record the verbatim quote (with translation, if
   applicable), the verification method, and a session/turn reference in the
-  artifact the decision affects (`requirements.md`, `change-log.md`, etc.)
+  artifact the decision affects (for a shared ledger, send the evidence to
+  Hardware Lead for reserved publication)
   — the citation format Rev 5's ECO-049 already established. Distinguish a
   *specific verdict* from a *decision criterion* the human gave instead
   (Rev 5's own MISS-034 note is the model: it recorded "choose whichever
@@ -1343,6 +1353,18 @@ workflow IDs and record identifiers (REQ, ISS, MISS, ECO, DS, SIM-R).
 These are lexical checks, not a Markdown interpreter or dependency proof:
 they do not verify anchors, remote content, binaries, command arguments,
 globs, placeholder paths or dynamically constructed references.
+
+The separate [workflow instruction tests](../tools/tests/test_workflow_instructions.py)
+resolve each profile's `metadata.skills` through the same inventory, including
+all 17 project and 13 portable skills and nested UTF-8 text. They check
+explicit KiCad MCP call instructions against **each consumer's** grants,
+not a union of permissions. Reading a procedure grants no tools. The tests
+distinguish common English and Japanese call forms from descriptions and
+prohibitions. They also flag common English direct-write and ID-allocation
+instructions in non-publisher materials, prompts and scoped instructions.
+These are targeted wording regressions, not semantic analysis or runtime
+enforcement. The [execution contract](work-execution.md) still applies.
+
 `tools/generate_skills_catalog.py --check` detects catalog drift; regenerate
 without `--check` after metadata changes. Both run in the existing metadata
 CI job. Plugin files are part of the bounded-execution configuration snapshot.

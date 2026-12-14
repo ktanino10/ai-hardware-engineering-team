@@ -57,8 +57,9 @@ At the start of a design cycle, or whenever requirements change materially
 5. **Write `requirements/requirements.md`** using its template. Every
    requirement gets a stable ID (e.g. `REQ-001`) so
    `requirements/traceability-matrix.md` can reference it later.
-6. **Initialize `requirements/traceability-matrix.md`** with one row per
-   requirement, `Status = Pending`.
+6. **Prepare traceability rows** with one per requirement, `Status = Pending`.
+   Only Hardware Lead reserves serial publication of
+   `requirements/traceability-matrix.md` under `docs/work-execution.md`.
 7. **Get human sign-off.** Requirements sign-off is not parallel-safe and is
    a HITL checkpoint in spirit (it seeds every downstream architecture/
    component decision) — confirm with the human before treating requirements
@@ -66,9 +67,9 @@ At the start of a design cycle, or whenever requirements change materially
 
 ## Output
 
-`requirements/requirements.md` (filled in) + `requirements/
-traceability-matrix.md` (initialized) + an explicit list of remaining open
-questions for the human, if any.
+`requirements/requirements.md` (filled in), proposed traceability rows,
+and an explicit list of remaining open questions. The phase handoff
+requires Hardware Lead's committed matrix.
 
 ## Common failure modes to avoid
 

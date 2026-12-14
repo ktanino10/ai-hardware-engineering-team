@@ -58,10 +58,10 @@ discipline, re-derived for firmware.
    source, which you can fetch and grep directly. Cross-check a critical
    fact against a second independent source when practical (e.g. an
    established open-source project's register definitions) the same way
-   this project's Hardware Reviewer cross-checks datasheet claims. Assign
-   `DS-<CATEGORY>-<NNN>` Evidence IDs, reusing the existing category for
-   that component (e.g. `DS-MCU-`) -- register facts are still facts about
-   a component already in the evidence log, not a new evidence category.
+   this project's Hardware Reviewer cross-checks datasheet claims. Cite
+   existing `DS-<CATEGORY>-<NNN>` Evidence IDs. For new facts, send full
+   citation proposals in the component's existing category to Hardware Lead
+   and wait for the committed IDs. Register facts need no new category.
 5. **If a sensor/peripheral needs a manufacturer-mandated initialization
    sequence** (register pokes in a specific order, settle-time delays, or
    an opaque configuration blob/microcode upload): find and follow the

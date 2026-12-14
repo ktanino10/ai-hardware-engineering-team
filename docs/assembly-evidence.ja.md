@@ -139,7 +139,7 @@ APPROVED は9成果物すべて PRESENT にし、`approval` に次を含めま�
 
 レビュアーはファイルの存在だけでなく、元の判断と Design Complete 全5条件を確認します。
 CRITICAL は accepted-risk にできず、既存 HIGH の判断は変わった構成へ自動延長しません。
-共有 ID は Lead の直列公開で確保します。
+専門担当は根拠付きの案を返し、Hardware Lead だけが別途予約した直列公開で共有 ID を採番・記録します。
 
 ## 自動チェックと実行
 

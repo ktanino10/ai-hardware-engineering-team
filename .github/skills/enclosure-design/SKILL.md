@@ -95,8 +95,9 @@ limits the corresponding output, not the initial planning step.
 Address every CRITICAL/HIGH finding explicitly: fix and record the fix (with
 an updated Evidence ID/interface reference if applicable), or state why you
 believe it doesn't apply (with evidence) and let the Hardware Lead mediate
-rather than unilaterally dismissing it. Log the change in
-`validation/change-log.md` (ECO) if the design actually changes, and check
+rather than unilaterally dismissing it. For a design change, return a
+source-linked ECO proposal for `validation/change-log.md` to Hardware Lead
+for serial publication; do not edit the ledger yourself. Check
 `validation/change-impact-matrix.md`'s existing "Mechanical" impact row if
 the fix could ripple back into Electronics.
 

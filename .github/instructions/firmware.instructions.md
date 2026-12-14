@@ -58,5 +58,6 @@ applyTo: 'firmware/**'
   Design Complete gate or authorize first flashing.
 - Any non-cosmetic change under `firmware/**` needs a
   `validation/change-log.md` (ECO) entry if it changes something already
-  reviewed/handed off, same rule as `hardware/**`/`bom/**`
+  reviewed/handed off. Return the source-linked proposal to Hardware Lead
+  for serial publication, same rule as `hardware/**`/`bom/**`
   (`.github/instructions/hardware-design.instructions.md`).

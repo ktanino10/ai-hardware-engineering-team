@@ -51,8 +51,9 @@ applyTo: 'hardware/mechanical/**,hardware/mechanical-interface.md,visualization/
   overlap; disclose sampled-path limits. Animation is not collision,
   support-removal, strength, safety or functionality proof.
 - Any non-cosmetic change under `hardware/mechanical/` or to
-  `hardware/mechanical-interface.md` needs a `validation/change-log.md` (ECO)
-  entry, and — since it may have cross-domain effects — a filled-in
+  `hardware/mechanical-interface.md` needs an ECO entry in
+  `validation/change-log.md` (send a source-linked proposal to Hardware
+  Lead for serial publication) and — since it may have cross-domain effects — a filled-in
   `validation/change-impact-matrix.md` entry (its existing "Mechanical" row)
   before human approval, same rule as `hardware/**`/`bom/**`
   (`.github/instructions/hardware-design.instructions.md`).

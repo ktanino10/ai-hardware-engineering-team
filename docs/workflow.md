@@ -99,20 +99,22 @@ existing Design Complete / independent review / named human approval path.
 - **Exit criteria**: `requirements/requirements.md` filled in and
   human-approved (architecture-defining requirements are a HITL gate per
   architecture.md §10).
-- **Artifacts produced**: `requirements/requirements.md`,
-  `requirements/traceability-matrix.md` (rows initialized, `Status=Pending`).
+- **Artifacts produced**: `requirements/requirements.md`; Hardware Lead
+  publishes the initial `Status=Pending` rows in
+  `requirements/traceability-matrix.md` under the serial publication contract.
 - **Parallel-safe?** No — single coherent sign-off (architecture.md §4).
 
 ### Phase 2 — Component Selection
 - **Owner**: Component Engineer. Uses `.github/skills/component-selection/SKILL.md`.
 - **Entry criteria**: Approved requirements exist for the part(s) needed.
-- **Activities**: identify candidates (≥3 when feasible — fan out with
-  `explore`/`research` per candidate, architecture.md §4/§5.1), pull
-  datasheets (→ Phase 3 for each), compare electrical specs/package/
-  lifecycle/EOL/availability/reference design/ecosystem, recommend.
-- **Exit criteria**: `bom/component-selection.md` filled in; recommendation
-  approved by human if it is an architecture-defining/major component
-  decision (HITL gate).
+- **Activities**: identify candidates (≥3 when feasible). Only Hardware
+  Lead may reserve and dispatch parallel research (architecture.md §4/§5.1).
+  Component Engineer obtains datasheets (Phase 3), compares electrical
+  specs, package, lifecycle, availability, reference design and ecosystem,
+  and returns a source-linked selection proposal and recommendation.
+- **Exit criteria**: Hardware Lead publishes the comparison and actual
+  approval status in `bom/component-selection.md`. Architecture-defining
+  or major component decisions require human approval (HITL gate).
 - **Escalation**: if no datasheet can be found for a candidate under serious
   consideration — stop, do not guess, escalate to human immediately.
 - **Parallel-safe?** Candidate research: yes. Final recommendation: no
@@ -123,14 +125,16 @@ existing Design Complete / independent review / named human approval path.
   (before/while designing). Uses `.github/skills/datasheet-analysis/SKILL.md`.
 - **Entry criteria**: A datasheet has been identified for a part in active
   use.
-- **Activities**: register the datasheet in `datasheets/` (metadata record
-  only — see §6.2 of architecture.md), extract constraints into
-  `Parameter | Min | Typ | Max | Unit | Source` tables, separate Absolute
-  Max / Recommended / Typical, assign Evidence IDs, log them in
-  `datasheets/evidence-log.md`.
+- **Activities**: specialists maintain the individual metadata record in
+  `datasheets/` (architecture.md §6.2), extract
+  `Parameter | Min | Typ | Max | Unit | Source` tables and distinguish
+  Absolute Max / Recommended / Typical.
+  Cite existing IDs and return full citation proposals for new or changed
+  claims. Hardware Lead alone reserves serial publication, assigns canonical
+  Evidence IDs and records them in `datasheets/evidence-log.md`.
 - **Exit criteria**: every parameter the design will depend on has an
   Evidence ID, or is explicitly `UNKNOWN`.
-- **Parallel-safe?** Yes, per datasheet.
+- **Parallel-safe?** Extraction per datasheet only; publication is serial.
 
 ### Phase 4 — Circuit Design
 - **Owner**: Circuit Engineer. Uses `.github/skills/schematic-design/SKILL.md`.
@@ -237,10 +241,10 @@ existing Design Complete / independent review / named human approval path.
 - **Entry criteria**: Review verdict is PASS (no open CRITICAL).
 - **Activities**: bench bring-up per `validation/bring-up-procedure.md`
   (HITL gate: human sign-off required before applying power to real
-  hardware), compare measured values against `requirements/
-  traceability-matrix.md` and datasheet Recommended Operating Conditions.
-- **Exit criteria**: traceability rows move to `Verified` (or `Failed`, which
-  reopens Phase 4).
+  hardware), compare measured values against `requirements/traceability-matrix.md`
+  and datasheet Recommended Operating Conditions.
+- **Exit criteria**: Hardware Lead records supported `Verified` or `Failed`
+  dispositions in the reserved publication task. Failure reopens Phase 4.
 - **Parallel-safe?** Independent test cases: yes. Final validation verdict:
   no.
 
@@ -476,10 +480,11 @@ severity.
    recommendation is never self-executing on a safety-relevant or
    architecture-level question (`docs/architecture.md` §10) — it informs
    this escalation, it does not replace it.
-5. **Record the outcome.** Log the resolution and rationale in
-   `validation/change-log.md` (if it changes something already designed) and/
-   or `validation/open-issues.md` (if it resolves/reclassifies a finding),
-   with cross-references to the Evidence IDs used.
+5. **Publish the outcome.** Specialists return source-linked changes and
+   the applicable review or human decision. Hardware Lead alone reserves
+   serial publication of the resolution and rationale in
+   `validation/change-log.md` (design changes) and/or `validation/open-issues.md`
+   (finding dispositions), preserving the judgment and Evidence ID references.
 
 ## 4. Handoff Mechanism
 
@@ -598,8 +603,10 @@ full, dated record):
   references the first pass missed, plus a third pass that found two more
   on a final repo-wide sweep.
 
-**Resolution convention, empirically observed here (judgment still
-applies — this is not a rigid rule):**
+**Collision recovery:** specialists supply the affected citations and
+proposed corrections. Hardware Lead owns canonical renumbering and ledger
+edits in the reserved publication task; other owners correct their own
+dependent artifacts using that handoff.
 
 1. **Detect early.** Run `python3 tools/check_id_uniqueness.py` before
    finalizing any merge between two branches that both extended
@@ -740,8 +747,9 @@ this is not a rigid rule):**
    corrected figure, or explicitly re-labeled as a historical "(was X)"
    comparison so a future reader cannot mistake it for a live,
    uncorrected citation.
-3. **Record the sweep in the closing `validation/change-log.md` entry.**
-   State what was searched for and what was found/fixed — this is what
+3. **Return the sweep as a source-linked ECO proposal.** Hardware Lead
+   alone assigns any new ID and records the outcome in `validation/change-log.md`
+   during serial publication. State what was searched for and fixed — this is what
    makes the convention auditable rather than an unrecorded habit. ECO-024
    already did exactly this for one document, recording: *"Every
    remaining '121.60J'/'69.74 m/s' text in the document was confirmed
@@ -782,6 +790,10 @@ it only fires once someone happens to notice the old number looks
 suspicious enough to search for. It also does not by itself answer "has
 the upstream Source of Truth moved *again* since my snapshot was taken?",
 which is the actual question MISS-034 needed answered.
+
+When drift is found, the source owner returns the comparison and proposed
+ECO or finding to Hardware Lead. Only Hardware Lead assigns canonical IDs
+and publishes the reviewed disposition under [work-execution.md](work-execution.md).
 
 **Where the upstream Source of Truth is itself machine-readable (a real
 file with a stable, parseable format — a `.kicad_pcb`, a generated BOM, a

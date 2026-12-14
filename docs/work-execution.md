@@ -184,9 +184,11 @@ blocker review is limited to its declared scope, never final acceptance.
 
 ## One publisher for shared and discipline review records
 
-Specialists remain the technical authors. They return proposed rows, source
-references and verdicts. **Hardware Lead alone** reserves a separate serial
-publication task and writes the shared ledgers:
+Specialists remain the technical authors. They read the current records
+and return proposed rows, source references and verdicts. They may maintain
+individual datasheet metadata or design files within their assigned scope,
+not the shared records. **Hardware Lead alone** reserves a separate serial
+publication task, allocates canonical IDs and writes the shared ledgers:
 
 `datasheets/evidence-log.md`, `validation/open-issues.md`,
 `validation/design-review.md`, `validation/change-log.md`,
@@ -203,13 +205,14 @@ serial publisher; declare narrow source, build and evidence paths instead
 of a whole board or simulation tree. Any additional assembly report path
 must be explicitly reserved by the Lead.
 
-Allocate/reserve canonical IDs once in that integration worktree, publish
+Reconcile existing IDs once in the integration worktree, publish
 the reviewer's identity, findings, evidence, severity, limitations and verdict
 unchanged, and run the existing ID/gate checks. If the captured response
 and proposed record differ, stop and return the discrepancy to the reviewer;
 never edit the judgment. Other workers wait for the committed source handoff;
-they must not invent IDs or edit these ledgers concurrently. Content ownership
-and independent severity/risk decisions do not transfer to the publisher.
+they must not invent IDs or edit these ledgers, even when no other worker
+is active. Content ownership and independent severity/risk decisions do
+not transfer to the publisher.
 Scope-local geometry/code stays with its owner; this rule does not make the
 Lead its designer. Other shared files use the same declared write-scope guard.
 

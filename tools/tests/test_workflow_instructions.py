@@ -1,14 +1,118 @@
 """Keep active instructions consistent; historical evolution records are not policy."""
 import pathlib
 import re
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import agent_workflow
+import check_agent_frontmatter as lint
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PORTABLE = ROOT / "plugins/hardware-maker-toolkit/skills"
+PORTABLE = lint.PLUGIN_DIR / "skills"
 EXCHANGE = PORTABLE / "ecad-mcad-exchange/SKILL.md"
+
+
+def mapped_instructions():
+    """Evaluate a shared procedure separately for each consumer, never a union of grants."""
+    skills = {path.parent.name: path.parent for path in lint.skill_paths()}
+    for path in sorted(lint.AGENTS_DIR.glob("*.agent.md")):
+        profile = lint._read_frontmatter(path)
+        role = profile["name"]
+        grants = {tool for tool in profile["tools"] if tool.startswith("kicad/")}
+        yield role, grants, path, path.read_text(encoding="utf-8").split("---", 2)[2]
+        for name in profile["metadata"]["skills"].split(","):
+            for part in sorted(skills[name.strip()].rglob("*")):
+                text = lint.instruction_text(part)
+                if text is not None:
+                    yield role, grants, part, text
+
+
+def clauses(text):
+    """Join wrapped Markdown prose but keep separate instructions independent."""
+    text = lint.URL.sub("", text).replace("`", "").replace("**", "").lower()
+    for part in re.split(r"[.!?;]\s+|[。；]|\n(?=\s*(?:[-*+] |#|\d+\. |\n))|\b(?:but|then)\s+", text):
+        yield " ".join(part.split())
+
+
+NEGATED = re.compile(r"\b(?:not|never|cannot|don't|avoid|without|forbidden|prohibited)\b[^,;—]*$")
+KICAD_OPERATION = re.compile(
+    r"(?<![\w/-])(?:functions\.)?(?:kicad/([\w*-]+)|(?:kicad-|mcp__kicad__)(\w+_\w+|\*)|"
+    r"(list_projects|get_project_structure|open_project|validate_project|"
+    r"extract_(?:schematic|project)_netlist|analyze_schematic_connections|find_component_connections|"
+    r"identify_circuit_patterns|analyze_project_circuit_patterns|analyze_bom|export_bom_csv|"
+    r"run_drc_check|get_drc_history_tool|generate_(?:pcb|project)_thumbnail))(?![\w-])",
+    re.ASCII,  # A Japanese particle adjacent to a tool ID is not part of that ID.
+)
+CALL = re.compile(
+    r"\b(?:call|invoke|use|run|execute|query|probe|try|(?:check|verify) (?:with|via|using))"
+    r"(?: (?:the|a|named|optional|kicad|mcp|tool|operation|directly))*[:\s]*$"
+)
+CALL_JA = re.compile(
+    r"\s*を\s*(?:(?:実行|使用|利用)(?:する|します|して(?:ください)?)?"
+    r"|呼び出(?:す|します|して(?:ください)?)|使(?:う|います|って(?:ください)?))(?=$|[\s、！])"
+)
+
+
+def requested_kicad_tools(text):
+    requested = set()
+    for clause in clauses(text):
+        previous = None
+        for match in KICAD_OPERATION.finditer(clause):
+            before, after = clause[:match.start()], clause[match.end():]
+            listed = previous is not None and re.fullmatch(
+                r"[\s,/]*(?:and|or)?\s*", clause[previous:match.start()]
+            )
+            action = CALL.search(before)
+            if (action and action.group().startswith("use")
+                    and re.match(r" (?:output|result|report|log)s?\b", after)):
+                action = None
+            code_call = after.startswith("(") and not before.strip(" -+*")
+            if NEGATED.search(before) or not (action or listed or code_call or CALL_JA.match(after)):
+                previous = None
+                continue
+            requested.add("kicad/" + next(group for group in match.groups() if group))
+            previous = match.end()
+    return requested
+
+
+RECORD = re.compile(
+    "|".join(map(re.escape, agent_workflow.SHARED_LEDGERS))
+    + r"|firmware/[^/\s]+/[^/\s]+-firmware-review\.md"
+)
+WRITE = re.compile(
+    r"(?<![\w-])(?:write|edit|update|append|add|store|save|record|initialize|populate|log|"
+    r"register(?= (?:(?:the|an?|each|new|full) )*(?:citation|evidence|entry|row|claim|source|it|them)\b)|"
+    r"publish|create|extract|build the comparison table|compare candidates)\b"
+    r"(?:(?: .{1,110})? (?:in|to|into|under|within|as)| [^:]{1,110}:| directly)?(?: the)?\s*$"
+)
+ASSIGN = re.compile(
+    r"\b(?:assign|allocate|reserve|mint) (?:[\w<>-]+ ){0,4}"
+    r"(?:(?:evidence|canonical|issue|eco) ids?\b|(?:ds|eco|iss|miss)-[\w<>-]+)"
+    r"|\bregister (?:each as )?(?:an? )?evidence ids?\b"
+    r"|\bre-?open (?:the |an? )?finding\b"
+)
+NOT_WRITER = re.compile(
+    r"\b(?:hardware[ -]lead (?:alone |may |to |must |will |can )*(?:reserve a [\w ]+task to )?"
+    r"|(?:proposal|request|recommendation) to "
+    r"|(?:the|an?|proposed) )$"
+)
+
+
+def direct_record_writes(text):
+    violations = []
+    for clause in clauses(text):
+        actions = list(ASSIGN.finditer(clause))
+        for record in RECORD.finditer(clause):
+            if action := WRITE.search(clause[:record.start()]):
+                actions.append(action)
+        for action in actions:
+            prefix = clause[:action.start()]
+            if not NEGATED.search(prefix) and not NOT_WRITER.search(prefix):
+                violations.append(clause)
+                break
+    return violations
 
 
 class WorkflowInstructionTests(unittest.TestCase):
@@ -124,20 +228,131 @@ class WorkflowInstructionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIsNone(stale.search(" ".join(path.read_text(encoding="utf-8").split())))
 
+    def test_portable_netlist_decisions_require_native_endpoint_evidence(self):
+        skill = PORTABLE / "kicad-cli-verification/SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        rows = [line.lower() for line in text.splitlines() if line.startswith("| ")]
+        for case in ("missing native", "input hash", "equal counts", "unresolved"):
+            with self.subTest(case=case):
+                self.assertTrue(any(case in row and "blocked" in row for row in rows))
+        self.assertTrue(any("no mcp" in row and "native" in row and "blocked" not in row for row in rows))
+        self.assertIn("reference designator", text)
+        self.assertIn("pin number", text)
+        self.assertIn("read-only", text)
+
     def test_kicad_instructions_match_profile_grants(self):
-        for path in (ROOT / ".github/agents").glob("*.agent.md"):
-            data, body = path.read_text(encoding="utf-8").split("---", 2)[1:]
-            profile = yaml.safe_load(data)
-            for name in profile["metadata"]["skills"].split(","):
-                skill = ROOT / ".github/skills" / name.strip()
-                for part in skill.rglob("*.md"):
-                    body += "\n" + part.read_text(encoding="utf-8")
-            with self.subTest(role=profile["name"]):
-                grants = {t for t in profile["tools"] if t.startswith("kicad/")}
-                self.assertEqual(set(re.findall(r"`(kicad/[\w*]+)`", body)), grants)
-                self.assertNotRegex(body, r"`(?:run_drc_check|extract_project_netlist|validate_project|"
-                                          r"generate_(?:pcb|project)_thumbnail|analyze_bom|"
-                                          r"extract_schematic_netlist|identify_circuit_patterns)`")
+        checked = set()
+        requested = {}
+        for role, grants, path, text in mapped_instructions():
+            with self.subTest(role=role, path=path.relative_to(ROOT)):
+                if path.parent == lint.AGENTS_DIR:
+                    self.assertEqual(grants, lint.KICAD_TOOLS.get(role, set()))
+                calls = requested_kicad_tools(text)
+                self.assertFalse(calls - grants)
+                if calls:
+                    requested.setdefault(role, set()).update(calls)
+                checked.add(path)
+        self.assertFalse(set(lint.skill_paths()) - checked)
+        self.assertEqual(requested, lint.KICAD_TOOLS)
+
+    def test_kicad_check_distinguishes_instructions_from_tool_mentions(self):
+        for directive, operation in (
+            ("Call `kicad/run_drc_check`.", "run_drc_check"),
+            ("Verify with\n  `kicad/get_project_structure`.", "get_project_structure"),
+            ("If connected, use kicad-extract_schematic_netlist.", "extract_schematic_netlist"),
+            ("Call functions.kicad-get_project_structure.", "get_project_structure"),
+            ("Never call `kicad/open_project`; instead invoke `get_drc_history_tool`.", "get_drc_history_tool"),
+            ("Run `export_bom_csv`.", "export_bom_csv"),
+            ("Execute `kicad/new_operation`.", "new_operation"),
+            ("Use `kicad/*`.", "*"),
+            ("`kicad/validate_project` を実行してください。", "validate_project"),
+            ("続いて`kicad/validate_project`を実行してください。", "validate_project"),
+            ("`kicad/run_drc_check`を呼び出してください。", "run_drc_check"),
+        ):
+            with self.subTest(directive=directive):
+                self.assertEqual(requested_kicad_tools(directive), {f"kicad/{operation}"})
+        for line in (
+            "Never run `kicad/run_drc_check` or call `open_project`.",
+            "Do **not** invoke `kicad/get_project_structure`.",
+            "A prior call to `kicad/extract_schematic_netlist` failed.",
+            "The `kicad/run_drc_check()` example is prohibited.",
+            "Use the report from `kicad/run_drc_check`, not the tool.",
+            "Use the `kicad/get_project_structure` output as a reference.",
+            "The `kicad/get_project_structure` query is advisory only.",
+            "Run `kicad-cli sch export netlist` on a copy.",
+            "`kicad/run_drc_check` は実行しないでください。",
+            "`kicad/validate_project`を実行しないでください。",
+            "`kicad/validate_project`を実行してはいけません。",
+            "`kicad/validate_project`を呼び出すことは禁止です。",
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(requested_kicad_tools(line), set())
+        self.assertEqual(
+            requested_kicad_tools("Call `kicad/get_project_structure` and `kicad/run_drc_check`."),
+            {"kicad/get_project_structure", "kicad/run_drc_check"},
+        )
+
+    def test_shared_portable_reference_cannot_borrow_another_consumers_grant(self):
+        with tempfile.TemporaryDirectory() as temp:
+            plugin = pathlib.Path(temp)
+            directory = plugin / "skills/kicad-cli-verification"
+            (directory / "references").mkdir(parents=True)
+            (directory / "SKILL.md").write_text("Verify native reports.", encoding="utf-8")
+            reference = directory / "references/run.txt"
+            reference.write_text("Use `kicad/extract_schematic_netlist`.", encoding="utf-8")
+            paths = [path for path in lint.skill_paths() if path.parent.name != directory.name]
+            with patch.object(lint, "skill_paths", return_value=paths + [directory / "SKILL.md"]):
+                violations = {role for role, grants, path, text in mapped_instructions()
+                              if path == reference and requested_kicad_tools(text) - grants}
+            self.assertEqual(violations, {"hardware-reviewer", "pcb-engineer"})
+
+    def test_non_publishers_only_propose_changes_to_protected_records(self):
+        for role, _, path, text in mapped_instructions():
+            if role != "hardware-lead":
+                with self.subTest(role=role, path=path.relative_to(ROOT)):
+                    self.assertEqual(direct_record_writes(text), [])
+        for path in (ROOT / ".github/copilot-instructions.md",
+                     *ROOT.glob(".github/prompts/*.prompt.md"),
+                     *ROOT.glob(".github/instructions/*.instructions.md"),
+                     ROOT / "docs/commands/make-circuit.md"):
+            with self.subTest(instruction=path.name):
+                self.assertEqual(direct_record_writes(path.read_text(encoding="utf-8")), [])
+
+    def test_record_write_check_distinguishes_ownership_and_scope(self):
+        for directive in (
+            "Log the change in\n`validation/change-log.md`.",
+            "Append a row to `validation/open-issues.md`.",
+            "Update the `validation/open-issues.md` table.",
+            "Mechanical Lead may update `validation/change-log.md`.",
+            "Write the report to `validation/design-review.md`.",
+            "Update `requirements/traceability-matrix.md`.",
+            "Register the full citation in `datasheets/evidence-log.md`.",
+            "Use an ID, not a bare page number — register the full citation in `datasheets/evidence-log.md`.",
+            "**Build the comparison table** in `bom/component-selection.md`.",
+            "Compare candidates in `bom/component-selection.md`.",
+            "Save `firmware/<board>/<board>-firmware-review.md`.",
+            "Save this report as `firmware/demo/demo-firmware-review.md`.",
+            "Store the verdict under `simulation/reviews/r3/review.md`.",
+            "Assign an Evidence ID to each row.",
+            "Assign `DS-<CATEGORY>-<NNN>` to each claim.",
+        ):
+            with self.subTest(directive=directive):
+                self.assertTrue(direct_record_writes(directive))
+        for text in (
+            "Read `bom/component-selection.md` and compare the candidates.",
+            "Read the record in `validation/open-issues.md`.",
+            "Return proposed rows for `validation/open-issues.md` to Hardware Lead.",
+            "Return a proposal to update `bom/component-selection.md`.",
+            "Only Hardware Lead may update `validation/change-log.md`.",
+            "Only Hardware Lead can update `bom/component-selection.md`.",
+            "Hardware Lead must reserve a serial task to update `datasheets/evidence-log.md`.",
+            "Do not edit `validation/design-review.md`.",
+            "Update the metadata record in `datasheets/` and cite existing Evidence IDs.",
+            "Record the decision in `hardware/power-architecture.md`.",
+            "The register value traces to the Evidence ID in `datasheets/evidence-log.md`.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(direct_record_writes(text), [])
 
     def test_dispatch_entrypoints_use_the_same_execution_contract(self):
         paths = (
@@ -145,6 +360,8 @@ class WorkflowInstructionTests(unittest.TestCase):
             "README.md",
             ".github/copilot-instructions.md",
             ".github/agents/hardware-lead.agent.md",
+            ".github/prompts/component-comparison.prompt.md",
+            ".github/prompts/datasheet-extract.prompt.md",
             ".github/prompts/independent-review.prompt.md",
             "docs/architecture.md",
             "docs/workflow.md",

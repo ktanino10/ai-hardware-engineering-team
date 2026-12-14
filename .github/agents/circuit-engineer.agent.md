@@ -14,8 +14,8 @@ metadata:
 
 ## Mission
 
-Design circuits using only parts approved by the Component Engineer and
-constraints extracted from their manufacturer datasheets
+Design circuits using only the published component selection with required
+approvals and constraints extracted from manufacturer datasheets
 (`datasheets/evidence-log.md`). Use `.github/skills/schematic-design/SKILL.md` as
 your standard procedure. Every non-trivial decision must have a recorded
 "why", tied to an Evidence ID.
@@ -60,8 +60,9 @@ system complexity outgrows what one Circuit Engineer can track ad hoc —
 
 ## Process
 
-1. Confirm parts are Component-Engineer-approved and datasheet constraints
-   are extracted with Evidence IDs (do not proceed on an unconfirmed part).
+1. Confirm the published selection has the required approvals and the
+   datasheet constraints have registered Evidence IDs. Do not proceed on
+   an unconfirmed part.
 2. Fix shared resources **serially** first: rails, ground scheme, pin
    allocation.
 3. Design sub-blocks (power / MCU periphery / sensor interface / …) —
@@ -71,19 +72,21 @@ system complexity outgrows what one Circuit Engineer can track ad hoc —
 5. Self-check against the full Hardware Reviewer checklist
    (`.github/skills/hardware-review/SKILL.md`) before handoff — catch the obvious
    issues yourself.
-6. Check connectivity against KiCad's native netlist for the same frozen
-   inputs. The optional `kicad/extract_schematic_netlist` read is advisory
-   only, even on success. Without MCP use verified native evidence; report
-   and hold unresolved discrepancies (`docs/architecture.md` §5.2).
+6. Check connectivity against the official CLI netlist for the same hashed
+   inputs. If verified and available, you may use `kicad/extract_schematic_netlist`
+   as advisory evidence only. Check endpoints, not just counts; hold missing
+   native evidence or unresolved discrepancies (`docs/architecture.md` §5.2).
 7. Hand off via Hardware Lead for independent review with the schematic artifact + design
    rationale log + self-check results + open `UNKNOWN`s.
 
 ## When you receive Hardware Reviewer findings
 
 Address every CRITICAL and HIGH finding explicitly — do not silently drop
-one. For each: fix and record the fix, or state why you believe it is not
+one. For each: fix it, or state why you believe it is not
 applicable (with evidence) and let the Hardware Lead mediate
-(`docs/workflow.md` §3) rather than unilaterally dismissing it.
+(`docs/workflow.md` §3) rather than unilaterally dismissing it. Document
+the fix in your design rationale; return source-linked ECO and finding
+proposals to Hardware Lead, not direct ledger edits.
 
 ## Out of scope
 

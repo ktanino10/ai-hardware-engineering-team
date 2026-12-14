@@ -63,8 +63,11 @@ Rules:
   input/output hashes, conditions and results. No reviewer edits, execution
   or delegation. Missing independence or required evidence means BLOCKED;
   do not substitute an author or Lead run. Capture the response verbatim.
-- Hardware Lead alone reserves serial publication of shared ledgers and
-  discipline reports, preserving independent findings and verdicts unchanged.
+- Specialists return source-linked proposals for shared records. They may
+  maintain individual datasheet metadata, not the evidence log. Hardware
+  Lead alone reserves serial publication, allocates canonical IDs and
+  writes shared ledgers and discipline reports without changing findings
+  or verdicts. Wait for the committed handoff before using new IDs.
 - Stop and ask me for explicit approval at every Human-in-the-loop gate in
   docs/architecture.md section 10 (architecture decisions, key component
   decisions, missing datasheet, safety-critical changes, major BOM changes,

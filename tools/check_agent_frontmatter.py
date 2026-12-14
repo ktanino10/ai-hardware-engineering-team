@@ -70,6 +70,17 @@ def skill_paths() -> list[pathlib.Path]:
     ])
 
 
+def instruction_text(path: pathlib.Path) -> str | None:
+    """Read regular UTF-8 text, excluding bundled binary assets and symlinks."""
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return None
+    return None if "\0" in text else text
+
+
 def _description(data: dict, path: pathlib.Path) -> list[str]:
     value = data.get("description")
     label = str(path.relative_to(REPO_ROOT))
@@ -321,15 +332,10 @@ def check_references() -> list[str]:
         if path.is_symlink():
             violations.append(f"{path.relative_to(REPO_ROOT)}: unexpected symlink in instructions")
             continue
-        if not path.is_file():
+        text = instruction_text(path)
+        if text is None:
             continue
         portable = path.is_relative_to(PLUGIN_DIR)
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue  # Bundled binary assets are not text references.
-        if "\0" in text:
-            continue
         if portable:
             local = unicodedata.normalize("NFKC", URL.sub("", text)).replace("\\", "/")
             local = re.sub(r"[\u2010-\u2015]", "-", local)

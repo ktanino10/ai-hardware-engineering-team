@@ -335,10 +335,10 @@ satisfies an explicit Fusion deliverable.
   capability/input statuses (`docs/assembly-evidence.md`).
 - `hardware/mechanical/drawings/README.md` — the methodology/regeneration
   document from step 8.
-- A `validation/change-log.md` ECO entry (documentation-only generation,
+- A source-linked ECO proposal for `validation/change-log.md` (documentation-only generation,
   no `.scad` geometry/dimension/module body changed — mirrors this
   project's own STL-export ECO precedent) when generating real artifacts.
-  Coordinate IDs with the integration owner; a policy-only change does not
+  Hardware Lead alone allocates the ID and publishes; a policy-only change does not
   fabricate an artifact-generation ECO or new safety evidence.
 
 ## Common failure modes to avoid

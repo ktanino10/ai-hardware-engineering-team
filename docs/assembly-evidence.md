@@ -218,8 +218,9 @@ For APPROVED, all nine artifacts must be PRESENT. `approval` contains:
 The reviewer must check the underlying decisions and all five Design
 Complete conditions, not merely file existence. Critical findings cannot
 be accepted-risk; existing HIGH acceptance does not auto-extend to changed
-configurations. Reserve shared ECO/ISS/MISS/Evidence IDs with the integrating
-session before writing them (`docs/workflow.md` section 4.1).
+configurations. Return source-linked proposals; Hardware Lead alone allocates
+shared ECO/ISS/MISS/Evidence IDs and publishes them in a separately reserved
+serial task (`docs/workflow.md` section 4.1).
 
 ## Automated boundary and invocation
 

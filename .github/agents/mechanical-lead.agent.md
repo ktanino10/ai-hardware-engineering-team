@@ -110,8 +110,8 @@ selected route or alternatives. Keep installation limits, board keep-outs,
 mounting frame and derived enclosure needs separate from approved geometry.
 Return proposals via Hardware Lead if only planning was commissioned.
 
-1. When board files exist, locate them directly or, if verified and available,
-   via the sole optional MCP read `kicad/get_project_structure`
+1. When board files exist, locate them directly. If verified and available,
+   you may use `kicad/get_project_structure` only to identify files
    (`docs/architecture.md` §5.2). A file listing is not geometry. Derive
    outline, mounts, footprints and connector positions from the actual PCB
    and revision-linked owner evidence. Do not edit the Electronics project.
@@ -154,8 +154,9 @@ Return proposals via Hardware Lead if only planning was commissioned.
 Address every CRITICAL and HIGH finding explicitly — fix and record the fix,
 or state why you believe it doesn't apply (with evidence) and let the
 Hardware Lead mediate (`docs/workflow.md` §3) rather than unilaterally
-dismissing it. Log the change in `validation/change-log.md` (ECO) if the
-design actually changes, and check `validation/change-impact-matrix.md`'s
+dismissing it. For a design change, return a source-linked ECO proposal
+for `validation/change-log.md` to Hardware Lead for serial publication.
+Check `validation/change-impact-matrix.md`'s
 existing "Mechanical" impact row if the change could ripple into Electronics
 (e.g. a connector cutout that turns out to need a different PCB connector
 placement).

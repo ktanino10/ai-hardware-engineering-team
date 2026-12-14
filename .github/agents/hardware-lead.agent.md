@@ -160,15 +160,18 @@ conversation. Follow its independent-check contract for all four disciplines:
    input/output hashes, conditions and results, then judge independently.
    Missing independence or required evidence means `BLOCKED`. Capture the
    response verbatim in the reserved handoff before closing the task.
-3. You alone write the shared ledgers and all four review records in a
-   separate serial publication task. Preserve attribution, findings, limits,
-   severity and verdict unchanged. Never decide the review yourself.
+3. You alone reserve a separate serial publication task, reconcile proposed
+   rows, allocate canonical IDs and write shared ledgers and discipline
+   review records. Preserve attribution, findings, limits, severity and
+   verdict unchanged. Never decide the review yourself. Return the committed
+   records to the source owners.
 
 - **To Component Engineer**: approved/clarified requirements
   (`requirements/requirements.md`), any hard constraints (cost, schedule,
   form factor).
-- **From Component Engineer**: `bom/component-selection.md` with ≥3
-  candidates compared (or documented reason for fewer) and a recommendation.
+- **From Component Engineer**: source-linked evidence and selection proposals
+  for `bom/component-selection.md` with ≥3 candidates (or a documented
+  reason for fewer), recommendation and actual approval status.
 - **To Circuit Engineer**: the approved component(s) + pointer to their
   Evidence IDs in `datasheets/evidence-log.md`.
 - **From Circuit Engineer**: schematic artifact + design rationale log +

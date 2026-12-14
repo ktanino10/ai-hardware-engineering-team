@@ -90,9 +90,11 @@ All four reviewers are read-only: no edits, execution or delegation. They
 compare runner identity, revisions, input/output hashes, conditions and raw
 results under `docs/work-execution.md`, then return independent findings.
 Missing independence or required evidence means `BLOCKED`, not a proxy run
-or self-approval. Hardware Lead alone captures responses and serially
-publishes proposals to shared ledgers and discipline review records without
-changing findings or verdicts. Scope-local CAD/code stays with its owner.
+or self-approval. Specialists may read shared records and return source-linked
+proposals, not edit those records or allocate canonical IDs. Hardware Lead
+alone captures responses, reserves serial publication, assigns IDs and
+writes shared ledgers and discipline review records without changing findings
+or verdicts. Scope-local metadata, CAD and code stay with their owners.
 
 ## Learning from engineering references
 

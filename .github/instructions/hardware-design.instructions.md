@@ -15,6 +15,9 @@ applyTo: 'hardware/**,bom/**'
 - Do not finalize a schematic/PCB/BOM change past a Hardware Reviewer
   verdict with an open CRITICAL finding (`validation/open-issues.md`) —
   see the Design Complete gate, `docs/architecture.md` §8.
+- Send source-linked component selection, citation and ECO proposals to
+  Hardware Lead. Only Hardware Lead reserves serial publication of the
+  shared ledgers and discipline reports (`docs/work-execution.md`).
 - Any non-cosmetic change to `hardware/**` or `bom/**` needs a
   `validation/change-log.md` (ECO) entry, and — if it has cross-domain
   effects (power/thermal/EMI/timing/mechanical) — a filled-in
