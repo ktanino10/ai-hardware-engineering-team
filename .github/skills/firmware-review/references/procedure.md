@@ -24,14 +24,14 @@ stated rationale or Evidence ID citations as fact — verify each register-
 level claim directly against the same primary manufacturer source (or a
 second independent one) yourself, and re-read the actual schematic design
 document directly for every pin/peripheral-instance fact rather than
-trusting the firmware's own restated pin table. Where a toolchain is
-available or installable (`docs/architecture.md` §5.4), independently
-rebuild the firmware and inspect the actual compiled output (e.g.
-`objdump -d`, a raw byte-pattern scan for a claimed base address) — this is
-meaningfully stronger evidence than a read-through, and this project's own
-ad hoc firmware-verification passes have already shown it's achievable
-(`validation/open-issues.md` ISS-014 Notes, `validation/change-log.md`
-ECO-007).
+trusting the firmware's own restated pin table. Under `docs/work-execution.md`
+only Hardware Lead assigns the independent clean build and disassembly to
+a separate non-author. Compare the runner's identity, source and linker
+inputs, target, toolchain/version, flags, exit status, diagnostics and
+binary/disassembly hashes. Inspect the disassembly for the claimed register
+values, not just a build summary. Missing independence or required output
+means `BLOCKED`; return partial source findings without build acceptance.
+Do not install, build, disassemble, flash, edit or delegate as reviewer.
 
 ## Checklist (work through all of these; not a sample)
 
@@ -165,6 +165,9 @@ Hardware Reviewer — not redefined). Firmware-flavored examples:
 
 ## Output
 
+Return this content in the read-only response. Hardware Lead alone
+publishes it unchanged, including the reviewer identity and verdict.
+
 - `firmware/<board>/<board>-firmware-review.md`: this cycle's full report
   (scope, checklist results, findings, verdict) — a new, per-board file
   convention mirroring `validation/design-review.md`'s per-cycle report
@@ -174,9 +177,7 @@ Hardware Reviewer — not redefined). Firmware-flavored examples:
   (`docs/architecture.md` §8) on any open CRITICAL/HIGH row regardless of
   source — correct for Hardware/Mechanical findings (same physical
   PCB/enclosure) but wrong for Firmware findings, which do not gate Design
-  Complete or PCB fabrication (§14, `docs/workflow.md` Phase 11). No
-  template for this file is created by this skill's introduction; the
-  first real one is populated once a real review cycle needs it.
+  Complete or PCB fabrication (§14, `docs/workflow.md` Phase 11).
 - Optionally, within that same file, a **"Foresight notes — outside this
   cycle's scope"** subsection — prose only, non-mandatory.
 

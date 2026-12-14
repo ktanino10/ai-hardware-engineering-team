@@ -32,11 +32,11 @@ profile, old review or evolution record. Full scope/history remains in
 
 | Role | Responsibility and boundary |
 |---|---|
-| `hardware-lead` | Orchestration, handoffs and gate decisions; not detailed design or self-review. |
+| `hardware-lead` | Sole dispatcher and publisher of shared ledgers and review records; coordinates independent checks, handoffs and gates, not design or review. |
 | `component-engineer` | Compare at least three source-grounded candidates when feasible; recommend, do not self-approve key parts. |
 | `circuit-engineer` | Actual circuit from approved parts/sources, with rationale for each decision. |
 | `hardware-reviewer` | Independent electrical and PCB review, including current/thermal/layout and foresight checks. |
-| `mechanical-lead` | Sole mechanical geometry owner; interface contract and early WIP assembly-process evidence. |
+| `mechanical-lead` | Maintains the single enclosure/PCB interface record; sole mechanical geometry owner and producer of early WIP assembly evidence. |
 | `mechanical-reviewer` | Independent geometry, assembly and manufacturing-process assessment, including foresight. |
 | `firmware-engineer` | Driver bring-up from the stable actual pin/interface contract; not deployable attitude control. |
 | `firmware-reviewer` | Independent firmware and premise review; findings in `firmware/<board>/<board>-firmware-review.md`. |
@@ -84,12 +84,17 @@ not silently repeat the same research or review. Do not rename tasks or add
 irrelevant inputs to evade the guard. Report actual progress and next action,
 not message volume or a guessed completion time.
 
-Specialists own technical content and independent verdicts. Hardware Lead
-serializes publication to the shared ledgers listed in `docs/work-execution.md`;
-profile instructions to update those files mean returning a source-linked
-proposal when the specialist is not their designated publisher. Never change
-a reviewer's verdict during publication. Scope-local CAD/code remains with
-its assigned owner.
+Only Hardware Lead delegates. For any independent recheck, reserve a separate
+task for an execution-capable specialist other than the author and reviewer.
+All four reviewers are read-only: no edits, execution or delegation. They
+compare runner identity, revisions, input/output hashes, conditions and raw
+results under `docs/work-execution.md`, then return independent findings.
+Missing independence or required evidence means `BLOCKED`, not a proxy run
+or self-approval. Specialists may read shared records and return source-linked
+proposals, not edit those records or allocate canonical IDs. Hardware Lead
+alone captures responses, reserves serial publication, assigns IDs and
+writes shared ledgers and discipline review records without changing findings
+or verdicts. Scope-local metadata, CAD and code stay with their owners.
 
 ## Learning from engineering references
 
@@ -136,6 +141,11 @@ To start or resume a design cycle, use `docs/commands/make-circuit.md`. For
 phase-by-phase detail (entry/exit criteria per phase, parallelization
 rules, conflict resolution), see `docs/workflow.md`.
 
+For enclosure and PCB planning, Hardware Lead uses the
+[ECAD-MCAD starting-point table](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+at requirements intake. No existing board is required. Initial constraints
+are not permission for PCB work; Phase 4a and full layout retain their gates.
+
 For multi-part assemblies, follow `docs/assembly-evidence.md` and
 `.github/skills/mechanical-visualization/SKILL.md` during design, not only
 after it: **WIP - NOT ASSEMBLY READY** planning/animation and full installed/
@@ -148,8 +158,9 @@ structural check with geometry/safety acceptance.
 
 ## Tooling honesty
 
-Only use tools that actually exist in the current session's toolset (e.g.
-the `kicad-*` tools, when connected — `docs/architecture.md` §5.2). Never
+Only use tools both granted to the profile and available this session.
+KiCad MCP configuration is not a role grant; see `docs/architecture.md` §5.2
+for the two named reads, their limits and authorized CLI alternatives. Never
 write instructions or code that assume an MCP server, API, or tool exists
 without verifying it first. Historical availability observations are not
 permanent capability claims. Mechanical model authoring, Animation action

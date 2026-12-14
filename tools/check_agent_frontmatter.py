@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI lint for .github/agents/*.agent.md and .github/skills/*/SKILL.md frontmatter.
+"""CI lint for agent profiles, project workflows and the portable plugin.
 
 Enforces the GitHub Copilot custom-agent and agent-skill spec's required
 frontmatter fields, so a future contributor can't silently regress into the
@@ -17,10 +17,12 @@ which discipline added it.
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
-import json
+import unicodedata
+from urllib.parse import unquote
 
 import yaml
 
@@ -36,6 +38,14 @@ PHASES = (
 KINDS = ("workflow", "tool", "guide")
 
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+READ_ONLY = {"read", "search", "web"}
+KICAD_TOOLS = {
+    "circuit-engineer": {"kicad/extract_schematic_netlist"},
+    "mechanical-lead": {"kicad/get_project_structure"},
+}
+SKILL_FIELDS = {"name", "description", "metadata", "compatibility", "license", "allowed-tools"}
+JAPANESE_TERM = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff]{2,}")
+KANA = re.compile(r"[\u3041-\u3096\u30a1-\u30fa]")
 
 
 def _read_frontmatter(path: pathlib.Path) -> dict | None:
@@ -60,14 +70,29 @@ def skill_paths() -> list[pathlib.Path]:
     ])
 
 
+def instruction_text(path: pathlib.Path) -> str | None:
+    """Read regular UTF-8 text, excluding bundled binary assets and symlinks."""
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return None
+    return None if "\0" in text else text
+
+
 def _description(data: dict, path: pathlib.Path) -> list[str]:
     value = data.get("description")
     label = str(path.relative_to(REPO_ROOT))
     if not isinstance(value, str) or not value.strip() or len(value) > 1024:
         return [f"{label}: description must be a nonempty string of at most 1024 characters"]
-    if not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", value):
-        return [f"{label}: description requires Japanese trigger words"]
-    return []
+    # Unmarked Han text alone is not evidence of a Japanese trigger.
+    marked = re.split(r"日本語\s*[:：]", value, maxsplit=1)
+    if len(marked) == 2 and JAPANESE_TERM.search(marked[1]):
+        return []
+    if any(KANA.search(word) for word in JAPANESE_TERM.findall(value)):
+        return []
+    return [f"{label}: description requires Japanese trigger words with kana or a 日本語: label"]
 
 
 def _metadata(data: dict, path: pathlib.Path) -> tuple[dict, list[str]]:
@@ -99,7 +124,8 @@ def check_agents() -> list[str]:
         names = [v.strip() for v in mapped.split(",")]
         if not mapped or not all(NAME_PATTERN.fullmatch(v) for v in names) or len(names) != len(set(names)):
             violations.append(f"{path.relative_to(REPO_ROOT)}: metadata.skills requires unique comma-separated skill IDs")
-        if data.get("name") != path.name.removesuffix(".agent.md"):
+        role = path.name.removesuffix(".agent.md")
+        if data.get("name") != role:
             violations.append(f"{path.relative_to(REPO_ROOT)}: name must match role filename")
         allowed = {
             "name", "description", "tools", "target", "model",
@@ -108,15 +134,17 @@ def check_agents() -> list[str]:
         if set(data) - allowed:
             violations.append(f"{path.relative_to(REPO_ROOT)}: unsupported agent frontmatter fields")
         tools = data.get("tools")
-        aliases = {"read", "search", "edit", "execute", "web", "agent", "todo"}
+        aliases = READ_ONLY | {"edit", "execute"} | KICAD_TOOLS.get(role, set())
+        if role == "hardware-lead":
+            aliases.update({"agent", "todo"})
         if not isinstance(tools, list) or not tools or not all(
             isinstance(t, str) and t in aliases for t in tools
-        ):
-            violations.append(f"{path.relative_to(REPO_ROOT)}: explicit supported tool aliases required")
-        elif path.stem != "hardware-lead.agent" and "agent" in tools:
+        ) or len(set(tools)) != len(tools):
+            violations.append(f"{path.relative_to(REPO_ROOT)}: explicit supported tool aliases or named role grants required")
+        if role != "hardware-lead" and isinstance(tools, list) and "agent" in tools:
             violations.append(f"{path.relative_to(REPO_ROOT)}: only hardware-lead may delegate")
-        if path.name.endswith("-reviewer.agent.md") and isinstance(tools, list) and any(
-            not isinstance(tool, str) or tool not in {"read", "search", "web"} for tool in tools
+        if role.endswith("-reviewer") and isinstance(tools, list) and any(
+            not isinstance(tool, str) or tool not in READ_ONLY for tool in tools
         ):
             violations.append(f"{path.relative_to(REPO_ROOT)}: reviewer tools must be read-only")
         body = path.read_text(encoding="utf-8").split("---", 2)[-1].strip()
@@ -146,6 +174,12 @@ def check_skills() -> list[str]:
             violations.append(f"{path.relative_to(REPO_ROOT)}: missing YAML frontmatter")
             continue
 
+        unknown = set(data) - SKILL_FIELDS
+        if unknown:
+            violations.append(f"{path.relative_to(REPO_ROOT)}: unsupported skill frontmatter fields: "
+                              + ", ".join(sorted(map(str, unknown))))
+        if "allowed-tools" in data:
+            violations.append(f"{path.relative_to(REPO_ROOT)}: project policy forbids experimental allowed-tools")
         name = data.get("name")
         if not name or not str(name).strip():
             violations.append(f"{path.relative_to(REPO_ROOT)}: missing/empty required 'name' field")
@@ -188,12 +222,90 @@ def check_skills() -> list[str]:
     return violations
 
 
+PROJECT_DIRS = (".github", "bom", "datasheets", "docs", "requirements", "tools", "validation", "visualization")
+DISCIPLINE_DIRS = ("firmware", "hardware", "simulation")
+ROOT_PATHS = (*PROJECT_DIRS, *DISCIPLINE_DIRS, "plugins", "AGENTS.md", "AGENTS.ja.md")
+URL = re.compile(r"""(?:https?|ftp)://[^\s<>"'`\]]+""", re.IGNORECASE)
+LINK = re.compile(
+    r"(?:\[[^\]\n]*\]\(\s*|^ {0,3}\[([^\]\n]+)\]:\s*)"
+    r"(?:<([^>\n]+)>|((?:[^\s()\\]|\\.|\([^()\n]*\))+))",
+    re.MULTILINE,
+)
+
+
+def _project_terms(roles: list[str], workflows: list[str]) -> re.Pattern:
+    # A role can be written as a display name. Plain phrases such as
+    # "PCB layout" are not references to the corresponding workflow ID.
+    terms = [re.escape(name).replace(r"\-", r"[\s._-]*") for name in roles]
+    terms.extend(re.escape(name).replace(r"\-", r"[._-]?") for name in workflows)
+    terms.extend("`" + re.escape(name).replace(r"\-", r"[ \t]+") + "`" for name in workflows)
+    names = "|".join(terms)
+    directories = "|".join(map(re.escape, PROJECT_DIRS))
+    disciplines = "|".join(DISCIPLINE_DIRS)
+    return re.compile(
+        rf"(?<![\w-])(?:(?:{directories})/|agents(?:\.ja)?\.md\b|evidence[ _-]+ids?\b"
+        r"|(?:REQ|ISS|MISS|ECO|DS)(?:-[a-z0-9]+)*-\d+\b|SIM-R\d+[a-z]*\b"
+        # Bare word pairs like "firmware/debug" are not necessarily paths.
+        rf"|(?:{disciplines})/(?=$|[^\w-]|[\w-]+(?:/|\.\w|[`'\"])))"
+        + (rf"|(?<![\w-])(?:{names})(?![\w-])" if names else ""),
+        re.IGNORECASE | re.MULTILINE | re.ASCII,
+    )
+
+
+def _literal_path(value: str) -> bool:
+    if re.search(r"[\s<>{}*?$|]|\.\.\.|://", value):
+        return False
+    return (value.startswith(("./", "../", "references/", "scripts/", "assets/"))
+            or ("/" in value and value.partition("/")[0] in ROOT_PATHS)
+            or value.partition("#")[0].endswith(".md"))
+
+
+def _check_links(path: pathlib.Path, text: str, portable: bool) -> list[str]:
+    label = path.relative_to(REPO_ROOT)
+    errors = []
+    targets = set()
+    definitions = set()
+    for match in LINK.finditer(text):
+        key, angle, bare = match.groups()
+        if key:
+            definitions.add(key.casefold())
+        targets.add((angle or bare, path.parent))
+    for caption, key in re.findall(r"(?<![a-zA-Z0-9_])\[([^\]\n]+)\]\[([^\]\n]*)\]", text):
+        if (key or caption).casefold() not in definitions:
+            errors.append(f"{label}: undefined reference label: {key or caption}")
+
+    # Markdown links are file-relative. Project instructions also quote
+    # canonical repository-relative paths in inline code.
+    for span in re.finditer(r"`([^`\n]+)`", text):
+        value = span.group(1)
+        if text.startswith(("](", "]["), span.end()) or not _literal_path(value):
+            continue
+        rooted = value.partition("/")[0].partition("#")[0] in ROOT_PATHS
+        targets.add((value, REPO_ROOT if rooted and not portable else path.parent))
+    for target, base in sorted(targets):
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", target, re.IGNORECASE):
+            continue
+        name = unquote(re.split(r"[?#]", target, maxsplit=1)[0])
+        if not name:
+            continue
+        destination = (base / name).resolve()
+        if portable and not destination.is_relative_to(PLUGIN_DIR.resolve()):
+            errors.append(f"{label}: reference escapes plugin: {target}")
+        elif not destination.is_relative_to(REPO_ROOT.resolve()) or not (
+            destination.is_file() or (name.endswith("/") and destination.is_dir())
+        ):
+            errors.append(f"{label}: missing reference: {target}")
+    return errors
+
+
 def check_references() -> list[str]:
     violations = []
     paths = skill_paths()
     known = {p.parent.name for p in paths}
     referenced = set()
-    for path in sorted(AGENTS_DIR.glob("*.agent.md")):
+    agents = sorted(AGENTS_DIR.glob("*.agent.md"))
+    roles = {p.name.removesuffix(".agent.md") for p in agents}
+    for path in agents:
         try:
             data = _read_frontmatter(path) or {}
         except ValueError:
@@ -201,37 +313,37 @@ def check_references() -> list[str]:
         metadata = data.get("metadata")
         if not isinstance(metadata, dict) or not isinstance(metadata.get("skills"), str):
             continue
+        display = metadata.get("role")
+        if isinstance(display, str):
+            words = display.partition("/")[0].split()
+            if len(words) > 1:
+                roles.add("-".join(words).lower())
         for name in (v.strip() for v in metadata["skills"].split(",")):
             if name not in known:
                 violations.append(f"{path.relative_to(REPO_ROOT)}: undefined skill: {name}")
             referenced.add(name)
     for name in sorted(known - referenced):
         violations.append(f"orphan skill has no agent consumer: {name}")
-    roles = [p.name.removesuffix(".agent.md") for p in AGENTS_DIR.glob("*.agent.md")]
-    terms = [re.escape(r).replace(r"\-", r"[ -]") for r in roles]
-    forbidden = re.compile(
-        r"\bEvidence[ -]ID\b|\bDS-|\b(?:\.\.?/)*(?:\.github/|docs/|hardware/|validation/|requirements/|datasheets/|tools/check_)"
-        + (r"|\b(?:" + "|".join(terms) + r")\b" if terms else ""),
-        re.IGNORECASE,
+    forbidden = _project_terms(
+        sorted(roles),
+        [p.parent.name for p in paths if p.is_relative_to(SKILLS_DIR)],
     )
-    for skill in paths:
-        for path in sorted(skill.parent.rglob("*")):
-            if not path.is_file() or path.suffix not in {".md", ".py", ".json", ".sh", ".yaml", ".yml"}:
-                continue
-            text = path.read_text(encoding="utf-8")
-            if skill.is_relative_to(PLUGIN_DIR):
-                # External URLs may legitimately contain /docs/ or role words.
-                local = re.sub(r"https?://[^\s)>\]]+", "", text)
-                if forbidden.search(local):
-                    violations.append(f"{path.relative_to(REPO_ROOT)}: portable skill depends on project-specific content")
-            for target in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", text):
-                if target.startswith(("https://", "http://", "#")):
-                    continue
-                destination = (path.parent / target.split("#", 1)[0]).resolve()
-                if not destination.is_file():
-                    violations.append(f"{path.relative_to(REPO_ROOT)}: missing reference: {target}")
-                elif skill.is_relative_to(PLUGIN_DIR) and not destination.is_relative_to(PLUGIN_DIR.resolve()):
-                    violations.append(f"{path.relative_to(REPO_ROOT)}: reference escapes plugin: {target}")
+    for path in [*agents, *sorted(SKILLS_DIR.rglob("*")), *sorted(PLUGIN_DIR.rglob("*"))]:
+        if path.is_symlink():
+            violations.append(f"{path.relative_to(REPO_ROOT)}: unexpected symlink in instructions")
+            continue
+        text = instruction_text(path)
+        if text is None:
+            continue
+        portable = path.is_relative_to(PLUGIN_DIR)
+        if portable:
+            local = unicodedata.normalize("NFKC", URL.sub("", text)).replace("\\", "/")
+            local = re.sub(r"[\u2010-\u2015]", "-", local)
+            match = forbidden.search(local)
+            if match:
+                violations.append(f"{path.relative_to(REPO_ROOT)}: portable plugin depends on "
+                                  f"project-specific content: {match.group()}")
+        violations.extend(_check_links(path, text, portable))
     return violations
 
 

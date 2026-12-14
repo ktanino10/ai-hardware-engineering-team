@@ -122,7 +122,7 @@ satisfies an explicit Fusion deliverable.
 2. **Determine the real assembly order and fastener facts from existing
    source documents — never invent them.** Read the dimensional-spec
    document's own assembly-order section(s) (e.g. this project's
-   `bench-imu-01-dimensional-spec.md` §14/§18.9 pattern — a Rev N base
+   `hardware/mechanical/bench-imu-01-dimensional-spec.md` §14/§18.9 pattern — a Rev N base
    sequence plus later-revision addenda that explicitly say whether they
    extend or reorder the base sequence), the `.scad` file's own fastener-
    related named variables (screw counts, hole diameters, insert
@@ -237,7 +237,7 @@ satisfies an explicit Fusion deliverable.
      4.x/5.x; `bpy.ops.import_mesh.stl` as an older fallback).
    - **Verify the imported parts' real assembled-frame alignment before
      touching anything** — cross-check each imported mesh's bounding box
-     against independently-derived data (e.g. the existing `stl/README.md`
+     against independently-derived data (e.g. the existing `hardware/mechanical/stl/README.md`
      bounding-box table, if one exists) rather than eyeballing the
      Blender viewport. If something doesn't actually line up the way the
      spec claims, stop and report it as a potential Mechanical Reviewer
@@ -300,7 +300,7 @@ satisfies an explicit Fusion deliverable.
      motion looks subtler than expected at a given camera framing) before
      committing to the full render.
 8. **Document the methodology and hand off evidence.** Write (or update) a
-   `drawings/README.md`-style document explaining what was generated, with which tool, and the
+   `hardware/mechanical/drawings/README.md`-style document explaining what was generated, with which tool, and the
    exact regeneration commands — this is the first time most projects will
    have done 2D drawings/exploded views/animations, so the convention needs
    to be written down, not left as tribal knowledge in a chat transcript.
@@ -335,10 +335,10 @@ satisfies an explicit Fusion deliverable.
   capability/input statuses (`docs/assembly-evidence.md`).
 - `hardware/mechanical/drawings/README.md` — the methodology/regeneration
   document from step 8.
-- A `validation/change-log.md` ECO entry (documentation-only generation,
+- A source-linked ECO proposal for `validation/change-log.md` (documentation-only generation,
   no `.scad` geometry/dimension/module body changed — mirrors this
   project's own STL-export ECO precedent) when generating real artifacts.
-  Coordinate IDs with the integration owner; a policy-only change does not
+  Hardware Lead alone allocates the ID and publishes; a policy-only change does not
   fabricate an artifact-generation ECO or new safety evidence.
 
 ## Common failure modes to avoid

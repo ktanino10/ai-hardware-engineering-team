@@ -137,21 +137,82 @@ and everything it can affect, as the existing review skills require; do not
 replay unchanged numerical/render/source work merely to refresh a timestamp.
 Never relabel an old review as acceptance of a changed package.
 
-## One publisher for shared records
+## Independent checks and read-only review
 
-Specialists remain the technical authors. They return proposed rows, source
-references and verdicts in their scoped handoffs. Hardware Lead reserves a
-separate serial publication task before updating:
+Hardware, Mechanical, Firmware and Simulation Reviewers judge evidence.
+They never edit files (including scratch reports), execute commands, operate
+CAD or devices, or delegate. A tool procedure in their skill list is a
+specification for evidence, not permission to perform its steps.
+
+1. **Freeze the design and the question.** Hardware Lead identifies the
+   actual authors, affected inputs, required checks and acceptance criteria.
+   Author self-checks accompany the handoff but cannot satisfy an independent
+   check.
+2. **Reserve the recheck separately.** Only Hardware Lead assigns it, using
+   `start`, to a competent existing specialist with `execute` and verified
+   tooling who did not author the reviewed work and will not judge it.
+   A different role label on the same author is not independence. Use a
+   frozen copy and separate outputs; no design edits, physical actions or
+   verdicts. The Lead does not run a substitute check.
+3. **Bind the evidence.** The runner returns task/run IDs, identity and
+   role, source/configuration commits, input paths and SHA-256 hashes, tool
+   versions, exact commands or operations, settings, limits/tolerances,
+   exit status, logs, actual results, exclusions and output paths/hashes.
+   Include failures. Hardware Lead commits the evidence, declares the runner
+   task in the review's `depends_on` and includes all its deliverables and
+   the unchanged design inputs in the review snapshot. Supply the original
+   frozen input inventory and the guard's recorded output hashes for comparison.
+   A later evidence commit is not a new design revision.
+4. **Reserve the review.** A fresh, independent reviewer compares identities,
+   revisions and input/output hashes against those separate records, checks
+   conditions and raw results against the criteria, and independently
+   reasons from the sources. A summary or successful exit alone is not
+   evidence. Return findings, scope, limitations and the exact verdict to
+   Hardware Lead in the response. For a reviewer contract, `writes` and
+   `deliverables` reserve **only the coordinator's verbatim capture** of
+   that response, not reviewer write permission. Hardware Lead saves it
+   before `finish`; use a committed handoff for any downstream dependency,
+   not an ignored scratch path.
+
+If independence, capability, required evidence or agreement on the exact
+inputs/outputs cannot be established, return **BLOCKED** with the gap and
+next owner. No proxy execution, self-approval, or substitution of an older
+report. Preserve partial findings; a new check needs a separately reserved
+task and changed evidence before re-review. A reproduced defect with valid
+evidence can yield FAIL; a missing check does not yield a verdict. Early WIP
+blocker review is limited to its declared scope, never final acceptance.
+
+## One publisher for shared and discipline review records
+
+Specialists remain the technical authors. They read the current records
+and return proposed rows, source references and verdicts. They may maintain
+individual datasheet metadata or design files within their assigned scope,
+not the shared records. **Hardware Lead alone** reserves a separate serial
+publication task, allocates canonical IDs and writes the shared ledgers:
 
 `datasheets/evidence-log.md`, `validation/open-issues.md`,
 `validation/design-review.md`, `validation/change-log.md`,
 `requirements/traceability-matrix.md`, `bom/component-selection.md`.
 
-Allocate/reserve canonical IDs once in that integration worktree, publish
-reviewer-authored content without changing its meaning, and run the existing
-ID/gate checks. Other workers wait for the resulting committed source handoff;
-they must not invent IDs or edit these ledgers concurrently. Content ownership
-and independent severity/risk decisions do not transfer to the publisher.
+The same writer publishes Hardware and Mechanical reports and backlog
+proposals in `validation/design-review.md` and `validation/open-issues.md`
+(including the exact Mechanical report linked as `independent_review`),
+Firmware reports in `firmware/<board>/<board>-firmware-review.md`, and
+Simulation reports and unchanged witness copies under `simulation/reviews/`.
+Keep each discipline's finding namespace and gates separate. The guard
+reserves these canonical paths, including enclosing directories, for the
+serial publisher; declare narrow source, build and evidence paths instead
+of a whole board or simulation tree. Any additional assembly report path
+must be explicitly reserved by the Lead.
+
+Reconcile existing IDs once in the integration worktree, publish
+the reviewer's identity, findings, evidence, severity, limitations and verdict
+unchanged, and run the existing ID/gate checks. If the captured response
+and proposed record differ, stop and return the discrepancy to the reviewer;
+never edit the judgment. Other workers wait for the committed source handoff;
+they must not invent IDs or edit these ledgers, even when no other worker
+is active. Content ownership and independent severity/risk decisions do
+not transfer to the publisher.
 Scope-local geometry/code stays with its owner; this rule does not make the
 Lead its designer. Other shared files use the same declared write-scope guard.
 

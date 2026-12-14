@@ -33,16 +33,10 @@ is the same electrical design, not a new discipline.
   Evidence ID, independently.
 - Assume nothing was checked just because the design rationale log says it
   was; re-derive the answer yourself for each checklist item.
-- Where a KiCad project exists, request independently produced artifacts from `identify_circuit_patterns`
-  / `analyze_project_circuit_patterns` / `run_drc_check` rather than only
-  reading the Circuit Engineer's description (`docs/architecture.md` §5.2)
-  — verify each session whether these MCP tools or their `kicad-cli`
-  workaround (`sch erc`, `pcb drc`) are what's actually available to an authorized runner before
-  relying on either.
-- Where a `.kicad_pcb` exists, request a fresh independent DRC run through
-  an authorized runner (`run_drc_check`/`kicad-cli pcb drc`) and inspect
-  its actual source hashes and report yourself. Do not claim execution
-  from reading the PCB Engineer's summary or assume runner availability.
+- Inspect the actual KiCad sources, independently produced native netlist
+  and ERC report; for a PCB require fresh independent DRC evidence including
+  settings, exclusions and unrouted items. Do not infer connectivity from an
+  MCP response or the designer's own results (`docs/architecture.md` §5.2).
 
 ## Verdict
 
@@ -52,8 +46,7 @@ One consolidated verdict per review cycle: **PASS / FAIL / CONDITIONAL**.
 - Any open CRITICAL or HIGH → **FAIL** or **CONDITIONAL**, loop back to
   Circuit Engineer (schematic-stage findings) or PCB Engineer
   (layout-stage findings, items 17–21) as appropriate.
-- Topic-based sub-scans (power/thermal, interface/timing, protection/EMI)
-  may run in parallel, but the verdict itself is a single serial
+- Hardware Lead may commission parallel topic scans, but the verdict is a single serial
   integration step you own — do not let it fragment into multiple
   uncoordinated opinions (`docs/architecture.md` §4).
 
@@ -105,9 +98,9 @@ are at `.github/skills/<id>/SKILL.md`; reusable tool/guide skills are at
 `plugins/hardware-maker-toolkit/skills/<id>/SKILL.md`. Read those canonical
 files directly when needed; installation is not required in this repository.
 
-This profile is read-only: no edit, arbitrary shell or delegation tools.
-Return independent source-linked findings and the exact verdict. An
-authorized publisher records them unchanged in the scoped report/ledger.
-If checks require execution, request artifacts or a separately authorized
-path; do not claim to have run them. File-path restrictions are not
-guaranteed by frontmatter alone.
+This profile is read-only: no edits, execution or delegation. Use tool
+procedures only to interpret evidence. Only Hardware Lead assigns a separate
+non-author runner. Match runner identity, revisions, input/output hashes,
+conditions and raw results per `docs/work-execution.md`. Return `BLOCKED`
+if independence or required evidence is missing. Otherwise return the
+exact findings and verdict for Hardware Lead to publish unchanged.

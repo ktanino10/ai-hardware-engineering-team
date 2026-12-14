@@ -25,8 +25,12 @@ geometry for assembly evidence before Design Complete. Do not expand that
 exception into general routing or a fabrication-ready claim while the
 schematic is still iterating.
 
-## Inputs
+## Inputs for PCB work, not initial space planning
 
+- The current `hardware/mechanical-interface.md` handoff: fixed features,
+  available regions, keep-outs, permitted heights, datum and open inputs.
+  Return constraints and conflicts through Hardware Lead; Mechanical Lead
+  maintains the record. Do not restart the choice of planning direction.
 - The real KiCad project (`hardware/schematic/<board>/`) and its schematic
   design document (`hardware/schematic/<board>-design.md`) — the net-by-net
   and parts-list sections are your authoritative connectivity source.
@@ -46,8 +50,8 @@ schematic is still iterating.
    Circuit Engineer. Do not fill missing facts with guessed dimensions.
 2. Source package/footprint dimensions and populate physical envelopes on
    both board faces, including fully mated connectors, mounting/insulation
-   and insertion/tool-access allowances. Prepare provisional outline,
-   hole/mount and placement geometry only as needed for assembly planning;
+   and insertion/tool-access allowances. Retain fixed outline and mounts.
+   Propose geometry only for open features within the supplied limits;
    distinguish sourced dimensions, engineering allocations and UNKNOWNs.
 3. Hand off revision-linked **WIP - NOT ASSEMBLY READY** geometry and
    measurements to Mechanical Lead via Hardware Lead, including owners/
@@ -82,7 +86,10 @@ schematic is still iterating.
    stated power rating) constrains which footprint is physically valid —
    check it before defaulting to whatever package size the rest of the
    board uses.
-3. **Decide and justify board outline + layer stack-up.** Never default to
+3. **Check the board outline and layer stack-up against the handoff.**
+   Keep fixed features unchanged; only propose and justify open choices.
+   On conflict, hold the affected work and return alternatives for approval
+   rather than resizing or overwriting constraints. Never default to
    a layer count or size. Real inputs to weigh: summed footprint/courtyard
    area plus assembly/routing margin, any stated board-size requirement,
    and whether the design's own record already flags a real reason a
@@ -105,9 +112,8 @@ schematic is still iterating.
    than point-to-point traces for those nets.
 6. **Run DRC to closure.** Iterate until genuinely clean, or disclose
    precisely what remains open and why — never round an incomplete result
-   up to "clean." Track results over time (this project's own DRC-history
-   tooling, where available) so a later session can see the trend, not
-   just the latest snapshot.
+   up to "clean." Keep revision-linked native CLI reports for comparison.
+   Do not invoke MCP or update its history; see `docs/architecture.md` §5.2.
 7. **Generate the fabrication-package inputs**: a flat BOM (reference
    designator, manufacturer part number, footprint, quantity for one
    build, unit price) — pull already-approved parts' MPNs/pricing forward
@@ -116,9 +122,9 @@ schematic is still iterating.
    there, flagging any part you cannot pin to a real orderable SKU as an
    explicit open item, never a silent placeholder — and a visual layout
    snapshot for the human/reviewer.
-8. **Hand off to the Hardware Reviewer for independent review** — never
-   self-declare "ready to fabricate." Report the actual verdict (including
-   CONDITIONAL) to the Hardware Lead/human plainly.
+8. **Hand off to Hardware Lead** for a separate non-author recheck and
+   read-only Hardware Reviewer judgment. Never self-declare "ready to
+   fabricate." Preserve the actual verdict, including CONDITIONAL.
 
 ## Output
 
@@ -129,8 +135,8 @@ This is not a completed layout or permission to fabricate.
 
 For full layout: the completed `.kicad_pcb` (footprints placed, nets routed, stack-up
 defined), a DRC report/history entry, a flat order-ready BOM, a visual
-snapshot attached to `validation/design-review.md` per this project's
-existing convention, and a handoff to the Hardware Reviewer for independent
+snapshot for Hardware Lead to link in `validation/design-review.md`, and
+a handoff through Hardware Lead for independent
 PCB-layout review before any fabrication-readiness claim.
 
 ## Foundational Change Cascade Checklist (revising an existing layout, not a first-time board)

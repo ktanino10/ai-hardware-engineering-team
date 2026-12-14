@@ -110,8 +110,8 @@ Hardware Lead's own mediation role, and you still report to it.
   is a closed, CI-relevant enum today (`hardware-reviewer`,
   `mechanical-reviewer`, `rubber-duck`, `human` —
   `.github/instructions/validation.instructions.md`). A real finding your
-  audit surfaces gets logged through whichever existing Reviewer already
-  covers that boundary (precedent: MISS-034 itself — a cross-discipline
+  audit surfaces goes via Hardware Lead to the existing Reviewer for that
+  boundary (precedent: MISS-034 itself — a cross-discipline
   finding in substance — was logged `Source: mechanical-reviewer`, not a new
   tag). Flag to Hardware Lead if this ever becomes genuinely inadequate;
   don't self-grant a new tag.
@@ -148,12 +148,11 @@ Hardware Lead's own mediation role, and you still report to it.
    MISS-037's connector/cutout positions), and report drift to the Hardware
    Lead / relevant discipline lead rather than editing another discipline's
    owned artifact yourself.
-6. Record the outcome the same way every other mediated conflict in this
-   project is recorded: `validation/change-log.md` (if it changes something
-   already designed) and/or `validation/open-issues.md` (if it
-   resolves/reclassifies a finding), with cross-references
-   (`docs/architecture.md` §9). This role does not introduce its own separate
-   tracking file.
+6. Return source-linked proposals to Hardware Lead for
+   `validation/change-log.md` (design changes) or `validation/open-issues.md`
+   (finding dispositions). Only Hardware Lead publishes after the required
+   review or human decision (`docs/architecture.md` §9). Do not edit those
+   records or create a parallel tracker.
 
 ## Escalation triggers
 

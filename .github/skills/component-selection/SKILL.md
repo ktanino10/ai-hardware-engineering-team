@@ -32,18 +32,17 @@ Whenever a new part is needed, or an existing part choice is challenged
 1. **Derive the concrete need** from requirements (e.g. "3-axis
    accelerometer + gyroscope, I2C or SPI, ≤ 3.6 V supply").
 2. **Search for candidates.** Identify **at least 3** when feasible. If
-   fewer exist (genuine sole-source), document why in
-   `bom/component-selection.md` rather than silently comparing fewer.
-   Independent candidate research is parallel-safe
-   (`docs/architecture.md` §4) — use `explore`/`research` sub-agents per
-   candidate.
-3. **Retrieve each candidate's datasheet.** Register it as a metadata record
-   in `datasheets/` (never commit the actual PDF — `datasheets/README.md`)
+   fewer exist (genuine sole-source), explain why in the proposal. Only
+   Hardware Lead may reserve and dispatch parallel candidate research
+   (`docs/architecture.md` §4); the specialist consolidates the evidence.
+3. **Retrieve each candidate's datasheet.** Maintain its individual metadata
+   record in scope (never commit the actual PDF — `datasheets/README.md`)
    and run `.github/skills/datasheet-analysis/SKILL.md` against it.
-4. **Build the comparison table** in `bom/component-selection.md`:
-   electrical specs (`Parameter | Min | Typ | Max | Unit | Source`, Evidence
-   ID per row), package, price at the expected quantity, lifecycle/EOL
-   status, availability (stock/lead time), reference design availability,
+4. **Prepare a proposed comparison** using the `bom/component-selection.md` template:
+   electrical specs (`Parameter | Min | Typ | Max | Unit | Source`, existing
+   Evidence ID or pending claim linked to a citation), package, price at the
+   expected quantity, lifecycle/EOL status, availability (stock/lead time),
+   reference design availability,
    SDK/sample-code/documentation ecosystem maturity.
 5. **Score for success probability, not peak spec.** Weigh: does it have a
    working reference design, mature tooling, acceptable EOL risk, actual
@@ -55,8 +54,11 @@ Whenever a new part is needed, or an existing part choice is challenged
 8. **Escalate to the human** if: no datasheet can be found for a serious
    candidate, this is a first-time architecture-defining component, or the
    decision has major cost/schedule impact (`docs/architecture.md` §10).
-9. **Record the outcome** in `bom/component-selection.md`, including
-   approval status.
+9. **Return the recommendation and evidence** to Hardware Lead, including
+   actual approval status and sources. Do not edit the selection or
+   evidence ledger. Only Hardware Lead reserves serial publication,
+   assigns canonical IDs and hands back the committed result
+   (`docs/work-execution.md`). A recommendation is not approval.
 
 
 ## Foundational Change Cascade Checklist (revising an existing recommendation, not making a first pick)
@@ -71,14 +73,14 @@ stale friction-torque margin after the rotating assembly mass changed, and
 **Whenever you are revising an already-issued recommendation because a
 foundational fact changed** (part substitution, datasheet revision, corrected
 Evidence ID, corrected package/mechanical drawing, lifecycle/EOL status
-change), do not stop at updating the comparison table row itself. Also:
+change), do not stop at proposing a revised comparison row. Also:
 
 1. **Re-derive every recommendation-driving claim from the current primary
    source, not from your own prior write-up.** If the datasheet revision or
    manufacturer drawing changed, re-run `.github/skills/datasheet-analysis/SKILL.md`
-   from the live source and update `datasheets/evidence-log.md` before
-   touching downstream artifacts; do not let the old Evidence ID prose stand
-   in for a fresh read of the new source.
+   from the live source. Send corrected citations for `datasheets/evidence-log.md`
+   to Hardware Lead; wait for the committed handoff before relying on the
+   changed evidence downstream. Never substitute the old citation for a fresh read.
 2. **Sweep every downstream artifact that cites the changed fact, not only
    `bom/component-selection.md`.** At minimum ask: does this changed number or
    conclusion also appear in the schematic/design rationale,
@@ -102,15 +104,14 @@ change), do not stop at updating the comparison table row itself. Also:
    superseded spec/status, it does not auto-extend to the new configuration;
    call it out for fresh review rather than silently inheriting the old
    disposition.
-6. **Record the propagation sweep in the changed artifact, not just in your
-   head.** Per `docs/workflow.md` §4.2's own resolution convention, a revision
-   is not complete merely because the source row is corrected; leave an
-   auditable trace of what dependent artifacts were checked/updated or why a
-   cited field was unaffected.
+6. **Include the propagation sweep in your proposal.** Per `docs/workflow.md`
+   §4.2, identify dependent artifacts checked, changes for their owners and
+   the basis for leaving specific fields unchanged.
 
 ## Output format
 
-`bom/component-selection.md`, per its template.
+Source-linked comparison and citation proposals for Hardware Lead, using
+the existing templates. Distinguish pending citations from committed IDs.
 
 ## Common failure modes to avoid
 

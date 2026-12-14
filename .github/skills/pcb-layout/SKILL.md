@@ -25,6 +25,13 @@ waiving schematic ownership, source requirements or physical-action holds.
 
 ## Procedure selection and unchanged gates
 
+Initial space planning uses
+[ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md),
+not a preliminary layout. Consume `hardware/mechanical-interface.md` from
+Mechanical Lead via Hardware Lead. Preserve fixed features and distinguish
+an allowed region from a board outline. Neither a plan nor a fixed board
+size supplies the source revision and approvals needed for PCB work.
+
 Read [the detailed procedure](references/procedure.md) for the assigned
 operation before acting: input extraction, technical checklist, source
 cascade, findings and output contracts remain authoritative. Load only the
@@ -45,7 +52,6 @@ required in this repository. These procedures do not replace the gates above.
 
 - [pcb-routing-guidelines](../../../plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md)
 - [pcb-fabrication-output](../../../plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md)
-- [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
 
 Run `python3 tools/check_mechanical_pcb_sync.py` separately when its
 supported PCB/OpenSCAD pair exists. It does not verify all connector openings,

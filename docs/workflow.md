@@ -22,6 +22,15 @@ The phase loop-backs below describe engineering dependencies, not permission
 to rerun unchanged blocked inputs indefinitely. Task `DONE`/`BLOCKED` is
 separate from Design Complete, independent acceptance and physical permission.
 
+Only Hardware Lead commissions an execution-capable non-author for independent
+checks. Reserve that task, a fresh read-only review and serial publication
+separately. The reviewer checks runner identity, revisions, input/output
+hashes, conditions and raw results; no editing, execution or delegation.
+Return `BLOCKED` if required evidence or independence is missing. Hardware
+Lead alone records the response unchanged in the shared or discipline records.
+The diagrams show dependencies, not permission to bypass
+[this contract](work-execution.md#independent-checks-and-read-only-review).
+
 ## 1. Phase Sequence
 
 ```mermaid
@@ -34,7 +43,9 @@ flowchart LR
     E -- "clear" --> F["6. Validation"]
     F -- "issue found" --> D
     F --> G["7. Design Complete\nGate"]
-    D -- "known/provisional physical interfaces" --> H8["8. Electronics->Mechanical\nHandoff"]
+    A -- "installation and fixed constraints" --> I["Enclosure/PCB plan\nno layout"]
+    I --> H8["8. Shared physical\ninterface handoff"]
+    D -- "available circuit facts" --> H8
     D -- "bounded source snapshot" --> P4A["4a. PCB WIP\nphysical preparation only"]
     P4A -- "populated/mated envelopes + provisional mounts" --> H8
     H8 --> H9["9. Mechanical Design\n+ WIP assembly evidence"]
@@ -51,11 +62,11 @@ flowchart LR
     SR -- "conditional design implications, no gate approval" --> A
 ```
 
-Phases 8-10 (Mechanical, Phase 1 of the multidisciplinary evolution —
-`docs/architecture-evolution.md` §27) fork from Phase 4 rather than waiting
-for Phase 7, and feed back into the same Phase 7 gate — see Phase 8's entry
-criteria below for why. Phase 11 (Firmware, Phase 2 of the multidisciplinary
-evolution — `docs/architecture-evolution.md` §32) also forks from Phase 4,
+Planning starts in Phase 1. Phases 8-10 can use available physical
+constraints before a board exists and incorporate Phase 4/4a evidence as
+it becomes available. They feed back into the same Phase 7 gate — see
+Phase 8's entry criteria. Phase 11 (Firmware, Phase 2 of the multidisciplinary
+evolution — `docs/architecture-evolution.md` §32) forks from Phase 4,
 for the same data-driven reasoning, but does **not** feed back into Phase
 7's gate — see Phase 11's entry/exit criteria below for why firmware
 bring-up is intentionally not a sixth Design Complete condition. Phase 12
@@ -81,23 +92,29 @@ existing Design Complete / independent review / named human approval path.
 - **Activities**: detect ambiguity, quantify (turn vague statements into
   measurable, testable requirements), prioritize (Must/Should/Could), detect
   conflicts/gaps (missing environmental, safety, interface requirements).
+  For enclosure and board work apply the
+  [initial planning table](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+  to binding constraints, not file availability. Return a proposed handoff
+  for Phase 8; a recommendation fixes neither dimensions nor architecture.
 - **Exit criteria**: `requirements/requirements.md` filled in and
   human-approved (architecture-defining requirements are a HITL gate per
   architecture.md §10).
-- **Artifacts produced**: `requirements/requirements.md`,
-  `requirements/traceability-matrix.md` (rows initialized, `Status=Pending`).
+- **Artifacts produced**: `requirements/requirements.md`; Hardware Lead
+  publishes the initial `Status=Pending` rows in
+  `requirements/traceability-matrix.md` under the serial publication contract.
 - **Parallel-safe?** No — single coherent sign-off (architecture.md §4).
 
 ### Phase 2 — Component Selection
 - **Owner**: Component Engineer. Uses `.github/skills/component-selection/SKILL.md`.
 - **Entry criteria**: Approved requirements exist for the part(s) needed.
-- **Activities**: identify candidates (≥3 when feasible — fan out with
-  `explore`/`research` per candidate, architecture.md §4/§5.1), pull
-  datasheets (→ Phase 3 for each), compare electrical specs/package/
-  lifecycle/EOL/availability/reference design/ecosystem, recommend.
-- **Exit criteria**: `bom/component-selection.md` filled in; recommendation
-  approved by human if it is an architecture-defining/major component
-  decision (HITL gate).
+- **Activities**: identify candidates (≥3 when feasible). Only Hardware
+  Lead may reserve and dispatch parallel research (architecture.md §4/§5.1).
+  Component Engineer obtains datasheets (Phase 3), compares electrical
+  specs, package, lifecycle, availability, reference design and ecosystem,
+  and returns a source-linked selection proposal and recommendation.
+- **Exit criteria**: Hardware Lead publishes the comparison and actual
+  approval status in `bom/component-selection.md`. Architecture-defining
+  or major component decisions require human approval (HITL gate).
 - **Escalation**: if no datasheet can be found for a candidate under serious
   consideration — stop, do not guess, escalate to human immediately.
 - **Parallel-safe?** Candidate research: yes. Final recommendation: no
@@ -108,14 +125,16 @@ existing Design Complete / independent review / named human approval path.
   (before/while designing). Uses `.github/skills/datasheet-analysis/SKILL.md`.
 - **Entry criteria**: A datasheet has been identified for a part in active
   use.
-- **Activities**: register the datasheet in `datasheets/` (metadata record
-  only — see §6.2 of architecture.md), extract constraints into
-  `Parameter | Min | Typ | Max | Unit | Source` tables, separate Absolute
-  Max / Recommended / Typical, assign Evidence IDs, log them in
-  `datasheets/evidence-log.md`.
+- **Activities**: specialists maintain the individual metadata record in
+  `datasheets/` (architecture.md §6.2), extract
+  `Parameter | Min | Typ | Max | Unit | Source` tables and distinguish
+  Absolute Max / Recommended / Typical.
+  Cite existing IDs and return full citation proposals for new or changed
+  claims. Hardware Lead alone reserves serial publication, assigns canonical
+  Evidence IDs and records them in `datasheets/evidence-log.md`.
 - **Exit criteria**: every parameter the design will depend on has an
   Evidence ID, or is explicitly `UNKNOWN`.
-- **Parallel-safe?** Yes, per datasheet.
+- **Parallel-safe?** Extraction per datasheet only; publication is serial.
 
 ### Phase 4 — Circuit Design
 - **Owner**: Circuit Engineer. Uses `.github/skills/schematic-design/SKILL.md`.
@@ -131,6 +150,8 @@ existing Design Complete / independent review / named human approval path.
   update `hardware/power-budget.md`, then integrate serially. When Power
   Engineer is engaged, "fix rails" means implementing its approved
   architecture (Phase 12), not deciding the rail topology from scratch.
+  For KiCad, confirm connections from same-input native results. MCP is
+  advisory only; hold unresolved mismatches (architecture.md §5.2).
 - **Exit criteria**: schematic artifact + design rationale log + self-check
   against the Hardware Reviewer's checklist completed, handed off.
 - **Parallel-safe?** Sub-blocks: yes, after interfaces are fixed. Integration:
@@ -144,9 +165,10 @@ existing Design Complete / independent review / named human approval path.
   Missing facts are explicit UNKNOWNs with source-investigation owners.
   Design Complete and a finalized outline are **not** entry conditions for
   this preparation, because the resulting geometry helps resolve Phases 8-10.
-- **Activities**: source packages/footprints, populate board-face and mated
-  connector envelopes, and prepare provisional outline, mounts and placement
-  geometry needed for assembly planning. State source dimensions versus
+- **Activities**: respect the existing interface limits. Source packages
+  and footprints, populate board-face and mated connector envelopes, and
+  propose only open outline, mount and placement features needed for
+  assembly planning. State source dimensions versus
   allocations/UNKNOWNs, insertion/tool-access allowances and actual routing/
   DRC status. Route schematic gaps to Circuit Engineer; do not invent parts,
   connectivity or safety decisions to make an envelope look complete.
@@ -177,7 +199,8 @@ existing Design Complete / independent review / named human approval path.
   witnesses; produce timestamp-linked plots and playable computed video.
 - **Exit criteria**: executable model/runner, source/assumption/UNKNOWN
   record, actual state/plot/video evidence and source/model/output hashes,
-  plus an independent scoped verdict and unresolved fidelity gaps.
+  plus a scoped verdict on independent reruns and decoded-frame evidence
+  and a list of unresolved fidelity gaps.
 - **Loop-back**: model/code CRITICAL/HIGH findings return to Simulation
   Engineer, followed by independent re-review. Changed sources invalidate
   affected conclusions; preserve old evidence and regenerate a new version.
@@ -196,12 +219,11 @@ existing Design Complete / independent review / named human approval path.
   run in parallel against the same handoff. Uses
   `.github/skills/hardware-review/SKILL.md`.
 - **Entry criteria**: Circuit Engineer handoff received.
-- **Activities**: run the full adversarial checklist (architecture.md §7.1);
-  where a KiCad project exists, cross-check with `extract_schematic_netlist`
-  / `identify_circuit_patterns` / `run_drc_check` (architecture.md §5.2);
-  classify findings CRITICAL/HIGH/MEDIUM/LOW with Evidence IDs; record in
-  `validation/design-review.md` (this cycle's report) and
-  `validation/open-issues.md` (living backlog).
+- **Activities**: assess the full adversarial checklist (architecture.md §7.1).
+  For KiCad, compare the actual design with an independent native netlist,
+  ERC and, for a PCB, fresh DRC report (architecture.md §5.2). Return
+  CRITICAL/HIGH/MEDIUM/LOW findings with Evidence IDs for Hardware Lead
+  to publish in `validation/design-review.md` and `validation/open-issues.md`.
 - **Exit criteria**: a single consolidated verdict — PASS / FAIL /
   CONDITIONAL.
 - **Loop-back rule**: any CRITICAL or HIGH → back to Phase 4, then re-review
@@ -219,10 +241,10 @@ existing Design Complete / independent review / named human approval path.
 - **Entry criteria**: Review verdict is PASS (no open CRITICAL).
 - **Activities**: bench bring-up per `validation/bring-up-procedure.md`
   (HITL gate: human sign-off required before applying power to real
-  hardware), compare measured values against `requirements/
-  traceability-matrix.md` and datasheet Recommended Operating Conditions.
-- **Exit criteria**: traceability rows move to `Verified` (or `Failed`, which
-  reopens Phase 4).
+  hardware), compare measured values against `requirements/traceability-matrix.md`
+  and datasheet Recommended Operating Conditions.
+- **Exit criteria**: Hardware Lead records supported `Verified` or `Failed`
+  dispositions in the reserved publication task. Failure reopens Phase 4.
 - **Parallel-safe?** Independent test cases: yes. Final validation verdict:
   no.
 
@@ -240,9 +262,9 @@ existing Design Complete / independent review / named human approval path.
   planning/animation and blocker review occur before this gate to expose
   faults; they do not waive it or the named physical-action safety gates.
 
-### Phase 8 — Electronics → Mechanical Handoff *(Phase 1 of the
+### Phase 8 — PCB and enclosure interface handoff *(Phase 1 of the
 multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
-- **Owner**: Mechanical Lead (extraction), Hardware Lead (overall interface
+- **Owner**: Mechanical Lead (single record), Hardware Lead (overall interface
   completion and source-gap routing to existing Circuit/PCB/Mechanical/
   Manufacturing specialists; Systems Engineer for genuine boundary trade-offs).
 - **Entry criteria**: Required physical subassemblies/interfaces are
@@ -252,10 +274,15 @@ multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
   evidence needed to resolve them. This is **data-driven, not gate-driven**:
   Phase 7 need not have passed. Mark assumptions/UNKNOWNs and re-enter this
   phase when upstream geometry changes.
-- **Activities**: Mechanical Lead populates `hardware/mechanical-interface.md`
-  from the existing KiCad project (via the same read-only tools documented in
-  architecture.md §5.2) or from Circuit-Engineer-/human-supplied facts if no
-  KiCad project exists yet. Every field is marked `CONFIRMED` / `ASSUMPTION` /
+- **Activities**: Mechanical Lead maintains `hardware/mechanical-interface.md`
+  from the Phase 1 plan and source-linked inputs. Send board-space limits
+  and keep-outs to PCB Engineer via Hardware Lead; reconcile returned
+  geometry and mounting/access requirements in the same frame and record.
+  Use frozen board files when available, never a project listing alone.
+  Hold incompatible constraints for a decision with alternatives. Check
+  installed and moving clearances once geometry exists; earlier estimates
+  are not proof of fit. Use the same exchange skill for later STEP checks.
+  Every field is marked `CONFIRMED` / `ASSUMPTION` /
   `ESTIMATE` / `UNKNOWN` (`.github/instructions/mechanical-design.instructions.md`).
   Include populated/mated electronics, all required boards/sensors/drivers/
   power interfaces, mounting/insulation and retained connector/harness
@@ -302,15 +329,16 @@ multidisciplinary evolution — `docs/architecture-evolution.md` §13, §27)*
 - **Owner**: Mechanical Reviewer. Uses `.github/skills/mechanical-review/SKILL.md`.
 - **Entry criteria**: Mechanical Lead handoff received, including incomplete
   WIP evidence when reviewing blockers early rather than claiming readiness.
-- **Activities**: run the full adversarial mechanical checklist
+- **Activities**: assess the full adversarial mechanical checklist
   (`.github/agents/mechanical-reviewer.agent.md`); classify findings
   CRITICAL/HIGH/MEDIUM/LOW with the same taxonomy Hardware Reviewer uses
-  (architecture.md §7.1); record in `validation/design-review.md` (a new
-  dated instance) and `validation/open-issues.md` (`Source=mechanical-reviewer`
+  (architecture.md §7.1); return proposals for Hardware Lead to publish in
+  `validation/design-review.md` and `validation/open-issues.md` (`Source=mechanical-reviewer`
   — the same living backlog Hardware Reviewer uses, so it feeds the same
-  Design Complete Gate). Inspect the revision manifest and full installed/
-  per-stage evidence; independently inspect native storyboards and published
-  video when accepting the requested Fusion package. Animation is not
+  Design Complete Gate). Inspect the revision manifest, independent checker
+  reports, remeasurements and full installed/per-stage evidence. For Fusion
+  acceptance inspect native storyboards, published video and independent
+  evidence of reopen and playback. Animation is not
   collision/continuous-path, support-removal, strength or safety proof.
 - **Exit criteria**: a single consolidated verdict — PASS / FAIL / CONDITIONAL,
   naming early WIP blocker scope or final evidence acceptance and the exact
@@ -345,9 +373,10 @@ evolution — `docs/architecture-evolution.md` §32)*
   (Evidence-ID-cited, mirroring the schematic's own style) + self-check
   results + tooling/compile-status disclosure handed off to the Hardware
   Lead. This completes the implementation task, not independent acceptance.
-- **Review exit criteria**: Hardware Lead obtains a separate Firmware
-  Reviewer verdict against the frozen source/build handoff. Findings stay
-  in `firmware/<board>/<board>-firmware-review.md`; CRITICAL/HIGH corrections
+- **Review exit criteria**: Hardware Lead commissions a separate non-author
+  rebuild and disassembly, obtains Firmware Reviewer's judgment on the
+  frozen source and independent outputs, and records it unchanged in
+  `firmware/<board>/<board>-firmware-review.md`. CRITICAL/HIGH corrections
   return to Firmware Engineer and then to affected-scope independent review.
   A blocked review is reported as blocked, not replaced with self-review.
 - **Loop-back rule**: if the schematic's pin/interface facts change after
@@ -451,17 +480,18 @@ severity.
    recommendation is never self-executing on a safety-relevant or
    architecture-level question (`docs/architecture.md` §10) — it informs
    this escalation, it does not replace it.
-5. **Record the outcome.** Log the resolution and rationale in
-   `validation/change-log.md` (if it changes something already designed) and/
-   or `validation/open-issues.md` (if it resolves/reclassifies a finding),
-   with cross-references to the Evidence IDs used.
+5. **Publish the outcome.** Specialists return source-linked changes and
+   the applicable review or human decision. Hardware Lead alone reserves
+   serial publication of the resolution and rationale in
+   `validation/change-log.md` (design changes) and/or `validation/open-issues.md`
+   (finding dispositions), preserving the judgment and Evidence ID references.
 
 ## 4. Handoff Mechanism
 
 Three layers, used together — see architecture.md §3 for the invocation model:
 
 - **File-based (durable, git-tracked, the actual Source of Truth)**:
-  `requirements/`, `bom/`, `hardware/`, `validation/`, `simulation/`, `docs/`. This is what
+  `requirements/`, `bom/`, `hardware/`, `firmware/`, `validation/`, `simulation/`, `docs/`. This is what
   survives across sessions and is what a human audits. Every phase's real
   exit criteria is a file being in a specific state, not a chat message.
 - **Repository-local execution state**: `tools/agent_workflow.py` records
@@ -477,26 +507,28 @@ Three layers, used together — see architecture.md §3 for the invocation model
   `component-comparison-consolidate` (depends on all three) →
   `circuit-design-power` / `circuit-design-mcu-periphery` /
   `circuit-design-sensor-if` (parallel, after interfaces fixed) →
-  `circuit-integrate` (depends on all three) → `independent-review`
-  (review + rubber-duck, parallel) → conditional `circuit-rework` or
+  `circuit-integrate` (depends on all three) → `independent-recheck`
+  → `independent-review` (review + rubber-duck, parallel) → `publish-review`
+  → conditional `circuit-rework` or
   `design-complete-gate`. This layer is not the cross-session execution
   authority and is not where engineering evidence or human decisions live.
   Check the persistent execution record before starting any planned item;
   a fresh todo does not authorize replaying completed or blocked work.
 
-Once physical interfaces are identified, the same chain extends (Phase 1,
-Mechanical — §2 Phase 8-10 above): `circuit-integrate` → (fork)
-`mechanical-interface-extract` → `mechanical-design` →
-`wip-assembly-evidence` → `independent-mechanical-review` →
+For mechanical work (§2 Phases 8-10), extend the Phase 1 interface plan
+with available source facts: `mechanical-interface-extract` → `mechanical-design` →
+`wip-assembly-evidence` → `mechanical-recheck` → `independent-mechanical-review`
+→ `publish-mechanical-review` →
 conditional `mechanical-rework` or
 `design-complete-gate` — the *same* `design-complete-gate` todo both chains
 converge on, matching the single shared `validation/open-issues.md` backlog
-(architecture.md §8). When board facts are missing, insert the bounded
-`wip-pcb-physical-preparation` handoff (Phase 4a) before interface extraction,
-not a dependency on Design Complete or on general routing. Once pin/interface
+(architecture.md §8). When board facts are missing and the source and part
+prerequisites hold, feed `wip-pcb-physical-preparation` (Phase 4a) back into
+the same interface record. It is not a prerequisite for planning. Once pin/interface
 allocation is fixed, a third fork
 (Phase 2, Firmware — §2 Phase 11 above) can run independently:
-`circuit-integrate` → (fork) `firmware-bringup` → `independent-firmware-review`
+`circuit-integrate` → (fork) `firmware-bringup` → `firmware-recheck` →
+`independent-firmware-review` → `publish-firmware-review`
 — this branch does **not**
 converge on `design-complete-gate` (§2 Phase 11's own note on why), so it
 has no todo dependency on the other two chains' gate step. When Power
@@ -505,8 +537,7 @@ Engineer is engaged (Phase 3 — §2 Phase 12 above), a chain precedes
 consolidate` → (fork) `power-architecture-propose` → `power-architecture-
 gate` (the human decision) → `circuit-design-power` (now unblocked, feeds
 into the same `circuit-integrate` step every other sub-block does) — this
-is the one fork in the framework that runs *before* Circuit Design rather
-than alongside/after it, since Phase 12 by definition must finish before
+is an upstream dependency of the power sub-block: Phase 12 must finish before
 Circuit Engineer can correctly design the power sub-block at all.
 
 The assembly chain's durable handoff is the revision manifest in
@@ -572,8 +603,10 @@ full, dated record):
   references the first pass missed, plus a third pass that found two more
   on a final repo-wide sweep.
 
-**Resolution convention, empirically observed here (judgment still
-applies — this is not a rigid rule):**
+**Collision recovery:** specialists supply the affected citations and
+proposed corrections. Hardware Lead owns canonical renumbering and ledger
+edits in the reserved publication task; other owners correct their own
+dependent artifacts using that handoff.
 
 1. **Detect early.** Run `python3 tools/check_id_uniqueness.py` before
    finalizing any merge between two branches that both extended
@@ -714,8 +747,9 @@ this is not a rigid rule):**
    corrected figure, or explicitly re-labeled as a historical "(was X)"
    comparison so a future reader cannot mistake it for a live,
    uncorrected citation.
-3. **Record the sweep in the closing `validation/change-log.md` entry.**
-   State what was searched for and what was found/fixed — this is what
+3. **Return the sweep as a source-linked ECO proposal.** Hardware Lead
+   alone assigns any new ID and records the outcome in `validation/change-log.md`
+   during serial publication. State what was searched for and fixed — this is what
    makes the convention auditable rather than an unrecorded habit. ECO-024
    already did exactly this for one document, recording: *"Every
    remaining '121.60J'/'69.74 m/s' text in the document was confirmed
@@ -756,6 +790,10 @@ it only fires once someone happens to notice the old number looks
 suspicious enough to search for. It also does not by itself answer "has
 the upstream Source of Truth moved *again* since my snapshot was taken?",
 which is the actual question MISS-034 needed answered.
+
+When drift is found, the source owner returns the comparison and proposed
+ECO or finding to Hardware Lead. Only Hardware Lead assigns canonical IDs
+and publishes the reviewed disposition under [work-execution.md](work-execution.md).
 
 **Where the upstream Source of Truth is itself machine-readable (a real
 file with a stable, parseable format — a `.kicad_pcb`, a generated BOM, a
@@ -847,6 +885,11 @@ is deliberately preserved rather than tidied away:
 **Resolution convention, empirically grounded (judgment still applies —
 this is not a rigid rule):**
 
+The commands and publication actions below are for authorized operators,
+not reviewer permissions. Read-only reviewers inspect the supplied complete
+diff and decision evidence and report gaps to Hardware Lead; they never
+run commands, change a record or merge a change.
+
 1. **Read the whole changed line on single-line records.** For a diff
    touching `validation/open-issues.md` or `validation/change-log.md`,
    read the full before/after of each changed row — `git diff -U0 --
@@ -891,9 +934,6 @@ ahead of demonstrated need.
 ## 5. How to Start a New Design Cycle
 
 Use `docs/commands/make-circuit.md` for the copy-pasteable kickoff prompt.
-Mechanical Lead / Mechanical Reviewer, Firmware Engineer, and Power Engineer
-all follow the same invocation model as the 4 Electronics agents
-(architecture.md §3): native custom-agent invocation where the running
-surface supports it, or the `task` tool loading their
-`.github/agents/*.agent.md` + `.github/skills/*/SKILL.md` content explicitly
-where it doesn't.
+All roles follow the invocation model in architecture.md §3. Hardware Lead
+uses the named profile and required canonical skills; an alternative surface
+must preserve the same tool boundaries and independence or the task is blocked.

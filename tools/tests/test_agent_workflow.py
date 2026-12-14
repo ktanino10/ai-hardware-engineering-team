@@ -120,6 +120,30 @@ class AgentWorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(workflow.WorkflowError, "shared ledger"):
             workflow.validate_contract(self.root, self.contract)
 
+    def test_discipline_review_records_also_require_the_serial_publisher(self):
+        report = "firmware/demo/demo-firmware-review.md"
+        for scope, output in (("firmware", report), ("firmware/demo", report),
+                              (report.upper(), report), ("simulation", "simulation/reviews/r1/review.md"),
+                              ("simulation/reviews/r1", "simulation/reviews/r1/witness.json")):
+            with self.subTest(scope=scope):
+                contract = dict(self.contract, writes=[scope], deliverables=[output])
+                with self.assertRaisesRegex(workflow.WorkflowError, "hardware-lead"):
+                    workflow.validate_contract(self.root, contract)
+
+        publishing = dict(self.contract, owner="hardware-lead", writes=[report], deliverables=[report])
+        workflow.start(self.root, publishing, "coordinator")
+        other = dict(publishing, id="other-record", writes=["simulation/reviews/r1"],
+                     deliverables=["simulation/reviews/r1/review.md"])
+        with self.assertRaisesRegex(workflow.WorkflowError, "shared ledger publisher"):
+            workflow.start(self.root, other, "coordinator")
+
+    def test_review_record_guard_leaves_implementation_and_evidence_scopes_available(self):
+        self.file("firmware/README.md", "Guide\n")
+        for path in ("firmware/README.md", "firmware/demo/src/main.c",
+                     "firmware/demo/demo-firmware-design.md", "simulation/evidence/r1/run.json"):
+            with self.subTest(path=path):
+                workflow.validate_contract(self.root, dict(self.contract, writes=[path], deliverables=[path]))
+
     def test_running_task_cannot_be_dispatched_twice(self):
         run = workflow.start(self.root, self.contract, "parent-session")
         self.assertEqual(run["state"], "RUNNING")

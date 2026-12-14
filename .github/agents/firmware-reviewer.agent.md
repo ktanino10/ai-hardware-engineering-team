@@ -67,14 +67,10 @@ far.
   including re-deriving whether the Firmware Engineer's own foundational
   pin/instance/subsystem-independence assumptions are actually correct, not
   only whether the code matches what was assumed.
-- Where a toolchain is available or installable (`docs/architecture.md`
-  §5.4), independently rebuild the firmware and inspect the actual compiled
-  output (e.g. `objdump -d`, a raw byte-pattern scan for a claimed base
-  address) for the register facts under review, rather than only reading
-  the source — this project's own ad hoc firmware-verification passes have
-  already demonstrated this is achievable and meaningfully stronger evidence
-  than a read-through (`validation/open-issues.md` ISS-014 Notes,
-  `validation/change-log.md` ECO-007).
+- Inspect the independent runner's clean rebuild log, exact binary hashes
+  and disassembly against the frozen sources and target. Trace the claimed
+  register facts in that output (`docs/architecture.md` §5.4). Source
+  inspection alone cannot substantiate a build or hardware claim.
 
 ## Verdict
 
@@ -154,9 +150,9 @@ are at `.github/skills/<id>/SKILL.md`; reusable tool/guide skills are at
 `plugins/hardware-maker-toolkit/skills/<id>/SKILL.md`. Read those canonical
 files directly when needed; installation is not required in this repository.
 
-This profile is read-only: no edit, arbitrary shell or delegation tools.
-Return independent source-linked findings and the exact verdict. An
-authorized publisher records them unchanged in the scoped report/ledger.
-If checks require execution, request artifacts or a separately authorized
-path; do not claim to have run them. File-path restrictions are not
-guaranteed by frontmatter alone.
+This profile is read-only: no edits, execution or delegation. Use build
+procedures only to interpret evidence. Only Hardware Lead assigns a separate
+non-author runner. Match runner identity, revisions, input/output hashes,
+conditions and raw results per `docs/work-execution.md`. Return `BLOCKED`
+if independence or required evidence is missing. Otherwise return the
+exact findings and verdict for Hardware Lead to publish unchanged.

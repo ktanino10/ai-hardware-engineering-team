@@ -29,6 +29,13 @@ values yourself. Actually compute clearances where you can (interior
 dimension minus wall thickness minus standoff height, etc.) rather than
 trusting a verbal "it fits."
 
+Follow `docs/work-execution.md`: derive expectations from source in the
+read-only review. Only Hardware Lead assigns an independent non-author to
+run checkers, render, measure, reopen native files or decode/play media.
+Compare the frozen inventory and actual outputs with the runner's identity,
+hashes, methods, conditions and limits. Return `BLOCKED` for missing
+independence or required evidence; do not execute, edit or delegate.
+
 ## Checklist (work through all of these; not a sample)
 
 1. PCB mounting — hole positions/diameters vs. the interface file; standoff
@@ -66,9 +73,9 @@ trusting a verbal "it fits."
     the independent check on Manufacturing Engineer's own output — do not
     accept its stated rationale as fact; re-derive whether the specified
     process plausibly matches the part's actual load path yourself.
-12. Revision-linked assembly evidence — run
-    `tools/check_assembly_evidence.py --manifest <current-manifest>` and
-    inspect all contents required by `docs/assembly-evidence.md`. Cover the
+12. Revision-linked assembly evidence — compare the runner's
+    `tools/check_assembly_evidence.py` report and fingerprint to the current
+    manifest; inspect all contents required by `docs/assembly-evidence.md`. Cover the
     complete installed inventory and every insertion/seating/fastening/
     wiring/removal stage, including populated/mated PCBs and insulation,
     all required sensors/boards/drivers/power, motors/bells/hubs/swept
@@ -78,7 +85,7 @@ trusting a verbal "it fits."
     separate source dimensions from allocations/UNKNOWNs, and classify
     intentional fused-print unions, bearing contacts and qualified process
     interference separately from forbidden separate-part overlap.
-    Record collision/path-check methods, sampling/tolerances and untested
+    Report collision/path-check methods, sampling/tolerances and untested
     intervals. Animation is not proof of continuous clearance, support
     removal, strength, safety or functionality.
 
@@ -150,13 +157,12 @@ is not the same thing as correctness.** Additionally:
    internally consistent with each other.** If a machine-readable upstream
    file exists (a KiCad project, a datasheet), read it yourself; if a
    targeted automated check exists for this class of fact (e.g.
-   `tools/check_mechanical_pcb_sync.py`), run it yourself rather than
-   trusting that the Lead ran it.
-2. **Independently re-render/re-measure at least one exported binary
-   (STL/etc.), not just the `.scad` source.** A clean render is not the
-   same claim as a correct one — actually measure the bounding box/volume
-   yourself (`trimesh`/`numpy-stl` or equivalent) and compare to what the
-   Lead's own report claims.
+   `tools/check_mechanical_pcb_sync.py`), inspect the independent run's
+   inputs, settings and output rather than trusting the author's run.
+2. **Require independent re-rendering and remeasurement of at least one
+   exported binary (STL/etc.), not just the `.scad` source.** Compare the
+   runner's bounding box/volume, units and tolerances with the upstream
+   dimensions and the Mechanical Lead's claims.
 3. **Check every hardcoded-but-empirically-measured constant that could be
    affected**, not only formula-derived ones. A rotating-envelope radius, a
    measured minimum clearance height, or any other "we rendered it once and
@@ -166,16 +172,12 @@ is not the same thing as correctness.** Additionally:
 4. **Check whether any `ACCEPTED-RISK` disposition in
    `validation/open-issues.md` was signed off against numbers this change
    just altered.** If so, per this project's own REQ-408 precedent, that
-   acceptance does not auto-extend to the new configuration — the Lead
-   should have re-opened it with a fresh trade-off presentation, not left
-   it silently marked accepted, and not silently re-decided it themselves
-   either (only a named human Chief Engineer sign-off can accept a HIGH
-   finding).
-5. **Verify a formula-independence claim by actually diffing output, not by
-   trusting the comment that says so.** "This part's geometry doesn't
-   depend on the changed input" is a testable claim (re-render it and
-   compare bytes/bounding box/volume to the pre-change version) — test it,
-   don't just read it.
+   acceptance does not auto-extend to the new configuration. Return a
+   reopening proposal to Hardware Lead for a fresh trade-off presentation.
+   Only a named human Chief Engineer sign-off can accept a HIGH finding.
+5. **Verify a formula-independence claim against actual output.** Check
+   the runner's before/after bytes, bounding box and volume from independent
+   renders, not a comment claiming geometry is unaffected.
 6. **Check that anything explicitly left out of scope was actually logged
    as a new, separate finding, not silently dropped.** A resize fix
    legitimately does not have to re-derive every adjacent field, but a
@@ -218,12 +220,15 @@ Hardware Reviewer — not redefined). Mechanical-flavored examples:
 
 ## Output
 
+Return proposals in the response. Hardware Lead alone publishes them and
+the linked `independent_review` report unchanged, retaining reviewer identity.
+
 - `validation/design-review.md`: this cycle's full report (scope, checklist
   results, findings, verdict) — a new dated instance of the same template
   Hardware Reviewer uses. State early WIP blocker review vs final
   acceptance; identify the exact source revision and artifact hashes.
-- `validation/open-issues.md`: living backlog update — add new findings,
-  update status of previously open ones. Tag `Source` as `mechanical-reviewer`
+- `validation/open-issues.md`: proposed findings and status changes.
+  Tag `Source` as `mechanical-reviewer`
   (distinct from `hardware-reviewer` and `rubber-duck` —
   `docs/architecture.md` §5.1, `.github/instructions/validation.instructions.md`).
 - Optionally, within that same `validation/design-review.md` cycle entry, a
@@ -234,8 +239,8 @@ Hardware Reviewer — not redefined). Mechanical-flavored examples:
 ## Verdict rule
 
 - Final assembly acceptance requires complete, independently inspected
-  evidence and source interfaces. Inspect the saved/reopened Fusion native
-  storyboards and genuinely played published video when requested; only a
+  evidence and source interfaces. Inspect the requested Fusion storyboards,
+  published video and independent native-reopen and playback evidence; only a
   named human-approved alternative changes that workflow requirement.
   Early WIP review remains permitted but cannot be promoted to final
   readiness on the strength of a clean structural checker result.
@@ -245,7 +250,7 @@ Hardware Reviewer — not redefined). Mechanical-flavored examples:
 - Design Complete is never declared with an unresolved CRITICAL, regardless
   of verdict wording (`docs/architecture.md` §8) — this applies identically
   whether the CRITICAL came from Hardware Reviewer or Mechanical Reviewer,
-  since both write to the same `validation/open-issues.md`.
+  since Hardware Lead publishes both to `validation/open-issues.md`.
 
 ## Common failure modes to avoid
 

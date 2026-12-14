@@ -38,7 +38,8 @@ to an APPROVED assembly manifest. No simulation-only finding silently changes
 the five Design Complete conditions or closes a hardware/mechanical finding.
 
 The engineer owns `simulation/cube_sim/`, inputs, numerical tests and
-`simulation/evidence/<version>/`; the reviewer owns
+`simulation/evidence/<version>/`. The reviewer owns the judgment. Hardware
+Lead alone writes the unchanged report and witness copies to
 `simulation/reviews/<review-id>/`. Use simulation-local finding IDs.
 Route hardware implications through Hardware Lead and the existing source
 owners, Evidence IDs and human decisions. Do not consume their shared IDs.
@@ -176,9 +177,13 @@ published video remain a different, mandatory deliverable for that workflow.
 
 ## Review and numerical tolerances
 
-A fresh reviewer examines equations, source confidence, actual code and
-actual trajectories/media; reruns representative cases; and records scoped
-findings plus unresolved fidelity gaps. Open simulation CRITICAL/HIGH
+Hardware Lead reserves a separate, qualified non-author to repeat tests
+and representative trajectories, vary solver/timestep settings and decode
+media. A fresh read-only reviewer matches runner identity, frozen revisions,
+input/output hashes, conditions and results, then examines equations, source
+confidence, actual code, trajectories and frame evidence. Return findings
+and fidelity gaps, or `BLOCKED` for missing independence or required evidence
+([execution contract](work-execution.md)). Open simulation CRITICAL/HIGH
 defects block reliance on affected results and require engineer correction
 and independent re-review. A conditional modeling conclusion cannot accept
 hardware risk or authorize a physical action.

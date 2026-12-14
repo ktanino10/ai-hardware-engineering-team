@@ -21,8 +21,8 @@ MCU + IMU + 電源など比較可能な対象で以下を比べます。
 | 指標 | 定義・記録 |
 |---|---|
 | データシート違反 | 絶対最大・推奨動作条件に反する判断の総数。自己点検、独立評価、後日発見を含む。open-issues / design-review |
-| ERC error | 回路の electrical rule error。実際に利用できたツールの出力を使用 |
-| DRC error | PCB design rule error。実際の DRC 出力・履歴 |
+| ERC error | 回路の electrical rule error。入力版に対応する KiCad 本体の ERC 報告 |
+| DRC error | PCB design rule error。MCP 履歴を前提とせず、入力版に対応する本体の DRC 報告・条件を使用 |
 | レビュー指摘 | 全重大度の独立指摘数。open-issues |
 | CRITICAL 指摘 | CRITICAL の数。open-issues |
 | 人間が先に見つけた誤り | `found-by: human` の指摘 |
@@ -31,7 +31,7 @@ MCU + IMU + 電源など比較可能な対象で以下を比べます。
 | 実機問題 | bring-up 中・後の `phase: bring-up` 指摘 |
 | Design Complete までの時間 | 要件承認からゲート通過まで。ECO timestamp |
 
-原本の ERC 行には「将来統合」という古い説明が残っています。
+自己点検と、設計者以外の実行担当による独立再検査の報告を分けます。
 ツール可用性は[構成 §5.2](architecture.ja.md#52-kicad)の実行時確認を優先し、
 この翻訳は新たな ERC 実行成功を主張しません。
 

@@ -1,8 +1,7 @@
 # Enclosure design: foundational change cascade checklist
 
 Read this when revising an existing enclosure design, not for a first pass.
-It is moved verbatim from `SKILL.md`; every item still applies.
-
+It was moved from [the enclosure design skill](../SKILL.md); every item still applies.
 
 Added following MISS-034 (CRITICAL, `validation/open-issues.md`): the
 enclosure was dimensioned around a 100×50mm PCB proposal for two days and
@@ -37,8 +36,8 @@ category below, not only the file where the fact itself lives:**
    orthographic renders, exploded views, drafting sheets, Fusion native
    storyboards/published videos, 3D viewers). Some
    are regenerable with the same toolchain used for the `.scad`/STL work
-   (e.g. pure OpenSCAD CLI); others may depend on a separately-verified tool
-   (e.g. Blender via MCP) that might not be connected this session — check
+   (e.g. pure OpenSCAD CLI); others may depend on a separately authorized
+   tool (e.g. Blender) that might not be available this session — check
    per-session, per `docs/architecture.md` §5.3/§13's own convention, and
    disclose honestly (do not fabricate updated pixel/render output for a
    tool you could not actually invoke). Update source/artifact hashes in
@@ -57,10 +56,10 @@ category below, not only the file where the fact itself lives:**
    `validation/open-issues.md` was signed off against the specific old
    numbers — per this project's own REQ-408 precedent ("a disposition does
    not auto-extend" to a materially different configuration), do not treat
-   a prior sign-off as still covering a new, more severe picture. Re-open
-   the finding with the new numbers and a concrete remedy trade-off table
-   for fresh human review, rather than silently carrying the old acceptance
-   forward or silently re-deciding it yourself.
+   a prior sign-off as still covering a new, more severe picture. Send
+   Hardware Lead a reopening proposal with the new numbers and a concrete
+   remedy trade-off table for fresh human review. Do not change the
+   disposition yourself.
 6. **The interface-file snapshot's own re-verification against its live
    upstream Source of Truth**, not just internal consistency. Where the
    upstream fact comes from a machine-readable file (a KiCad project, a
@@ -74,8 +73,6 @@ category below, not only the file where the fact itself lives:**
 7. **Anything explicitly out of this pass's own bounded scope.** A resize
    fix does not obligate re-deriving every other field that happens to sit
    near the changed one (e.g. connector/component cutout positions, a
-   from-scratch CG/tip-over re-sweep) — but log what you deliberately did
-   NOT re-derive as a new, separate, honestly-scoped finding (cross-
-   referencing any FMEA entry that already anticipated the gap), not a
-   silent omission.
-
+   from-scratch CG/tip-over re-sweep). Return a separate proposed finding
+   for what you did NOT re-derive, citing any FMEA entry that anticipated
+   the gap, for Hardware Lead to route for review and publication.

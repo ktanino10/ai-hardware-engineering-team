@@ -37,7 +37,6 @@
    `docs/architecture-evolution.md` §33). No template for this file was
    created by this framework-introduction change; the first real one is
    populated once a real project needs it.
-8. Hand off to the Mechanical Reviewer — never self-certify — for the
+8. Hand off via Hardware Lead to Mechanical Reviewer — never self-certify — for the
    independent cross-check that your specified process is internally
    consistent with the part's actual disclosed load path and safety intent.
-

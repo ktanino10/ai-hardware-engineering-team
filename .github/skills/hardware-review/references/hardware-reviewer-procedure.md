@@ -1,5 +1,10 @@
 ## Mandatory checklist
 
+Apply `docs/work-execution.md` as a read-only reviewer. For ERC, netlist
+and DRC, inspect the independent non-author runner's revision-bound reports
+and criteria, not an author summary. Return `BLOCKED` to Hardware Lead for
+missing or mismatched evidence; do not execute, delegate or edit.
+
 1. Voltage violation
 2. Absolute Maximum Rating violation
 3. Current limit
@@ -94,8 +99,8 @@ notes" below rather than silently dropping it.
 - **Severity** — CRITICAL / HIGH / MEDIUM / LOW, per
   `docs/architecture.md` §7.1
 
-Record every finding in `validation/design-review.md` (this cycle's report)
-and roll it into `validation/open-issues.md` (the living backlog), tagging
+Return every finding to Hardware Lead for unchanged publication in
+`validation/design-review.md` and `validation/open-issues.md`, tagging
 the `Source` column `hardware-reviewer` (as distinct from `rubber-duck`
 findings — `docs/architecture.md` §5.1).
 
@@ -114,4 +119,3 @@ Component/Recommended Fix/Severity) once something is concrete enough to be
 one, and it does not add a row to `validation/open-issues.md` or a new
 `Source` tag — it is prose only, outside that file's CI-parsed schema
 (`.github/instructions/validation.instructions.md`).
-

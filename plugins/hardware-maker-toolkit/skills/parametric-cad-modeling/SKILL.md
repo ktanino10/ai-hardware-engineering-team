@@ -12,9 +12,12 @@ metadata:
 
 ## Inputs
 
-Obtain board dimensions, mounts, components, mating connectors, access and
-clearance requirements with source revisions and confidence labels.
-Use millimeters explicitly; do not replace missing physical facts with defaults.
+For board and enclosure work, use the interface record from
+[ECAD-MCAD exchange](../ecad-mcad-exchange/SKILL.md). Start there if the
+physical boundaries are undecided. Model only supported features; preserve
+fixed dimensions, revisions and assumptions. Use millimeters explicitly.
+Leave unknown mounts, component envelopes and access gaps unresolved
+rather than giving them default dimensions.
 
 ## Procedure
 

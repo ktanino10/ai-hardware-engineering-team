@@ -29,7 +29,8 @@ simulation 側で別 CAD/PCB/回路/BOM を作らず、Systems Engineer が分�
 実行可能な2ラベルも `WIP_SIMULATION_NOT_HARDWARE_OR_ASSEMBLY_APPROVAL` のままです。
 レビューは数値実装の受け入れだけで、組立 APPROVED へ遷移しません。
 コード・入力・テスト・`simulation/evidence/<version>/` は実装者、
-`simulation/reviews/<review-id>/` は独立レビュアーが所有します。
+独立判定はレビュアーが所有し、`simulation/reviews/<review-id>/` には Hardware Lead だけが
+判定を変えずに報告と検証データのコピーを記録します。
 指摘 ID は simulation-local とし、実設計への影響は Lead と既存所有者・Evidence ID・人間判断へ戻します。
 
 ## 最低モデル契約
@@ -117,7 +118,10 @@ source、分解、contact、control、solver の変更は影響結論を再生�
 
 ## 独立レビューと数値許容差
 
-別レビュアーが式、信頼度、実コード、実軌道・動画を検査し、代表 run を再実行して限界を記録します。
+Hardware Lead が実装者・判定者以外の実行担当に、テスト、代表軌道の再実行、刻み幅・solver 比較、
+動画の復号を別タスクで割り当てます。読み取り専用のレビュアーが実行者・入力版・入出力ハッシュ・
+条件・結果を照合し、式、信頼度、実コード、実軌道・動画の対応を独立評価して所見と限界を返します。
+独立性・必要な証跡が不足すれば `BLOCKED` です（[実行契約](work-execution.ja.md)）。
 open `CRITICAL` / `HIGH` は該当結果への依存を止め、修正・独立再評価が必要です。
 条件付きモデル判断は実機リスク受容・操作許可にはなりません。
 
