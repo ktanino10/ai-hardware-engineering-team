@@ -52,6 +52,7 @@
     "docs/architecture-evolution.md",
     "docs/reference-cases/ai-ready-workflow.md",
     "docs/reference-cases/jaxa-triaxial.md",
+    "docs/reference-cases/kicad-mcp-jlcpcb.md",
     "docs/reference-cases/template.md"
   ],
   "shared_runtime_paths": [

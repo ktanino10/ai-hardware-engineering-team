@@ -17,8 +17,14 @@ designer's narrative. Do not modify the reviewed board.
    only one source of evidence, not the review verdict.
 3. Inspect power/current loops, return continuity, decoupling, thermal paths,
    protection, sensitive signals and manufacturer layout recommendations.
+   Check that analog feedback and sense paths are kept away from switching-node
+   copper per manufacturer layout guidance; report missing guidance rather
+   than assuming a spacing.
 4. Verify the outline, holes, connectors, height and access against mechanical
-   requirements and fabricator clearances.
+   requirements and fabricator clearances. Confirm the edge geometry matches
+   the intended board outline, including designed cutouts or panel outlines,
+   with no unintended duplicate or overlapping edges; for automated edits,
+   compare against the previous revision for out-of-scope changes.
 5. Report each concrete defect with location, mechanism, source, impact and
    recommended correction. Distinguish uncertain concerns from demonstrated faults.
 6. State what was not inspected or could not be executed. Recheck changed

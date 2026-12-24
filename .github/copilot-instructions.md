@@ -161,3 +161,7 @@ available are tracked in §13; do not implement against imagined tools.
 Firmware toolchain availability (an ARM embedded compiler, PlatformIO, a
 vendor IDE) must likewise be verified each session, not assumed carried
 over from a prior one — `docs/architecture.md` §5.4.
+Before any KiCad edit or connectivity/DRC judgment, read
+[kicad-automation](instructions/kicad-automation.instructions.md) even
+without a matching file context; where it is stricter than §5.2's role
+table, it governs and MCP results remain auxiliary.
