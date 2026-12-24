@@ -1,5 +1,5 @@
 ---
-description: 'KiCad edits and connectivity decisions need explicit scoped write authorization, an independent pre-frozen expected netlist with bidirectional native-export comparison, independently sourced rules and object-level post-change checks; checker agreement is not sign-off.'
+description: 'KiCad edits need explicit scoped write authorization, independently sourced rules and object-level post-change checks. Connectivity decisions, including read-only checks, need a pre-frozen independent expected netlist compared bidirectionally with a fresh native export of the exact revision. Checker agreement is not sign-off.'
 applyTo: 'hardware/schematic/**,hardware/pcb/**'
 ---
 
@@ -39,14 +39,25 @@ any KiCad edit or connectivity/DRC judgment, even outside these paths.
 
 ## Connectivity decision
 
-1. Before editing, fix an expected netlist from approved, independent design
+1. Before the first edit (for a check without edits, before comparison
+   starts), fix an expected netlist from approved, independent design
    sources: every net with its endpoints (sheet path, reference, pin number).
-   Never derive it from the edited files, their outputs or the generating
-   script or code.
-2. Obtain a native KiCad netlist export from the official CLI (see
-   [kicad-cli-verification](../../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md)),
-   or a report traceable to that native export: same input and export
-   hashes, with its endpoint data. Other parsers' reports do not qualify.
+   Record the source IDs/revisions and the table's hash or commit at that
+   point. Never derive it from the edited files, their outputs or the
+   generating script or code.
+2. After the last edit or regeneration, re-export the netlist with the
+   official CLI (see
+   [kicad-cli-verification](../../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md))
+   from the exact revision being judged. Record that commit (if uncommitted,
+   the base commit plus the actual snapshot), hashes of every input used
+   (all sheets, project and libraries) and the export hash. A report counts
+   only if it derives from that native export. Other parsers' reports do
+   not qualify.
+   The decider matches the judged revision and input hashes to this
+   evidence (read-only roles check the records only). A stale export, or
+   any missing or mismatched revision record, expected-table source, freeze
+   record or hash, makes the decision `BLOCKED`. The decision covers those
+   inputs only.
 3. Compare both directions, net by net, with a one-to-one mapping that
    keeps each net's identity and an exact endpoint-set match. Any missing,
    extra, swapped, merged or split net, any missing or extra endpoint, any
