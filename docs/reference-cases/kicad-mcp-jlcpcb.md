@@ -64,7 +64,8 @@ used in a design decision still needs a registered Evidence ID.
   A follow-up note limited the export to the native one or a report traceable
   to it, kept net identity, scoped the UUID remark to generators and moved
   rule confirmation before placement; addressed in `c285b6fb`.
-- Local re-review of `c285b6fb`, same reader, 2026-12-24: the six connectivity
+- Local re-review of `c285b6fb`, a separate rubber-duck reader (correction
+  only), 2026-12-24: the six connectivity
   cases (merge, equal-count swap, extra net, expected table built from
   generated output, MCP alone, correct native export) and the other items
   behaved as intended. One remaining path, reuse of an earlier revision's

@@ -51,8 +51,9 @@ any KiCad edit or connectivity/DRC judgment, even outside these paths.
    from the exact revision being judged. Record that commit (if uncommitted,
    the base commit plus the actual snapshot), hashes of every input used
    (all sheets, project and libraries) and the export hash. A report counts
-   only if it derives from that native export. Other parsers' reports do
-   not qualify.
+   only if it derives from that native export and carries the same input
+   and export hashes and its endpoint data. Other parsers' reports do not
+   qualify.
    The decider matches the judged revision and input hashes to this
    evidence (read-only roles check the records only). A stale export, or
    any missing or mismatched revision record, expected-table source, freeze
