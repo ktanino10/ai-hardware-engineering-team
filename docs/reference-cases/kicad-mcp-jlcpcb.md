@@ -7,7 +7,9 @@ Original summary only; no article text, figures or screenshots are retained.
 
 - Case ID / author / date: `kicad-mcp-jlcpcb` / Copilot-assisted workflow
   maintenance / 2026-12-24.
-- Guidance: **CANDIDATE** until independent review and human PR approval/merge.
+- Guidance status: the human adoption decision for the limited procedure at
+  `7e57a1a4` was given on 2026-12-24. Formal effect starts at the normal merge
+  of [#86](https://github.com/ktanino10/ai-hardware-engineering-team/pull/86); until then it is a candidate.
 - Human request: use this article as a reference for the existing Copilot
   skills and instructions. Baseline: `main` at
   `8f00e758c54a223118745a4083afccd80dea2428`.
@@ -17,8 +19,8 @@ Original summary only; no article text, figures or screenshots are retained.
   on nor changes open PR
   [#85](https://github.com/ktanino10/ai-hardware-engineering-team/pull/85)
   (head `52008c48a5fc831eee69b9f903928f9d5aafbb51`).
-- Project adoption: NOT IMPLEMENTED in the installed plugin; candidate
-  repository edits only.
+- Project adoption: repository workflow guidance only. Plugin installation
+  is a separate step and is not recorded here.
 
 ## Source identity
 
@@ -70,9 +72,15 @@ used in a design decision still needs a registered Evidence ID.
   generated output, MCP alone, correct native export) and the other items
   behaved as intended. One remaining path, reuse of an earlier revision's
   export, was closed by freeze records, exact-revision re-export and input
-  hashes in the following local commit.
-- Independent final re-review and introducing PR: **PENDING**. Human
-  promotion: **PENDING**. Guidance remains CANDIDATE.
+  hashes in `4df0a01b` and `7e57a1a4`.
+- Final independent check: a separate read-only rubber-duck reader,
+  2026-12-24, `c285b6fb..7e57a1a4` (2 files), the first independent check
+  after the remaining path was found: no blocking issues; accepted as a
+  written procedure at `7e57a1a4`. Noted limit: the revision binding may
+  stop conservatively when only unrelated commits intervene; kept as a
+  safe-side restriction, not relaxed.
+- These are procedure reviews, not design, hardware or physical-operation
+  approval, and not GitHub approving reviews. Introducing PR: [#86](https://github.com/ktanino10/ai-hardware-engineering-team/pull/86).
 - Re-review trigger: a change to the article, our KiCad MCP surface or PR #85.
   Supersedes no earlier case.
 - Any actual design change follows existing owner, reviewer, ECO and human

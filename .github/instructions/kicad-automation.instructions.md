@@ -3,7 +3,8 @@ description: 'KiCad edits need explicit scoped write authorization, independentl
 applyTo: 'hardware/schematic/**,hardware/pcb/**'
 ---
 
-Candidate guidance from [the KiCad MCP case](../../docs/reference-cases/kicad-mcp-jlcpcb.md);
+Guidance from [the KiCad MCP case](../../docs/reference-cases/kicad-mcp-jlcpcb.md),
+adopted for the procedure at `7e57a1a4` via [#86](https://github.com/ktanino10/ai-hardware-engineering-team/pull/86) (effective on merge);
 it adds workflow limits only, not design values or scripts. Read it before
 any KiCad edit or connectivity/DRC judgment, even outside these paths.
 
