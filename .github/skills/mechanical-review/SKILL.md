@@ -19,6 +19,14 @@ for mechanical/enclosure concerns instead of electrical ones.
 
 ## Procedure selection and unchanged gates
 
+Review is read-only: no edits, execution or delegation. Hardware Lead alone
+assigns manifest/sync checks, CAD remeasurement and native/video checks to
+a separate execution-capable non-author. Verify identity, revisions,
+input/output hashes, settings and raw results per `docs/work-execution.md`.
+Return `BLOCKED` for missing independence or required evidence. Return the
+scope, findings, limits and verdict for Hardware Lead to publish unchanged
+in the shared records and linked `independent_review` report.
+
 Read [the detailed procedure](references/procedure.md) for the assigned
 operation before acting: input extraction, technical checklist, source
 cascade, findings and output contracts remain authoritative. Load only the
@@ -34,12 +42,12 @@ Do not authorize fabrication, first power-on or flashing from this skill.
 
 ## Reusable tool procedures (ver2)
 
-Read the needed canonical file directly; no manual plugin install is
-required in this repository. These procedures do not replace the gates above.
+Read as evidence criteria only. The linked operations are for the runner,
+not permission for the reviewer to execute tools.
 
 - [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
 - [fdm-design-for-printing](../../../plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md)
 
-Run `python3 tools/check_mechanical_pcb_sync.py` separately when its
-supported PCB/OpenSCAD pair exists. It does not verify all connector openings,
+Inspect the independent `tools/check_mechanical_pcb_sync.py` result when
+its supported PCB/OpenSCAD pair exists. It does not verify all connector openings,
 heights, clearances or installed assembly stages.

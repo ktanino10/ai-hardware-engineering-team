@@ -48,13 +48,16 @@ applyTo: 'firmware/**'
   than a GPIO). Implement against the real schematic and document the
   discrepancy.
 - Self-check against `.github/skills/firmware-bringup/SKILL.md` is mandatory,
-  but does not replace independent review. Hardware Lead hands the frozen
-  firmware and actual build results to
+  but does not replace independent review. Hardware Lead commissions a
+  separate non-author rebuild and supplies frozen inputs, actual build
+  and disassembly evidence to the read-only
   `.github/agents/firmware-reviewer.agent.md`, following
-  `.github/skills/firmware-review/SKILL.md`. Findings stay in the
-  firmware-scoped review record; they do not silently change the hardware
+  `.github/skills/firmware-review/SKILL.md`. Hardware Lead alone publishes
+  the review unchanged in `firmware/<board>/<board>-firmware-review.md`.
+  Firmware findings do not silently change the hardware
   Design Complete gate or authorize first flashing.
 - Any non-cosmetic change under `firmware/**` needs a
   `validation/change-log.md` (ECO) entry if it changes something already
-  reviewed/handed off, same rule as `hardware/**`/`bom/**`
+  reviewed/handed off. Return the source-linked proposal to Hardware Lead
+  for serial publication, same rule as `hardware/**`/`bom/**`
   (`.github/instructions/hardware-design.instructions.md`).

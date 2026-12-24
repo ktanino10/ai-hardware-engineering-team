@@ -24,10 +24,10 @@ frontmatter から生成。スキル一覧を手編集しないでください�
 | 電気回路 | レビュー | [`hardware-review`](../.github/skills/hardware-review/SKILL.md) (workflow; `hardware-reviewer`)<br>[`pcb-layout-review`](../plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md) (guide; `hardware-reviewer`) |
 | 電気回路 | 製造・組立 | [`pcb-fabrication-output`](../plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md) (tool; `pcb-engineer`) |
 | 電気回路 | 立ち上げ・試験 | [`board-bringup-test`](../plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md) (guide; `hardware-lead`, `power-engineer`) |
-| 筐体 | 要件整理 | — |
+| 筐体 | 要件整理 | [`ecad-mcad-exchange`](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) (tool; `hardware-lead`, `mechanical-lead`, `mechanical-reviewer`, `pcb-engineer`, `systems-engineer`) |
 | 筐体 | 選定 | — |
 | 筐体 | 設計 | [`enclosure-design`](../.github/skills/enclosure-design/SKILL.md) (workflow; `mechanical-lead`)<br>[`freecad-automation`](../plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md) (tool; `mechanical-lead`)<br>[`parametric-cad-modeling`](../plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md) (tool; `mechanical-lead`) |
-| 筐体 | 検証 | [`ecad-mcad-exchange`](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) (tool; `mechanical-lead`, `mechanical-reviewer`, `pcb-engineer`, `systems-engineer`) |
+| 筐体 | 検証 | — |
 | 筐体 | レビュー | [`mechanical-review`](../.github/skills/mechanical-review/SKILL.md) (workflow; `mechanical-reviewer`) |
 | 筐体 | 製造・組立 | [`fdm-design-for-printing`](../plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md) (guide; `manufacturing-engineer`, `mechanical-lead`, `mechanical-reviewer`)<br>[`manufacturing-process-specification`](../.github/skills/manufacturing-process-specification/SKILL.md) (workflow; `manufacturing-engineer`)<br>[`mechanical-visualization`](../.github/skills/mechanical-visualization/SKILL.md) (workflow; `mechanical-lead`) |
 | 筐体 | 立ち上げ・試験 | — |

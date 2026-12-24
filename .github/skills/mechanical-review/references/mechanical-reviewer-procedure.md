@@ -1,5 +1,10 @@
 ## Mandatory checklist
 
+This is read-only review under `docs/work-execution.md`. Inspect the
+independent non-author runner's manifest, measurement and playback evidence.
+Missing independence or required evidence means `BLOCKED`; do not execute,
+delegate or edit.
+
 1. PCB mounting — hole positions/diameters vs. the interface file; standoff
    height and boss integrity.
 2. Connector accessibility — cutout position/size/orientation vs. the
@@ -33,7 +38,7 @@
     electronics, sensors, power, motors/bells/hubs/swept envelopes, fasteners,
     insulation, retained harnesses and real insertion/removal/tool access.
     Distinguish qualified contacts/fused-print unions from forbidden overlap;
-    record path sampling, tolerances and what remains untested.
+    report path sampling, tolerances and what remains untested.
 
 ## Foresight checklist
 
@@ -104,8 +109,8 @@ notes" below rather than silently dropping it.
   see `.github/skills/mechanical-review/SKILL.md` for mechanical-flavored
   examples)
 
-Record every finding in `validation/design-review.md` (a new dated instance,
-same template used for Electronics review) and roll it into
+Return findings and verdict to Hardware Lead for unchanged publication in
+`validation/design-review.md` (a new dated instance) and
 `validation/open-issues.md` (the same living backlog), tagging the `Source`
 column `mechanical-reviewer` (distinct from `hardware-reviewer` and
 `rubber-duck` — `docs/architecture.md` §5.1, extended to a third lens via
@@ -128,4 +133,3 @@ Component/Recommended Fix/Severity) once something is concrete enough to be
 one, and it does not add a row to `validation/open-issues.md` or a new
 `Source` tag — it is prose only, outside that file's CI-parsed schema
 (`.github/instructions/validation.instructions.md`).
-

@@ -11,8 +11,12 @@ metadata:
 
 ## Inputs
 
-Use the approved connectivity, stack-up, board envelope, connector and mounting
-locations, signal requirements, operating currents and fabricator design rules.
+Use [ECAD-MCAD exchange](../ecad-mcad-exchange/SKILL.md) for initial
+interface planning. Placement and routing consume the resulting interface
+record; they do not select a starting route or redefine fixed dimensions.
+Respect keep-outs and use the approved connectivity, stack-up, board envelope,
+connector and mounting locations, signal requirements, operating currents
+and fabricator design rules. Return conflicts to the owners before routing.
 Missing values remain unknown; never invent universal widths or clearances.
 
 ## Procedure

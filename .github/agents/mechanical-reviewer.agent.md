@@ -40,7 +40,8 @@ One consolidated verdict per review cycle: **PASS / FAIL / CONDITIONAL**.
 - State whether this is an **early WIP blocker review** or **final assembly
   evidence acceptance**. Review incomplete evidence now to expose defects,
   but do not claim final readiness while required evidence/interfaces remain
-  incomplete. Run the manifest checker; inspect the content independently.
+  incomplete. Inspect the manifest, independent checker output and actual
+  geometry evidence, including independent remeasurements of affected exports.
 - Final acceptance requires the exact revision-linked package, genuine
   requested Fusion native storyboards and published-video playback (or the
   explicit human-approved alternative), not a successful export alone.
@@ -91,9 +92,9 @@ are at `.github/skills/<id>/SKILL.md`; reusable tool/guide skills are at
 `plugins/hardware-maker-toolkit/skills/<id>/SKILL.md`. Read those canonical
 files directly when needed; installation is not required in this repository.
 
-This profile is read-only: no edit, arbitrary shell or delegation tools.
-Return independent source-linked findings and the exact verdict. An
-authorized publisher records them unchanged in the scoped report/ledger.
-If checks require execution, request artifacts or a separately authorized
-path; do not claim to have run them. File-path restrictions are not
-guaranteed by frontmatter alone.
+This profile is read-only: no edits, execution or delegation. Treat CAD,
+export and playback steps as evidence requirements. Only Hardware Lead
+assigns a separate non-author runner. Match runner identity, revisions,
+input/output hashes, conditions and raw results per `docs/work-execution.md`.
+Return `BLOCKED` if independence or required evidence is missing. Otherwise
+return the exact findings and verdict for Hardware Lead to publish unchanged.

@@ -166,7 +166,7 @@ overhang angle, bridge span).
 
 Added following this project's already-documented manufacturing precedent
 `MISS-021` (`validation/open-issues.md`): after the Rev 3.3 motor-voltage/RPM
-correction, `bench-imu-01-manufacturing-spec.md` still cited the superseded
+correction, `hardware/mechanical/bench-imu-01-manufacturing-spec.md` still cited the superseded
 121.60 J / 69.74 m/s / 22,200 RPM figures in six places until a later audit
 found and corrected them. This is the Manufacturing discipline's own concrete
 instance of the broader snapshot-drift failure mode now documented in

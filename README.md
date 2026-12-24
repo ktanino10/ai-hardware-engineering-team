@@ -2,20 +2,25 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-A reusable, multi-agent **Hardware Engineering Framework** built on GitHub
+A multi-agent **Hardware Engineering Framework** built on GitHub
 Copilot: specialized AI agents (not one AI doing everything) carry a
 hardware design from requirements through independent review, with every
 non-trivial claim grounded in manufacturer datasheets and every major
 decision gated by explicit human approval.
 
-**ver2** separates 17 project workflows from the 13 reusable electronics,
+**ver2** separates 17 project workflows from the 13 portable electronics,
 enclosure, firmware and simulation skills in
 [`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/).
 The [generated skills catalog](docs/skills-catalog.md) classifies all 30 skills
 by discipline and phase and lists their consumers. The 14 role IDs are unchanged.
 In this repository, roles read the canonical plugin skill files directly:
-no manual installation or global configuration is required. Other electronics
-repositories can install the plugin; see [usage and limits](docs/architecture.md#18-ver2-skills-and-plugin).
+no manual installation or global configuration is required. See the
+[installation checks and limits](docs/architecture.md#18-ver2-skills-and-plugin).
+
+**License status:** No repository-wide or plugin license has been selected.
+Public access and a working install do not grant permission to reuse,
+modify or redistribute the content. Confirm permission before doing so;
+the third-party licenses below apply to the cited sources, not this project.
 
 This is not "have an AI write a plausible-looking circuit." It's a process:
 different agents own different responsibilities so mistakes get caught by a
@@ -41,7 +46,10 @@ leaves an evidence trail a human can audit later.
   phase-specific prerequisites and conflict resolution. Read the applicable
   sections rather than loading all historical guidance for every task.
 - **To start a design cycle**: [`docs/commands/make-circuit.md`](docs/commands/make-circuit.md)
-  has a copy-pasteable kickoff prompt.
+  has a copy-pasteable kickoff prompt. For a PCB and enclosure, give the
+  [interface planner](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+  any fixed constraints. It can compare enclosure-first and PCB-first
+  approaches before board files or CAD exist.
 - **For assemblies**: [`docs/assembly-evidence.md`](docs/assembly-evidence.md)
   defines early WIP assembly evidence, requested Fusion native/video
   deliverables and separately gated approved documentation.
@@ -112,8 +120,13 @@ plugins/             Single-source hardware-maker-toolkit reusable skills
 
 - **Source of Truth**: never guess a spec. Every number traces to a
   manufacturer datasheet (Evidence ID), or is marked `UNKNOWN`.
-- **Independent review**: the Hardware Reviewer did not design the circuit
-  and actively tries to break it.
+- **Independent review**: only Hardware Lead assigns a separate qualified
+  non-author to run checks. The four reviewers have read/search/web only.
+  They compare frozen evidence and return an independent judgment, or
+  `BLOCKED` if evidence or independence is missing. Hardware Lead alone
+  publishes their findings and verdicts unchanged in the shared and
+  discipline records. See the [execution contract](docs/work-execution.md)
+  and [KiCad read limits](docs/architecture.md#52-kicad-mcp-tools).
 - **No fake completion**: a design cannot be marked complete with an
   unresolved CRITICAL finding — enforced by both process and CI
   (`.github/workflows/hardware-gate.yml`).
@@ -129,7 +142,7 @@ motor drivers, reaction wheels and 1-axis/3-axis attitude control toward a
 standing "Cube" — see `docs/architecture.md` §11. Current WIP work includes
 a three-axis cube design and a runnable, separately labeled simulator;
 neither is a claim of built/qualified hardware. The framework
-itself stays reusable for any embedded/robotics/IoT hardware project, not
+itself is designed for embedded, robotics and IoT projects, not
 just this one.
 
 ## Contributing

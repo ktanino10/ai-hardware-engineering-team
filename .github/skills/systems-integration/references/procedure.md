@@ -207,22 +207,22 @@ closing paragraph. This role's distinct job is:
    necessity, `docs/architecture.md` §14 / `docs/architecture-evolution.md`
    §42's own "premature to build new CI machinery for a problem about to
    resolve itself" reasoning).
-4. **Report a real drift finding through the existing channel for that
-   boundary** — the discipline's own Reviewer (e.g. `mechanical-reviewer` for
+4. **Report a real drift finding to Hardware Lead** for assessment by
+   the discipline's own Reviewer (e.g. `mechanical-reviewer` for
    an Electronics⇔Mechanical finding, matching MISS-034's own actual `Source`
    tag) — rather than inventing a new `validation/open-issues.md` `Source`
    value.
 
 ## Output
 
-This role has no dedicated tracking file of its own. Its work lands in the
-same places every other mediated cross-discipline outcome in this project
-already does:
+Return source-linked proposals to Hardware Lead. Only Hardware Lead reserves
+serial publication and preserves the reviewer's findings and verdict unchanged.
+Do not edit shared records or create a parallel tracker.
 
 - **`validation/change-log.md`** (ECO) — when a trade-off recommendation
   results in a change to something already designed.
 - **`validation/open-issues.md`** — when an interface-drift audit surfaces a
-  real finding, logged through the existing discipline Reviewer's own
+  real finding, with the existing discipline Reviewer's own
   `Source` tag, or when a recommendation resolves/reclassifies an existing
   finding (mirrors `docs/architecture.md` §9's existing rule for recording
   conflict-resolution outcomes generally).

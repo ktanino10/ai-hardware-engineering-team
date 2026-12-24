@@ -1,6 +1,6 @@
 ---
 name: schematic-design
-description: "Standard procedure for designing a schematic from Component-Engineer-approved parts, datasheet-extracted constraints, and manufacturer reference designs, with rationale recorded for each design decision. Use this whenever designing or revising a circuit schematic. 日本語: 回路図設計、部品接続。"
+description: "Standard procedure for designing a schematic from approved parts, datasheet-extracted constraints, and manufacturer reference designs, with rationale recorded for each design decision. Use this whenever designing or revising a circuit schematic. 日本語: 回路図設計、部品接続。"
 metadata:
   discipline: electrical
   phase: design
@@ -11,7 +11,7 @@ metadata:
 
 ## Purpose
 
-Standard procedure for going from Component-Engineer-approved parts +
+Standard procedure for going from the approved component selection +
 datasheet-extracted constraints (+ manufacturer reference designs) to a
 defensible schematic, with every decision's "why" recorded.
 
@@ -48,11 +48,14 @@ defensible schematic, with every decision's "why" recorded.
    (`.github/skills/hardware-review/SKILL.md`) before handing off — the goal is to
    catch the obvious issues yourself so independent review finds the
    subtler ones, not to skip review.
-7. **Where a KiCad project exists**, self-check with
-   `extract_schematic_netlist` / `analyze_schematic_connections` /
-   `validate_project` (`docs/architecture.md` §5.2) to confirm the actual
-   netlist matches your stated design intent.
-8. **Hand off** to the Hardware Reviewer: schematic artifact + design
+7. **Where a KiCad project exists**, follow `kicad-cli-verification` below.
+   Compare expected components, nets and pin endpoints with the official
+   CLI netlist or its traceable report for the same hashed inputs.
+   If the implementation and connection are verified, you may use
+   `kicad/extract_schematic_netlist` as advisory evidence only. Even
+   `success: true` can omit nets. Missing native evidence, mismatched inputs
+   or unresolved differences mean `BLOCKED` (`docs/architecture.md` §5.2).
+8. **Hand off** via Hardware Lead for independent review: schematic artifact + design
    rationale log + self-check results + `hardware/power-budget.md` update +
    any open `UNKNOWN`s.
 
@@ -61,8 +64,9 @@ defensible schematic, with every decision's "why" recorded.
 Address every CRITICAL/HIGH finding explicitly: fix and record the fix
 (with the new Evidence ID if applicable), or state why you believe it
 doesn't apply (with evidence) and let the Hardware Lead mediate rather than
-unilaterally dismissing it. Log the change in `validation/change-log.md`
-(ECO) if the design actually changes.
+unilaterally dismissing it. Keep the design rationale current. For design
+changes, return a source-linked ECO proposal for `validation/change-log.md`
+to Hardware Lead for serial publication; do not edit the ledger yourself.
 
 
 ## Foundational Change Cascade Checklist (revising an existing schematic, not first-pass design)
@@ -84,7 +88,7 @@ now reflects the new fact" as sufficient. Additionally:
    component-driven change, confirm the current `bom/component-selection.md` +
    `datasheets/evidence-log.md` entries still match the live datasheet/manufacturer
    source; for a layout/netlist-driven change, re-extract from the current
-   KiCad project or netlist tool output rather than trusting a previously-made
+   KiCad project and same-input native netlist rather than trusting a previously-made
    snapshot note. Mirrors `docs/workflow.md` §4.2.1's "re-derive from the live
    upstream file, not the snapshot" rule in schematic form.
 2. **Trace every place the changed fact is cited, not only the symbol/net you

@@ -27,8 +27,8 @@ between conditions so the only variable is the process.
 | Metric | Definition | Data source |
 |---|---|---|
 | Datasheet violations | # of design decisions that contradict a datasheet's Absolute Maximum Rating or Recommended Operating Condition, found at any point (self-review, independent review, or later) | `validation/open-issues.md`, `validation/design-review.md` |
-| ERC error count | # of schematic-level electrical rule check errors (once an ERC tool is integrated — currently Future Integration, architecture.md §13) | future ERC tool output |
-| DRC error count | # of PCB design-rule-check errors | `kicad-run_drc_check` / `kicad-get_drc_history_tool` |
+| ERC error count | # of schematic-level electrical rule check errors | Revision-linked native ERC report; separate self-check and independent runs ([§5.2](architecture.md#52-kicad-mcp-tools)) |
+| DRC error count | # of PCB design-rule-check errors | Revision-linked native DRC reports and settings from authorized runs, not an assumed MCP history |
 | Reviewer finding count | Total independent-review findings, all severities | `validation/open-issues.md` |
 | CRITICAL finding count | Findings classified CRITICAL | `validation/open-issues.md` |
 | Human-found design mistakes | Issues a human catches that no agent flagged first | `validation/open-issues.md` (tag `found-by: human`) |

@@ -33,7 +33,11 @@ Hardware Lead は条件付き報告の収集だけでなく、**全体の interf
 電気・connector・電源は Circuit、搭載 PCB・穴・配置は PCB、
 形状・保持・挿入経路は Mechanical、製造依存の嵌合・支持・構造条件は Manufacturing に割り当てます。
 Mechanical Lead が interface を記入し、真の技術境界対立は Systems Engineer が評価します。
-Mechanical Reviewer が独立受け入れを判断します。
+Hardware Lead が設計者・判定者以外の実行担当に、manifest・該当する同期検査、出力の再計測、
+native の再読込と動画再生を別途割り当てます。Mechanical Reviewer は読み取り専用で
+固定パッケージと証跡を照合し、独立受け入れを判断します。独立性・必要証拠の不足はその範囲で
+`BLOCKED` です。`independent_review` と共有台帳への記録は Hardware Lead のみが行い、
+判定と所有者を変えません（[実行契約](work-execution.ja.md)）。
 
 Phase 4a の PCB WIP 準備は Design Complete 前に出典付き envelope・暫定形状・不明点を提供できます。
 これは組立証拠と基板形状の循環依存を解くためであり、全配線・製造・実機操作は許可しません。
@@ -135,7 +139,7 @@ APPROVED は9成果物すべて PRESENT にし、`approval` に次を含めま�
 
 レビュアーはファイルの存在だけでなく、元の判断と Design Complete 全5条件を確認します。
 CRITICAL は accepted-risk にできず、既存 HIGH の判断は変わった構成へ自動延長しません。
-共有 ID は Lead の直列公開で確保します。
+専門担当は根拠付きの案を返し、Hardware Lead だけが別途予約した直列公開で共有 ID を採番・記録します。
 
 ## 自動チェックと実行
 

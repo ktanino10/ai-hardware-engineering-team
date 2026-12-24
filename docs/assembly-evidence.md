@@ -48,7 +48,14 @@ placements; Mechanical Lead for geometry, retention and assembly paths;
 Manufacturing Engineer for process-dependent fits, supports and structural
 assumptions. Mechanical Lead populates the interface file; Systems Engineer
 retains technical boundary/trade-off ownership when genuine conflicts arise.
-Mechanical Reviewer independently accepts or rejects the evidence.
+Hardware Lead separately commissions a qualified non-author to run the
+manifest and applicable sync checks, remeasure exports, and verify native
+reopen and video playback. The read-only Mechanical Reviewer compares this
+evidence with the frozen package and independently accepts or rejects it.
+Missing independence or required evidence means `BLOCKED` for that scope.
+Hardware Lead alone publishes the unchanged `independent_review` report
+and shared entries. The reviewer remains the decision owner, not the runner
+or publisher ([execution contract](work-execution.md)).
 
 PCB Engineer can supply bounded **WIP physical-interface preparation** before
 Design Complete (`docs/workflow.md` Phase 4a): source-grounded package/
@@ -211,8 +218,9 @@ For APPROVED, all nine artifacts must be PRESENT. `approval` contains:
 The reviewer must check the underlying decisions and all five Design
 Complete conditions, not merely file existence. Critical findings cannot
 be accepted-risk; existing HIGH acceptance does not auto-extend to changed
-configurations. Reserve shared ECO/ISS/MISS/Evidence IDs with the integrating
-session before writing them (`docs/workflow.md` section 4.1).
+configurations. Return source-linked proposals; Hardware Lead alone allocates
+shared ECO/ISS/MISS/Evidence IDs and publishes them in a separately reserved
+serial task (`docs/workflow.md` section 4.1).
 
 ## Automated boundary and invocation
 

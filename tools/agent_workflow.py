@@ -26,6 +26,7 @@ SHARED_LEDGERS = (
     "datasheets/evidence-log.md", "validation/open-issues.md",
     "validation/design-review.md", "validation/change-log.md",
     "requirements/traceability-matrix.md", "bom/component-selection.md",
+    "simulation/reviews/",
 )
 TEXT_FIELDS = (
     "id", "owner", "objective", "source_revision", "config_revision",
@@ -79,9 +80,22 @@ def overlaps(first: str, second: str) -> bool:
     return covers(first, second) or covers(second, first)
 
 
-def writes_shared_ledger(data: dict) -> bool:
-    return any(overlaps(scope, ledger)
-               for scope in data["writes"] for ledger in SHARED_LEDGERS)
+def writes_shared_ledger(root: pathlib.Path, data: dict) -> bool:
+    for scope in data["writes"]:
+        if any(overlaps(scope, ledger) for ledger in SHARED_LEDGERS):
+            return True
+        if covers("firmware", scope):
+            # Protect the per-board report even before it exists, including
+            # reservations for its parent directory but not sibling sources.
+            parts = pathlib.PurePosixPath(scope).parts
+            if len(parts) == 1:
+                return True
+            if len(parts) == 2 and (root / scope).is_file():
+                continue
+            board = parts[1]
+            if overlaps(scope, f"firmware/{board}/{board}-firmware-review.md"):
+                return True
+    return False
 
 
 def validate_contract(root: pathlib.Path, data: dict) -> dict[str, str]:
@@ -116,8 +130,8 @@ def validate_contract(root: pathlib.Path, data: dict) -> dict[str, str]:
         require(any(covers(scope, name) for scope in data["writes"]),
                 f"deliverable is outside declared writes: {name}")
     if data["owner"] != "hardware-lead":
-        require(not writes_shared_ledger(data),
-                "shared ledger publication belongs to hardware-lead; return a proposal")
+        require(not writes_shared_ledger(root, data),
+                "shared ledger or review record publication belongs to hardware-lead; return a proposal")
     diff = subprocess.run(
         ["git", "diff", "--quiet", data["config_revision"], "--", *CONFIG_PATHS],
         cwd=root, capture_output=True, text=True, timeout=30,
@@ -195,7 +209,8 @@ def start(root: pathlib.Path, data: dict, session: str) -> dict:
         for row in running:
             require(row["task_id"] != data["id"], f"{data['id']} already RUNNING")
             active = json.loads(row["contract_json"])
-            require(not (writes_shared_ledger(data) and writes_shared_ledger(active)),
+            require(not (writes_shared_ledger(root, data)
+                         and writes_shared_ledger(pathlib.Path(row["worktree"]), active)),
                     f"shared ledger publisher is busy: {row['task_id']}")
             require(not any(overlaps(a, b) for a in data["writes"] for b in active["writes"]),
                     f"write conflict with {row['task_id']}")

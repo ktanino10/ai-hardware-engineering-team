@@ -2895,17 +2895,30 @@ snapshot coverage make the intended composition executable bookkeeping.
 Long procedures move into skill references to reduce always-loaded context.
 
 Only Hardware Lead delegates; reviewers are read-only because supported
-frontmatter does not guarantee path-scoped writes. Authorized publication
-preserves their independent verdicts. Explicit canonical file reads provide
-no-install use here; local CLI installation provides reuse elsewhere.
-No unsupported App plugin setting or MCP change was introduced. Published
-remote installation remains separate from local installation evidence.
+frontmatter does not guarantee path-scoped writes. Hardware Lead now assigns
+independent execution to a separate non-author and records reviewer verdicts
+unchanged. The two optional KiCad read grants in `docs/architecture.md` §5.2
+are profile permissions, not changes to server settings.
+
+Explicit canonical file reads provide no-install use here. The 2026-12-12
+check exercised local installation, not the GitHub subdirectory. On
+2026-12-14 JST, after [#84](https://github.com/ktanino10/ai-hardware-engineering-team/pull/84)
+merged, a separate Copilot CLI 1.0.125 check with isolated `COPILOT_HOME`
+installed from GitHub: the v2.0.0 manifest and all 13 skills matched `main`
+at `8f00e758` byte for byte. This is not evidence for later revisions.
+The CLI deprecated direct installation in favor of `plugin@marketplace`;
+no marketplace registration is implied.
 
 The current composition, limits and source/license register live in
 `docs/architecture.md` §18, with a Japanese reader edition and generated
 catalogs. This records framework ver2, not a Git tag/release, Design Complete,
 fabrication readiness or permission for physical actions. Existing findings,
 historical evidence and safety/approval gates were not rewritten.
-The offline-publication manifest's two mutable onboarding-support hashes were
-refreshed for AGENTS, retaining their prior hashes explicitly; the eleven
-byte-identical simulation exports and historical review records are unchanged.
+The [offline-publication manifest](rev5-offline-tools-release/manifest.json)
+refresh in [#84](https://github.com/ktanino10/ai-hardware-engineering-team/pull/84)
+changed **four** support records: `AGENTS.md`, `AGENTS.ja.md`,
+`docs/language-coverage.json` and `tools/tests/test_rev5_offline_publication.py`.
+Each `prior_publication_support` preserves the byte count and SHA-256 from
+the [pre-ver2 manifest at `642b453f`](https://github.com/ktanino10/ai-hardware-engineering-team/blob/642b453fb864529e56d5e7d9d2bb7623c2b2df67/docs/rev5-offline-tools-release/manifest.json).
+The eleven byte-identical simulation exports and historical review verdicts
+were not refreshed.

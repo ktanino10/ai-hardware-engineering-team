@@ -3,6 +3,10 @@ description: 'Independent review and issue-tracking artifacts must follow the fi
 applyTo: 'validation/**'
 ---
 
+- Hardware and Mechanical Reviewers return findings and verdicts read-only.
+  Hardware Lead alone captures and publishes them unchanged under
+  `docs/work-execution.md`. A missing independent recheck is `BLOCKED`,
+  never permission for an author or reviewer to run a substitute.
 - Every finding (in `validation/design-review.md` and
   `validation/open-issues.md`) must include: Issue, Rationale, Datasheet
   Source (Evidence ID), Failure Mechanism, Affected Component, Recommended

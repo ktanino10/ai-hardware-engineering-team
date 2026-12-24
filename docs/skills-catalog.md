@@ -24,10 +24,10 @@ Generated from frontmatter. Do not edit the inventories by hand.
 | electrical | review | [`hardware-review`](../.github/skills/hardware-review/SKILL.md) (workflow; `hardware-reviewer`)<br>[`pcb-layout-review`](../plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md) (guide; `hardware-reviewer`) |
 | electrical | fabrication-assembly | [`pcb-fabrication-output`](../plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md) (tool; `pcb-engineer`) |
 | electrical | bringup-test | [`board-bringup-test`](../plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md) (guide; `hardware-lead`, `power-engineer`) |
-| enclosure | requirements | — |
+| enclosure | requirements | [`ecad-mcad-exchange`](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) (tool; `hardware-lead`, `mechanical-lead`, `mechanical-reviewer`, `pcb-engineer`, `systems-engineer`) |
 | enclosure | selection | — |
 | enclosure | design | [`enclosure-design`](../.github/skills/enclosure-design/SKILL.md) (workflow; `mechanical-lead`)<br>[`freecad-automation`](../plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md) (tool; `mechanical-lead`)<br>[`parametric-cad-modeling`](../plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md) (tool; `mechanical-lead`) |
-| enclosure | verification | [`ecad-mcad-exchange`](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) (tool; `mechanical-lead`, `mechanical-reviewer`, `pcb-engineer`, `systems-engineer`) |
+| enclosure | verification | — |
 | enclosure | review | [`mechanical-review`](../.github/skills/mechanical-review/SKILL.md) (workflow; `mechanical-reviewer`) |
 | enclosure | fabrication-assembly | [`fdm-design-for-printing`](../plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md) (guide; `manufacturing-engineer`, `mechanical-lead`, `mechanical-reviewer`)<br>[`manufacturing-process-specification`](../.github/skills/manufacturing-process-specification/SKILL.md) (workflow; `manufacturing-engineer`)<br>[`mechanical-visualization`](../.github/skills/mechanical-visualization/SKILL.md) (workflow; `mechanical-lead`) |
 | enclosure | bringup-test | — |

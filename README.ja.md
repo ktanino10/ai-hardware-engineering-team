@@ -2,15 +2,19 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-GitHub Copilot 上で動く、再利用可能な**マルチエージェント型ハードウェア開発フレームワーク**です。
+GitHub Copilot 上で動く**マルチエージェント型ハードウェア開発フレームワーク**です。
 1つの AI がすべてを設計するのではなく、専門エージェントが要件整理から独立レビューまでを分担します。
 重要な技術的主張はメーカーの一次資料に結び付け、主要な意思決定には人間の明示的な承認を必要とします。
 
-**ver2** では、固有ワークフロー17件と、電子工作に再利用する汎用スキル13件を分離しました。
+**ver2** では、固有ワークフロー17件と、電子工作向けの汎用スキル13件を分離しました。
 汎用スキルの正本は [`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/) にあります。
 [自動生成のスキル一覧](docs/skills-catalog.ja.md)で全30件の分野・工程・利用する役割を確認できます。
 14役のIDは変更していません。このリポジトリでは正本を固定パスで読むため手動導入は不要です。
-他の電子工作リポジトリでの導入と制約は[構成ガイド](docs/architecture.ja.md#18-ver2-のスキルとプラグイン)に記載しています。
+導入確認の結果と制約は[構成ガイド](docs/architecture.ja.md#18-ver2-のスキルとプラグイン)に記載しています。
+
+**ライセンスは未決定です。** リポジトリ全体とプラグインの利用許諾は、公開や導入の成功だけでは得られません。
+再利用・改変・再配布の前に許諾を確認してください。末尾の第三者ライセンスは参照元に関するもので、
+このプロジェクトには適用されません。
 
 「もっともらしい回路を AI に書かせる」ことが目的ではありません。設計者とは別のレビュー担当が誤りを探し、
 何を、なぜ、どの根拠で決め、誰が承認したかを後から追跡できる開発プロセスを提供します。
@@ -25,6 +29,8 @@ GitHub Copilot 上で動く、再利用可能な**マルチエージェント型
 - **必要な箇所だけ読む**: [構成ガイド](docs/architecture.ja.md)と[開発フロー](docs/workflow.ja.md)で、
   役割、証拠、ゲート、各段階の前提条件を確認します。毎回すべての過去記録を読む必要はありません。
 - **設計を始める**: [make-circuit](docs/commands/make-circuit.ja.md)の開始プロンプトを使います。
+  [基板と筐体の初期計画](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)には
+  固定条件を伝えます。基板データや CAD がない段階でも、筐体先行と PCB 先行を比較できます。
 - **組立を扱う**: [組立証拠](docs/assembly-evidence.ja.md)で、早期 WIP 証拠、Fusion の
   ネイティブ成果物と動画、承認後に公開する組立資料を区別します。
 - **Cube の物理シミュレーション**: [実行・表示手順](simulation/README.md)と
@@ -44,7 +50,7 @@ GitHub Copilot 上で動く、再利用可能な**マルチエージェント型
 | 電子回路 | [Hardware Reviewer](.github/agents/hardware-reviewer.agent.md) | 回路・PCB の独立レビュー |
 | 電子回路 | [Power Engineer](.github/agents/power-engineer.agent.md) | 必要に応じたシステム電源構成 |
 | 電子回路 | [PCB Engineer](.github/agents/pcb-engineer.agent.md) | WIP 物理インターフェース準備と承認後の PCB 設計 |
-| 機械 | [Mechanical Lead](.github/agents/mechanical-lead.agent.md) | 形状設計と組立証拠 |
+| 機械 | [Mechanical Lead](.github/agents/mechanical-lead.agent.md) | 基板と筐体の共通記録、形状設計と組立証拠 |
 | 機械 | [Mechanical Reviewer](.github/agents/mechanical-reviewer.agent.md) | 形状・組立・製造条件の独立レビュー |
 | 機械 | [Manufacturing Engineer](.github/agents/manufacturing-engineer.agent.md) | 構造上の前提を実現する製造条件 |
 | ファームウェア | [Firmware Engineer](.github/agents/firmware-engineer.agent.md) | 実際のピン割り当てに沿ったドライバー実装 |
@@ -81,7 +87,11 @@ PCB 専用の別レビュアーは作らず、Hardware Reviewer が独立評価�
 **一次資料優先**: 部品仕様を推測しません。数値の根拠をメーカー資料と Evidence ID で示し、
 確認できない値は `UNKNOWN` とします。絶対最大定格、推奨動作条件、代表特性を混同しません。
 
-**独立レビュー**: 自分の設計を自分だけで承認しません。
+**独立レビュー**: Hardware Lead だけが設計者・判定者以外の実行担当に別タスクで再検査を割り当てます。
+4分野のレビュアーは read/search/web のみで固定証跡を照合し、独立性や必要な証跡が欠ければ
+`BLOCKED` を返します。共有台帳と分野別記録への記入は Hardware Lead のみが行い、所見と判定を変えません。
+[実行契約](docs/work-execution.ja.md)・[KiCad の読み取り制限](docs/architecture.ja.md#52-kicad)を参照してください。
+
 **完了を偽らない**: 未解決の `CRITICAL` がある設計を Design Complete としません。
 全条件は[構成ガイドのゲート説明](docs/architecture.ja.md#8-design-complete-ゲート)を参照してください。
 

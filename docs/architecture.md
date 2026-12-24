@@ -30,6 +30,7 @@ not specific to any one product. See §9 for the current benchmark project.
 flowchart TD
     H["Human / Product Owner"] --> L["Hardware Engineering Lead\n(Orchestrator)"]
     L --> RE["Requirements Engineering\n(skill, run by Lead + Human)"]
+    RE -- "installation constraints" --> IF["Initial PCB/enclosure plan\nno layout authority"]
     RE --> CE["Component Engineer"]
     CE --> CIR["Circuit Engineer"]
     CE -- "power complexity warrants it" --> PE["Power Engineer\n(Phase 3)"]
@@ -40,6 +41,7 @@ flowchart TD
     VAL -- "issue found" --> CIR
     VAL --> GATE{"Design Complete\nGate (see §8)"}
     CIR -- "known/provisional physical interfaces" --> ML["Mechanical Lead\nWIP design + assembly evidence"]
+    IF -- "bounds and open questions" --> ML
     CIR -- "bounded source snapshot" --> PCBWIP["PCB Engineer\nWIP physical preparation only"]
     PCBWIP -- "source-linked envelopes/mounts" --> ML
     ML --> MREV["Mechanical Reviewer\n(independent)"]
@@ -55,9 +57,15 @@ flowchart TD
     SREV -- "scoped findings, no hardware approval" --> L
 ```
 
+Arrows denote handoffs, not delegation. Only Hardware Lead dispatches
+specialists. For independent checks the sequence is **frozen design →
+separate non-author execution → read-only review → serial publication by
+Hardware Lead** ([execution contract](work-execution.md#independent-checks-and-read-only-review)).
+This also applies to Firmware (§3, workflow Phase 11).
+
 Loop-back rule: any **CRITICAL** or **HIGH** finding from the Hardware Reviewer
 sends the design back to the Circuit Engineer for a fix, followed by a
-**re-review** (not a rubber stamp — the Reviewer re-runs the full checklist
+**re-review** (not a rubber stamp — the Reviewer applies the full checklist
 against the changed area and any area the change could have affected). The
 same loop-back rule applies to the Mechanical Lead / Mechanical Reviewer pair,
 added in Phase 1 (§3, §5.3, `docs/architecture-evolution.md` §27) — Mechanical
@@ -66,7 +74,7 @@ without waiting for Design Complete; finalized dimensions require stable
 source inputs, while unknowns remain visible during early evidence generation
 (`docs/workflow.md` Phases 8-10),
 and both disciplines' findings feed the **same** Design Complete Gate because
-both write to the same `validation/open-issues.md` (§8).
+Hardware Lead records both in `validation/open-issues.md` (§8).
 
 The PCB WIP branch supplies bounded package/populated-board/mated-connector,
 outline, mount and placement evidence needed to close those interfaces
@@ -79,11 +87,11 @@ WIP evidence and an early blocker verdict cannot bypass the shared gate.
 
 | Agent | Owns | Does NOT own |
 |---|---|---|
-| **Hardware Engineering Lead / Orchestrator** | Requirements intake, task delegation, integrated interface completion, revision-linked assembly evidence handoff, phase-gate decisions, Critical Issue register, conflict mediation/escalation | Detailed circuit or mechanical geometry design |
+| **Hardware Engineering Lead / Orchestrator** | Requirements intake, sole dispatch of design, independent recheck and review tasks, integrated interfaces, evidence handoffs, serial publication of shared ledgers and discipline review records, gates and conflict mediation | Detailed design, substitute execution or changing an independent verdict |
 | **Component Engineer** | Candidate sourcing (≥3 when feasible), datasheet-grounded comparison, EOL/availability/ecosystem evaluation, recommendation | Final schematic topology |
 | **Circuit Engineer** | Schematic design from approved parts + datasheets, design rationale log | Marking own work reviewed/complete |
 | **Hardware Reviewer** | Independent, adversarial review; severity-classified findings | Fixing the design itself |
-| **Mechanical Lead** *(Phase 1)* | Enclosure/mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
+| **Mechanical Lead** *(Phase 1)* | Single PCB/enclosure interface record, mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
 | **Mechanical Reviewer** *(Phase 1)* | Independent geometry/evidence acceptance, distinguishing early WIP blocker review from final acceptance; severity-classified findings (shared `validation/open-issues.md`) | Fixing the design itself; treating animation or structural CI as safety certification |
 | **Firmware Engineer** *(Phase 2)* | Driver-level bring-up firmware from the stable actual pin/interface contract (workflow Phase 11): peripheral initialization, register-level configuration, design rationale log (`firmware/<board>/`) | Control loops/sensor fusion/unit conversion (Control Engineer's future territory, §14 — not yet triggered); editing Electronics artifacts; self-declaring independent acceptance or permission to flash. Mandatory self-check is followed by Firmware Reviewer assessment (`docs/architecture-evolution.md` §36); bounded task completion is separate. |
 | **Power Engineer** *(Phase 3)* | System power-tree/rail-topology proposal (`hardware/power-architecture.md`), multi-rail `hardware/power-budget.md` bookkeeping, once engaged (a Hardware Lead judgment call per project/revision, `.github/agents/power-engineer.agent.md`) | Implementing the actual regulator/converter circuit (Circuit Engineer); selecting the specific part (Component Engineer); self-approving a rail/source architecture decision (always HITL, §10) |
@@ -216,15 +224,13 @@ custom agent profiles (per
 each with a required `description` field, so they are selectable directly
 wherever the running surface supports the Copilot custom agent picker or
 programmatic invocation (e.g. `create_session`'s `agent` parameter, or the
-`agent`/`custom-agent` tool alias from another agent's `tools` list).
+`agent` tool alias in Hardware Lead's `tools` list).
 
-Invocation model: where a session's own tool surface has not been
-refreshed to expose these by name (e.g. this framework's own bootstrap
-session), the same role can still be played by loading the corresponding
-`.github/agents/<role>.agent.md` + `.github/skills/*/SKILL.md` content explicitly
-into a `task` tool call (`agent_type: general-purpose`, or
-`explore`/`research`/`rubber-duck` where noted in §5) — the agent profile
-file is the authoritative definition of the role either way. The Hardware
+Prefer a native profile. If not exposed by name, use an available task
+surface only if it preserves the same tool limits and independence. Load
+`.github/agents/<role>.agent.md` and the applicable canonical skills (§18).
+Supplying text to an unrestricted worker is not a read-only fallback:
+report `BLOCKED` if the boundary cannot be maintained. The Hardware
 Lead role defaults to being played by the primary Copilot session itself,
 guided by `.github/copilot-instructions.md` +
 `.github/agents/hardware-lead.agent.md`.
@@ -232,8 +238,9 @@ guided by `.github/copilot-instructions.md` +
 All work-starting invocations use the reservation and terminal-handoff
 contract in [`work-execution.md`](work-execution.md). The local
 `tools/agent_workflow.py` guard is executable; descriptive frontmatter such
-as `role`, `handoff_to` and `delegates_to` is not a scheduler or permission
-boundary. Load only the assigned profiles/skills and necessary source scope.
+as `metadata.role`, `metadata.handoff-to` and `metadata.delegates-to`
+is not a scheduler or permission boundary. Load only the assigned profiles,
+skills and necessary source scope.
 Adopt and pin configuration revisions at a safe handoff, not during an
 active writer's run.
 
@@ -251,7 +258,7 @@ ceilings separately; never infer a need to launch every role.
 
 | Phase / Activity | Parallel-safe? | Notes |
 |---|---|---|
-| Component candidate research (per candidate, per part category) | Yes | e.g. 3 MCU candidates + 3 IMU candidates + 3 power-IC candidates can all be researched concurrently. Use `explore`/`research` agent types for independent research threads. |
+| Component candidate research (per candidate, per part category) | Yes | Hardware Lead alone reserves and dispatches independent research; Component Engineer consolidates the comparison. |
 | Datasheet extraction (per datasheet) | Yes | Each datasheet's constraint extraction is independent. |
 | Circuit sub-block design (e.g. power / MCU periphery / sensor interface) | Conditional | Only after shared resources (rails, ground scheme, pin allocation) are fixed **serially** first. Otherwise parallel sub-blocks can silently conflict. |
 | Hardware Reviewer checklist scanning (by topic: power/thermal, interface/timing, protection/EMI) | Yes, for the scan | Sub-scans may run in parallel. |
@@ -264,15 +271,14 @@ ceilings separately; never infer a need to launch every role.
 
 ## 5. Existing Tooling Leveraged (not hypothetical)
 
-These are tools already available in this CLI's toolset. Do not assume a tool
-exists if it is not listed here or in this session's actual tool list — verify
-first.
+Verify both the role's grants and the current session's actual capabilities.
+An earlier observation or a procedure that names a tool provides neither.
 
 ### 5.1 Sub-agent types
 - `explore` / `research`: independent research threads (component/datasheet
   gathering) — see §4.
 - `rubber-duck`: used **in addition to** (not instead of) the Hardware Reviewer.
-  The Hardware Reviewer runs the physical-failure-mode checklist
+  The Hardware Reviewer applies the physical-failure-mode checklist
   (`.github/skills/hardware-review/SKILL.md`). `rubber-duck` is run separately to
   challenge *design premises and blind spots* ("did we even ask the right
   requirement?", "what assumption is this whole approach resting on?"). Both
@@ -280,37 +286,60 @@ first.
   `hardware-reviewer` vs `rubber-duck` so provenance is never lost and the two
   lenses are never silently merged into one.
 
-### 5.2 KiCad MCP tools (available only when a KiCad MCP server is connected in
-the operator's environment — this is an environment capability, not something
-this repository can guarantee for every user) — **verified connected and
-actively used, 2026-08-31** (see below; no longer purely hypothetical/
-conditional language)
+### 5.2 KiCad MCP tools
 
-| Tool | Used by | When | Purpose |
-|---|---|---|---|
-| `list_projects`, `get_project_structure`, `open_project`, `validate_project` | Circuit Engineer | Any time a KiCad project exists | Sanity-check project health |
-| `extract_schematic_netlist`, `extract_project_netlist`, `analyze_schematic_connections`, `find_component_connections` | Circuit Engineer (self-check), Hardware Reviewer (independent verification) | Before handoff to review; during review | Confirm actual schematic connections match the stated design intent / recommended application circuit — an objective, tool-verified cross-check instead of trusting the AI's own narrative |
-| `identify_circuit_patterns`, `analyze_project_circuit_patterns` | Hardware Reviewer | During review | Confirm recognizable circuit blocks (decoupling, supply topology) are actually present |
-| `analyze_bom`, `export_bom_csv` | Component Engineer, Circuit Engineer, Hardware Lead | Ongoing; before the "major BOM change" HITL gate | Keep `bom/component-selection.md` consistent with the actual KiCad BOM |
-| `run_drc_check`, `get_drc_history_tool` | Hardware Reviewer (or future PCB Engineer) | PCB stage | DRC errors become `validation/open-issues.md` entries; DRC history feeds §14 evaluation metrics |
-| `generate_pcb_thumbnail`, `generate_project_thumbnail` | Hardware Lead / Reviewer | Before "pre-fabrication" HITL gate | Visual artifact attached to `validation/design-review.md` |
+Server configuration, a profile's [GitHub `tools` grant](https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools),
+runtime availability and trustworthy results are separate. These are the
+only optional MCP grants. Check the connected implementation and operation
+before use; if absent, different or unverified, skip it. Never broaden access
+or change server settings as a fallback.
 
-**Verified 2026-08-31** — this repository's first real KiCad project
+| Profile | Grant | Scope and read-only basis (upstream `98c9ea41`, inspected 2026-12-14 JST) |
+|---|---|---|
+| Circuit Engineer | `kicad/extract_schematic_netlist` | [Handler](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/tools/netlist_tools.py#L19-L95) reads one schematic via an in-memory [parser](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/utils/netlist_parser.py#L36-L75); advisory only, not a native export. |
+| Mechanical Lead | `kicad/get_project_structure` | [Handler](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/tools/project_tools.py#L30-L55) uses [file discovery and JSON reads](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/utils/file_utils.py). Locate files only; read geometry from the actual board and owner evidence. |
+
+Neither handler launches KiCad, exports files or updates history. No
+wildcards, system-wide discovery, GUI launch, exports, thumbnails, history
+access, DRC or unverified operations are granted. In particular the upstream
+[DRC tool invokes the CLI and saves history](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/tools/drc_tools.py#L102-L110).
+Other profiles, including all reviewers, have no KiCad MCP grant.
+
+Read the frozen files directly if disconnected. For connectivity, follow
+[KiCad CLI verification](../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md).
+Compare expectations and any MCP output with the official CLI netlist or a
+report traceable to that export for the same hashed inputs. Compare each
+net's component references and pins, not just counts. Missing native evidence,
+different input hashes or unresolved discrepancies mean `BLOCKED`; neither MCP
+success nor ERC alone proves connectivity. MCP is not required.
+An authorized author may self-check on a copy using a
+verified `kicad-cli` (netlist, ERC, DRC, BOM as applicable); independent
+reports require a separate non-author runner assigned by Hardware Lead.
+Record exact errors and native results separately.
+
+**Synthetic observation, 2026-12-14 JST** (outside this repository and
+not through the role profiles): KiCad CLI 10.0.1 XML showed two parts and
+one `/SENSE` net joining TP1.1 and TP2.1. On the same input the MCP parser
+(`ctx: null`) reported success but four parts (extra `TP`, `Unknown`) and
+zero nets. Its [net builder does not trace wires to pins](https://github.com/lamaalrajih/kicad-mcp/blob/98c9ea41cb393393a8bafd157a93e84431e00afb/kicad_mcp/utils/netlist_parser.py#L359-L390).
+The structure query identified two files; project and schematic hashes
+were unchanged. Read-only behavior does not establish accuracy.
+
+#### Historical capability observations, not current grants
+
+**2026-08-31** — this repository's first real KiCad project
 (`hardware/schematic/bench-imu-01/`, `docs/architecture-evolution.md` §34)
-confirmed: KiCad 10.0.1 and `kicad-cli` are genuinely installed, and the
-`kicad-*` MCP tools above are genuinely callable — **but a real, significant
-MCP-server-side bug was found and precisely characterized**: of the 16
+confirmed KiCad 10.0.1 and `kicad-cli` were installed. Of the 16
 `kicad-*` tools, only 5 (`list_projects`, `get_project_structure`,
-`validate_project`, `get_drc_history_tool`, `open_project`) actually work in
-this environment. The other 11 — every tool whose schema declares a required
+`validate_project`, `get_drc_history_tool`, `open_project`) worked in
+that environment. The other 11 — every tool whose schema declared a required
 `ctx: Context` parameter (`extract_project_netlist`,
 `extract_schematic_netlist`, `analyze_schematic_connections`,
 `find_component_connections`, `identify_circuit_patterns`,
 `analyze_project_circuit_patterns`, `analyze_bom`, `export_bom_csv`,
 `generate_pcb_thumbnail`, `generate_project_thumbnail`, `run_drc_check`) —
-consistently fail. **This 5-working/11-failing split is a robust,
-independently-reproduced fact**, confirmed across three separate
-verification passes this session (the Hardware Lead, a delegated Hardware
+failed in three separate verification passes that session (the Hardware
+Lead, a delegated Hardware
 Reviewer fidelity-review pass, and an independent PR auditor pass — all
 three, working from different sessions/MCP clients, got the identical
 count). **The exact client-visible error text, however, is MCP-client-
@@ -337,29 +366,20 @@ and `generate_project_thumbnail` fails with yet another, unrelated error
 reproduced by the Hardware Lead a second time, on demand, after the PR
 auditor's own pass reported the "omitted `ctx`" behavior exclusively —
 confirming both observations are correct for their respective calling
-pattern, not contradictory. **Workaround**: use `kicad-cli` directly
-(`sch export netlist`, `sch export bom`, `sch erc`) for the equivalent
-verification — the same underlying KiCad engine these MCP tools wrap, so the
-verification is equally real, and does not depend on this client-specific
-nuance at all. Report this precisely:
-**"most kicad-* MCP tools are broken in this environment (a real,
-reproducible server bug, though its exact symptom is client-dependent), not
-that KiCad tooling itself is unavailable"** —
-these are different claims, and only the first is currently true.
+pattern, not contradictory. The native commands `sch export netlist`,
+`sch export bom` and `sch erc` worked independently of the MCP bridge.
+This does not imply that an MCP parser uses the native engine.
 
 **ERC — corrected 2026-08-31, was previously "not available"**: `kicad-cli
 sch erc` (the raw CLI, run directly, not via any `kicad-*` MCP tool wrapper —
-no such wrapper exists) **genuinely works** — verified this session by
+no such wrapper was exposed) **worked** — verified that session by
 running it against a real KiCad 10-native schematic and getting real,
 meaningful ERC output (specific violation types: `power_pin_not_driven`,
 `pin_not_connected`, `pin_to_pin`, `lib_symbol_mismatch`, etc., not a generic
 placeholder). Used for real self-verification of
 `hardware/schematic/bench-imu-01/` (0 errors, 1 benign warning after several
 real authoring bugs were found and fixed via this exact loop — see that
-project's `README.md`). **Precise, non-overclaiming statement**: ERC is a
-real, working capability via `kicad-cli`, exercised in this repository — but
-there is still no `kicad-*` MCP tool wrapper for it (the MCP tool surface
-itself has no ERC-equivalent). Both facts are simultaneously true.
+project's `README.md`). That run established CLI capability only.
 
 ### 5.3 Mechanical tooling (Phase 1)
 
@@ -384,8 +404,8 @@ Retain canonical parametric source and the always-readable dimensional table.
 If execution is unavailable, prepare source inputs and WIP planning evidence,
 record the precise missing operation and smallest supported handoff, and
 leave its artifact BLOCKED. Do not claim a render/export/fit-check/native
-animation exists unless actually produced and inspected. Read-only KiCad
-extraction (§5.2) still supplies the physical interface facts when available.
+animation exists unless actually produced and inspected. Establish physical
+interfaces from board sources and measurements, not an MCP listing (§5.2).
 See `docs/assembly-evidence.md` for the two-state evidence/release contract.
 
 **Addendum, 2026-09-02 (this session, re-checked at the user's own
@@ -506,6 +526,9 @@ DS-<CATEGORY>-<NNN>
   the order the evidence is first recorded.
 - Example: `DS-IMU-003` = the 3rd piece of IMU-related evidence recorded.
 
+Specialists maintain individual metadata records and submit source-linked
+proposals. Hardware Lead alone allocates IDs and publishes the shared log
+under [the serial publication contract](work-execution.md#one-publisher-for-shared-and-discipline-review-records).
 Every Evidence ID **must** be registered in `datasheets/evidence-log.md` with
 its full citation (which metadata record it points to, section/table/page,
 and the specific parameter/claim it supports). `validation/open-issues.md`,
@@ -592,8 +615,9 @@ part choice; Circuit Engineer vs. Hardware Reviewer on a finding's severity):
    business/schedule trade-off) — escalate to the human Chief Engineer with a
    short decision brief: both positions, evidence, trade-offs, Lead's
    recommendation (if any).
-4. Record the resolution in `validation/change-log.md` and/or
-   `validation/open-issues.md` with cross-references.
+4. Specialists return proposed changes with cross-references. Hardware Lead
+   records the resolution in `validation/change-log.md` and/or
+   `validation/open-issues.md` without changing the independent judgment.
 
 Full process detail: `docs/workflow.md` §"Conflict Resolution / Deadlock
 Escalation Protocol".
@@ -745,16 +769,19 @@ methodology and metrics.
 
 ```
 .github/copilot-instructions.md            Repo-wide Copilot operating rules
-.github/agents/*.agent.md                  Custom agent profiles (name+description frontmatter):
+.github/agents/*.agent.md                  Profiles with explicit tools and metadata.skills:
                                               4 Electronics MVP agents + 2 Mechanical agents (Phase 1)
                                               + 1 Firmware agent (Phase 2) + 1 Power agent (Phase 3)
                                               + 1 Manufacturing agent (Phase 4) + 1 Firmware Reviewer (Phase 5)
                                               + 1 PCB Engineer + 1 Systems Engineer + 2 Simulation agents = 14
-.github/skills/*/SKILL.md                  Agent skill profiles (name+description frontmatter):
+.github/skills/*/SKILL.md                  Project workflows (17):
+  engineering-reference-learning/SKILL.md
   requirements-engineering/SKILL.md
   component-selection/SKILL.md
   datasheet-analysis/SKILL.md
   schematic-design/SKILL.md
+  pcb-layout/SKILL.md
+  systems-integration/SKILL.md
   hardware-review/SKILL.md
   enclosure-design/SKILL.md                Mechanical Lead's procedure (Phase 1)
   mechanical-review/SKILL.md                Mechanical Reviewer's procedure (Phase 1)
@@ -767,12 +794,13 @@ methodology and metrics.
   mechanical-visualization/SKILL.md         Mechanical Lead's assembly-instructions/2D-drawing/
                                               WIP assembly evidence + Fusion Animation procedure;
                                               separately gated APPROVED documentation
+plugins/hardware-maker-toolkit/            Manifest and 13 portable tool/guide skills
 .github/instructions/*.instructions.md     Path-scoped rules (datasheets/, hardware+bom/, validation/,
                                               hardware/mechanical/+mechanical-interface.md — Phase 1,
                                               firmware/ — Phase 2; simulation/ — initial rigid-body lane)
 .github/prompts/*.prompt.md                Reusable slash-command-style prompts
 .github/workflows/hardware-gate.yml        CI gate: blocks unresolved CRITICAL/HIGH
-.github/workflows/agent-frontmatter-lint.yml  CI lint: agent/skill required frontmatter (Phase 1)
+.github/workflows/agent-frontmatter-lint.yml  CI metadata, permissions, references, catalogs and workflow tests
 .github/workflows/assembly-evidence-check.yml  Revision-linked evidence/status/provenance check,
                                               not geometry/safety certification
 .github/CODEOWNERS                         Required human review on safety-critical paths
@@ -809,6 +837,7 @@ firmware/                                  Driver-level bring-up firmware (Phase
   README.md                                Discipline overview + tooling-honesty statement
   <board>/                                 One subdirectory per board (e.g. bench-imu-01/)
     README.md, <board>-firmware-design.md, Makefile, linker/, src/
+    <board>-firmware-review.md             Independent findings published by Hardware Lead
 
 simulation/
   README.md                                Japanese run/view instructions
@@ -829,6 +858,8 @@ validation/
 docs/
   architecture.md                          This document
   workflow.md                              End-to-end workflow + gates
+  work-execution.md                        Bounded tasks, independent checks and publication
+  skills-catalog.md, skills-catalog.ja.md  Generated skill inventory and consumers
   assembly-evidence.md                     Assembly evidence contents, states and structural contract
   simulation.md                            Early WIP rigid-body scope, ownership and evidence contract
   templates/assembly-manifest.json         Incomplete template, not historical design evidence
@@ -838,7 +869,9 @@ docs/
   commands/make-circuit.md                 Standard kickoff prompt for a new design cycle
 
 tools/check_open_issues.py                 CI gate parser for open-issues.md
-tools/check_agent_frontmatter.py           CI lint for agent/skill frontmatter (Phase 1)
+tools/agent_workflow.py                    Local execution and writer reservation guard
+tools/check_agent_frontmatter.py           Profile, skill and plugin checks
+tools/generate_skills_catalog.py           Bilingual catalog generator and drift check
 tools/check_assembly_evidence.py            Diff-aware current-revision assembly evidence checker
 tools/tests/test_assembly_evidence.py       Synthetic positive/negative contract regression cases
 ```
@@ -906,8 +939,9 @@ must not be treated as self-sufficient justification on its own.
    (not a "hiding a CRITICAL" framing) — this is a human-reserved decision
    (§10), not an autonomous-session self-authorization.
 4. **Whenever an override is used** (by human authorization, case 3 only),
-   record in the same PR and in `validation/change-log.md` or a future
-   `docs/architecture-evolution.md` addendum: the reason, the authorizing
+   document it in the same PR and have Hardware Lead publish the supporting
+   evidence in `validation/change-log.md` under the serial contract or in
+   a future `docs/architecture-evolution.md` addendum: the reason, the authorizing
    human, exactly which check(s) were bypassed, that the bypass was scoped
    to this one PR (not a standing change to branch protection), and a
    same-day follow-up dispositioning the underlying finding. This mirrors
@@ -1036,7 +1070,8 @@ reason to skip checking.
   gap was noticed rather than silently skipped.
 - **Once verified**, record the verbatim quote (with translation, if
   applicable), the verification method, and a session/turn reference in the
-  artifact the decision affects (`requirements.md`, `change-log.md`, etc.)
+  artifact the decision affects (for a shared ledger, send the evidence to
+  Hardware Lead for reserved publication)
   — the citation format Rev 5's ECO-049 already established. Distinguish a
   *specific verdict* from a *decision criterion* the human gave instead
   (Rev 5's own MISS-034 note is the model: it recorded "choose whichever
@@ -1229,6 +1264,12 @@ and agent-to-skill mapping; its Japanese edition is generated from the same
 frontmatter. No personal production/upload workflows or new repositories
 are included.
 
+The [migration record](architecture-evolution.md#46-ver2-classified-electronics-skills-with-a-portable-plugin)
+identifies the four offline-publication support hashes refreshed in
+[#84](https://github.com/ktanino10/ai-hardware-engineering-team/pull/84).
+Their `642b453f` sizes and hashes remain in `prior_publication_support`;
+the eleven frozen exports and prior verdicts are unchanged.
+
 Skill metadata is a string map: `discipline` is `cross`, `electrical`,
 `enclosure`, `firmware` or `simulation`; `phase` is `requirements`,
 `selection`, `design`, `verification`, `review`, `fabrication-assembly` or
@@ -1239,18 +1280,28 @@ Agent bodies are limited to 200 lines. Detailed procedures are progressively
 loaded from the relevant skill's `references/`, not duplicated into profiles.
 
 Project workflows may load portable skills; portable skills must not depend
-on this project's roles, paths or Evidence IDs. ECAD–MCAD exchange supplements
+on this project's roles, paths or Evidence IDs.
+[ECAD–MCAD exchange](../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+is indexed at requirements intake. It owns the initial choice of planning
+direction as well as later STEP checks. Hardware Lead coordinates that
+choice; Mechanical Lead maintains `hardware/mechanical-interface.md` and
+PCB Engineer works within its constraints. Planning needs no CAD inputs and
+does not authorize Phase 4a or full layout. The later checks supplement
 `tools/check_mechanical_pcb_sync.py`; that narrow check remains authoritative
 only for its supported dimensions/hole pair, not full assembly clearance.
 Circuit SPICE work belongs to the circuit workflow, not rigid-body simulation.
 Board bring-up is a paper procedure/measurement-record workflow, distinct
 from driver firmware, and never permission to energize hardware.
 
-Only Hardware Lead has delegation tools. The four reviewer profiles have
-read/search/web access but no edit/execute/delegation tools: the supported
-frontmatter cannot guarantee path-scoped writes. They return independent
-findings to the authorized publisher, who records the verdict unchanged.
-This preserves independent review, not a new design or physical approval.
+Only Hardware Lead delegates. For independent execution the Lead reserves
+a separate competent non-author runner. The four reviewers have read/search/web
+only: no edits, execution or delegation, even when a linked procedure includes
+commands. They match identity, revision, input/output hashes, conditions
+and results, then independently judge or return `BLOCKED` for missing
+independence or evidence. Hardware Lead alone captures and publishes the
+unchanged findings and verdicts in the shared and discipline records
+([contract](work-execution.md)). Frontmatter cannot enforce path-scoped
+writes; neither a tool grant nor a delivered review authorizes physical work.
 
 ### 18.1 Usage and verification
 
@@ -1260,7 +1311,7 @@ automatic nested skill discovery. The App configuration schema does not
 provide `enabledPlugins`; no unsupported key, automatic setup, MCP
 configuration, hook or duplicate `.github/skills/` copy was added.
 
-Other electronics repositories can use the current CLI plugin contract:
+The following direct-install forms were tested separately with CLI 1.0.125:
 
 ```sh
 copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
@@ -1268,16 +1319,52 @@ copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-m
 copilot skill list --json
 ```
 
-The GitHub form requires a reachable revision containing the plugin.
-Local install/discovery was verified with Copilot CLI 1.0.125 in an isolated
-consumer checkout: 13 plugin skills, no bundled agents, MCP or hooks.
-That CLI warns direct installs will be deprecated in a future version;
-this is not a promise of permanent marketplace compatibility. The remote
-form is documented, not yet verified against a published ver2 revision.
-No tag, release, marketplace registration or MCP alternative was installed.
+- **2026-12-12, local path:** an isolated consumer checkout discovered 13
+  plugin skills, no bundled agents, MCP configuration or hooks. The GitHub
+  form was not tested before merge.
+- **2026-12-14 JST, GitHub subdirectory:** a separate check with isolated
+  `COPILOT_HOME` installed `hardware-maker-toolkit` v2.0.0 successfully.
+  The manifest and all 13 installed skills matched
+  [`main` at `8f00e758`](https://github.com/ktanino10/ai-hardware-engineering-team/tree/8f00e758c54a223118745a4083afccd80dea2428/plugins/hardware-maker-toolkit)
+  byte for byte. This does not verify later plugin edits or skill behavior.
+
+CLI 1.0.125 warned that direct installation is deprecated in favor of
+`plugin@marketplace`. No marketplace registration, tag, release or
+alternative MCP installation is claimed.
 
 `tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
-body lengths, mappings/orphans, portability, local links and permissions.
+agent body lengths, mappings/orphans and role-specific tool lists. This
+repository allows `name`, `description`, `metadata`, `compatibility` and
+`license` at the top of `SKILL.md`. The Agent Skills specification recognizes
+experimental `allowed-tools`; this project disallows skill-level tool
+pre-approval. A Japanese trigger needs a term of two or more consecutive
+kana/kanji containing kana, or a term of that length after `日本語:` or
+`日本語：`. This heuristic cannot judge wording or discoverability.
+
+The static reference check covers the agent profiles and UTF-8 text without
+NULs throughout `.github/skills/` and the entire plugin, including its root,
+scripts and assets regardless of extension. It checks local Markdown links
+(including titles and reference definitions) and literal backtick paths
+(`./`, `../`, `references/`, `scripts/`, `assets/`, repository paths and
+`.md` names). Links resolve from the containing file; project instructions
+can quote repository-root paths. Plugin links must stay in the plugin.
+Outside URLs, plugin text is also checked for project paths, role names,
+workflow IDs and record identifiers (REQ, ISS, MISS, ECO, DS, SIM-R).
+These are lexical checks, not a Markdown interpreter or dependency proof:
+they do not verify anchors, remote content, binaries, command arguments,
+globs, placeholder paths or dynamically constructed references.
+
+The separate [workflow instruction tests](../tools/tests/test_workflow_instructions.py)
+resolve each profile's `metadata.skills` through the same inventory, including
+all 17 project and 13 portable skills and nested UTF-8 text. They check
+explicit KiCad MCP call instructions against **each consumer's** grants,
+not a union of permissions. Reading a procedure grants no tools. The tests
+distinguish common English and Japanese call forms from descriptions and
+prohibitions. They also flag common English direct-write and ID-allocation
+instructions in non-publisher materials, prompts and scoped instructions.
+These are targeted wording regressions, not semantic analysis or runtime
+enforcement. The [execution contract](work-execution.md) still applies.
+
 `tools/generate_skills_catalog.py --check` detects catalog drift; regenerate
 without `--check` after metadata changes. Both run in the existing metadata
 CI job. Plugin files are part of the bounded-execution configuration snapshot.
@@ -1310,9 +1397,11 @@ specifications take precedence over community examples and repository stars.
 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | MIT | Secondary API/tool-surface comparison only; not installed |
 | [lamaalrajih/kicad-mcp](https://github.com/lamaalrajih/kicad-mcp) | MIT | Existing integration context, last push 2025-10-17; not a recommendation |
 
-The existing KiCad MCP project-structure query succeeded in this worktree;
+In the 2026-12-12 check the KiCad MCP project-structure query succeeded;
 netlist extraction failed with `Context is not available outside of a request`.
-Thus the connection is partially operational, not blanket verified.
+See [§5.2](#52-kicad-mcp-tools) for the separate 2026-12-14 synthetic
+comparison, source inspection and profile limits. Neither check validates
+the whole connection.
 Alternative repositories were assessed from public metadata/documentation,
 not installed or executed. Uncertain-license/small personal skill repositories
 were excluded from this register.
@@ -1337,7 +1426,7 @@ acceptance. Original CAD, circuit, firmware and findings were not changed.
 | MuJoCo analytic fixtures | MuJoCo **3.10.0** from the local package cache (the package host was unreachable; the repository simulator pins 3.12.0, so this is a different patch release). RK4 contact-free free fall over 1 s: error 3.8e−14 m (limit 1e−9 m). Torque-free asymmetric body spun near its unstable intermediate axis for 2 s: relative world-frame angular-momentum change 1.6e−9 (limit 1e−6). Euler timestep halving error ratio 2.000 (accepted 1.8–2.2). Limits were set before running. Same engine as the existing simulator, so this is an analytic model check, **not** independent-engine validation |
 | build123d / CadQuery | Not available: neither in local caches nor reachable from the package host. No execution of those CAD packages or their 3MF export is claimed |
 | Paper boundary evaluation | One combined bring-up/STEP-mismatch case, with skills and baseline: both 4/4 assertions. This does not demonstrate incremental skill benefit or full 13-skill behavioral coverage; human evaluation pending |
-| Remote plugin installation | Requires an authorized reachable ver2 revision; not executed or claimed from local installation |
+| Remote plugin installation | Not run on 2026-12-12. The separate post-merge GitHub result is recorded in [§18.1](#181-usage-and-verification). |
 
 The copied PCB source SHA-256 is
 `9e7f4e8e4474ae94ce4fee92a27cac9865064980bbf782fe76089893762c66e7`;
