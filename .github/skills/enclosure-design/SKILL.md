@@ -139,6 +139,7 @@ required in this repository. These procedures do not replace the gates above.
 - [parametric-cad-modeling](../../../plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md)
 - [freecad-automation](../../../plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md)
 - [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
+- [fusion-harness-lab](../../../plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md) — check cable paths, bends and access against the same installed revision. A geometric route is not a pin map or assembly approval.
 - [fdm-design-for-printing](../../../plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md)
 
 Run `python3 tools/check_mechanical_pcb_sync.py` separately when its

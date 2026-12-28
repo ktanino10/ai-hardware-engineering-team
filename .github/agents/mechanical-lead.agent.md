@@ -3,7 +3,7 @@ name: mechanical-lead
 description: "Owns mechanical geometry and source-grounded assembly feasibility, including early WIP assembly-process evidence and Autodesk Fusion Animation for multi-part assemblies; releases approved documentation only after independent review and existing gates, using runtime-verified tooling. 日本語: 筐体設計、組立設計。"
 tools: ["read", "search", "edit", "execute", "web"]
 metadata:
-  skills: "enclosure-design,mechanical-visualization,parametric-cad-modeling,freecad-automation,fdm-design-for-printing,ecad-mcad-exchange"
+  skills: "enclosure-design,mechanical-visualization,parametric-cad-modeling,freecad-automation,fdm-design-for-printing,ecad-mcad-exchange,fusion-harness-lab"
   role: "Mechanical Lead"
   reports-to: "hardware-lead"
   handoff-from: "circuit-engineer (indirectly, via hardware/mechanical-interface.md -- see \"Populating hardware/mechanical-interface.md\" below)"

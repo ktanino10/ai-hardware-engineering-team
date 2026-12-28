@@ -8,14 +8,19 @@ hardware design from requirements through independent review, with every
 non-trivial claim grounded in manufacturer datasheets and every major
 decision gated by explicit human approval.
 
-**ver2** separates 17 project workflows from the 13 reusable electronics,
+**ver2** separates 17 project workflows from the 15 reusable electronics,
 enclosure, firmware and simulation skills in
 [`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/).
-The [generated skills catalog](docs/skills-catalog.md) classifies all 30 skills
+The [generated skills catalog](docs/skills-catalog.md) classifies all 32 skills
 by discipline and phase and lists their consumers. The 14 role IDs are unchanged.
 In this repository, roles read the canonical plugin skill files directly:
 no manual installation or global configuration is required. Other electronics
 repositories can install the plugin; see [usage and limits](docs/architecture.md#18-ver2-skills-and-plugin).
+
+To compare a smaller board, use [kicad-compact-lab](plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)
+for placement and copper routing, then [fusion-harness-lab](plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md)
+for cable bends and clearances at that revision's connectors. Both include
+synthetic Python examples. Neither verifies physical continuity or authorizes power-on.
 
 This is not "have an AI write a plausible-looking circuit." It's a process:
 different agents own different responsibilities so mistakes get caught by a

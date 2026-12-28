@@ -83,13 +83,13 @@ WIP evidence and an early blocker verdict cannot bypass the shared gate.
 | **Component Engineer** | Candidate sourcing (≥3 when feasible), datasheet-grounded comparison, EOL/availability/ecosystem evaluation, recommendation | Final schematic topology |
 | **Circuit Engineer** | Schematic design from approved parts + datasheets, design rationale log | Marking own work reviewed/complete |
 | **Hardware Reviewer** | Independent, adversarial review; severity-classified findings | Fixing the design itself |
-| **Mechanical Lead** *(Phase 1)* | Enclosure/mechanical geometry, design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
+| **Mechanical Lead** *(Phase 1)* | Enclosure/mechanical geometry (including 3D harness paths), design rationale and WIP assembly-process/installed/per-stage evidence from sourced interfaces; requested Fusion native/video package | Marking own work reviewed/complete; editing Electronics artifacts; silently redesigning within visualization |
 | **Mechanical Reviewer** *(Phase 1)* | Independent geometry/evidence acceptance, distinguishing early WIP blocker review from final acceptance; severity-classified findings (shared `validation/open-issues.md`) | Fixing the design itself; treating animation or structural CI as safety certification |
 | **Firmware Engineer** *(Phase 2)* | Driver-level bring-up firmware from the stable actual pin/interface contract (workflow Phase 11): peripheral initialization, register-level configuration, design rationale log (`firmware/<board>/`) | Control loops/sensor fusion/unit conversion (Control Engineer's future territory, §14 — not yet triggered); editing Electronics artifacts; self-declaring independent acceptance or permission to flash. Mandatory self-check is followed by Firmware Reviewer assessment (`docs/architecture-evolution.md` §36); bounded task completion is separate. |
 | **Power Engineer** *(Phase 3)* | System power-tree/rail-topology proposal (`hardware/power-architecture.md`), multi-rail `hardware/power-budget.md` bookkeeping, once engaged (a Hardware Lead judgment call per project/revision, `.github/agents/power-engineer.agent.md`) | Implementing the actual regulator/converter circuit (Circuit Engineer); selecting the specific part (Component Engineer); self-approving a rail/source architecture decision (always HITL, §10) |
 | **Manufacturing Engineer** *(Phase 4)* | Manufacturing PROCESS parameters (infill %/pattern, wall/perimeter count, print orientation vs. load direction, material) for safety-critical/structural mechanical parts, once engaged (a Mechanical Lead / Hardware Lead judgment call per part, `.github/agents/manufacturing-engineer.agent.md`) | The part's CAD geometry itself (Mechanical Lead); declaring its own process specification independently reviewed (Mechanical Reviewer performs that independent cross-check, `.github/skills/mechanical-review/SKILL.md` item 11); certifying FDM plastic as adequate for a hazardous-energy containment purpose without real physical testing |
 | **Firmware Reviewer** *(Phase 5)* | Independent, adversarial review of Firmware Engineer's driver-level bring-up code: register/peripheral correctness, pin/interface fidelity against the actual schematic, safety-critical logic correctness where present, premise review; severity-classified findings (own firmware-scoped record, `firmware/<board>/<board>-firmware-review.md` — deliberately does not share `validation/open-issues.md` with Hardware/Mechanical Reviewer, §14, `.github/agents/firmware-reviewer.agent.md`) | Fixing the firmware itself; control-loop/sensor-fusion design (Control Engineer's future territory, §14 — not yet triggered); editing hardware/mechanical artifacts; claiming any real hardware-in-the-loop test or flashing |
-| **PCB Engineer** *(Phase 6)* | Bounded WIP physical-interface preparation before Design Complete; then full schematic-to-PCB layout, routing, DRC closure and fabrication-package inputs from the approved schematic (`.github/agents/pcb-engineer.agent.md`) | General routing/release under the WIP exception; re-litigating component selection or schematic topology; self-declaring review/fabrication readiness (independent Hardware Reviewer and named human gates still apply); enclosure design; firmware |
+| **PCB Engineer** *(Phase 6)* | Bounded WIP physical-interface preparation before Design Complete; then full schematic-to-PCB layout (including compaction), routing, DRC closure and fabrication-package inputs from the approved schematic (`.github/agents/pcb-engineer.agent.md`) | General routing/release under the WIP exception; re-litigating component selection or schematic topology; self-declaring review/fabrication readiness (independent Hardware Reviewer and named human gates still apply); enclosure design; firmware |
 | **Systems Engineer** *(Phase 7)* | Cross-discipline interface/trade-off judgment and drift methodology, routed through Hardware Lead | Populating Mechanical Lead's interface/CAD file; process orchestration; self-approving architecture/safety |
 | **Simulation Engineer** *(initial rigid-body scope)* | Frozen intake, rigid-body model/code, simulation-only feedback, numerical witnesses, trajectories/plots/video (`simulation/`) | Physical CAD/PCB/BOM, deployable firmware, FEA/SPICE, self-review, hardware or Fusion approval |
 | **Simulation Reviewer** *(initial rigid-body scope)* | Independent model/code and actual-result assessment, simulation-local findings and fidelity gaps (`simulation/reviews/`) | Fixing its own reviewed model; shared hardware backlog changes; physical qualification or approval |
@@ -1222,7 +1222,7 @@ can return a stale, confident 200 for a rule no longer in force).
 ## 18. ver2 skills and plugin
 
 ver2 retains the 14 roles in §3 and all engineering gates. It separates
-17 project-specific `workflow` skills in `.github/skills/` from 13 portable
+17 project-specific `workflow` skills in `.github/skills/` from 15 portable
 `tool`/`guide` skills in `plugins/hardware-maker-toolkit/skills/`.
 The [generated catalog](skills-catalog.md) is the discipline×phase inventory
 and agent-to-skill mapping; its Japanese edition is generated from the same
@@ -1245,6 +1245,15 @@ only for its supported dimensions/hole pair, not full assembly clearance.
 Circuit SPICE work belongs to the circuit workflow, not rigid-body simulation.
 Board bring-up is a paper procedure/measurement-record workflow, distinct
 from driver firmware, and never permission to energize hardware.
+
+`kicad-compact-lab` compares placement and routing alternatives; pass the
+selected revision's connector poses, mounting constraints and keepouts to
+`fusion-harness-lab` for 3D cable routing. Recheck both sides after a change.
+These models do not replace [KiCad checks](../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md),
+[independent layout review](../plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md)
+or [circuit simulation](../plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md).
+Plan unpowered continuity measurements separately in the
+[bring-up procedure](../plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md).
 
 Only Hardware Lead has delegation tools. The four reviewer profiles have
 read/search/web access but no edit/execute/delegation tools: the supported
@@ -1269,8 +1278,8 @@ copilot skill list --json
 ```
 
 The GitHub form requires a reachable revision containing the plugin.
-Local install/discovery was verified with Copilot CLI 1.0.125 in an isolated
-consumer checkout: 13 plugin skills, no bundled agents, MCP or hooks.
+The original 13-skill plugin was tested with Copilot CLI 1.0.125 in an isolated
+consumer checkout, before the two labs were added. No agents, MCP or hooks are bundled.
 That CLI warns direct installs will be deprecated in a future version;
 this is not a promise of permanent marketplace compatibility. The remote
 form is documented, not yet verified against a published ver2 revision.
@@ -1285,7 +1294,12 @@ Software/metadata checks do not certify hardware, CAD assembly or safety.
 
 ### 18.2 Reference register
 
-Confirmed 2026-12-12. Licenses below identify the referenced source or
+The two labs adapt the maintainer's own procedures and Python helpers. Only
+synthetic examples are included. The [Fusion handoff](../plugins/hardware-maker-toolkit/skills/fusion-harness-lab/references/fusion.md)
+links to Autodesk Help for storyboards and local video export (checked
+2026-12-29); no Autodesk content or third-party software is bundled.
+
+The original register was confirmed 2026-12-12. Licenses below identify the referenced source or
 documentation; they do not relicense this repository. No upstream code,
 datasheets or documentation were copied into the new skills. Primary
 specifications take precedence over community examples and repository stars.

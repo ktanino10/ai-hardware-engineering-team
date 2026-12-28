@@ -1,8 +1,11 @@
 """Classification, portable boundaries and deterministic generated catalogs."""
 import contextlib
+import hashlib
 import io
 import json
 import pathlib
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -144,6 +147,67 @@ metadata:
     def test_manifest_rejects_mcp_and_unknown_components(self):
         self.file("plugins/hardware-maker-toolkit/mcp.json", "{}")
         self.assertIn("unexpected plugin component", "\n".join(lint.check_plugin()))
+
+
+class PortableLabExamples(unittest.TestCase):
+    """Exercise the published synthetic examples without site packages or CAD."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.work = pathlib.Path(temp.name)
+
+    def run_script(self, script, *args, expected=0):
+        result = subprocess.run(
+            [sys.executable, "-B", "-S", script, *args], cwd=self.work,
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+    def test_compaction_preserves_connector_and_requires_permission_to_move_it(self):
+        skill = lint.PLUGIN_DIR / "skills/kicad-compact-lab"
+        guide = (skill / "references/engine.md").read_text(encoding="utf-8")
+        source = self.work / "model.json"
+        source.write_text(guide.split("```json\n", 1)[1].split("```", 1)[0], encoding="utf-8")
+        model = json.loads(source.read_bytes())
+        script = skill / "scripts/compact.py"
+        self.run_script(script, source, "--out", "trial.json")
+        result = json.loads((self.work / "trial.json").read_bytes())
+        self.assertEqual(result["input_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+        best = result["runs"][result["best_index"]]
+        self.assertLess(best["area_mm2"], result["baseline_area_mm2"])
+        self.assertEqual(best["positions"]["Port"], model["outlines"][0]["interfaces"]["Port"])
+        self.assertEqual(best["status"], "routed_model")
+        self.assertEqual(result["overall"], "not_assessed")
+
+        model["outlines"][1]["interfaces"]["Port"][0] += model["grid"]
+        source.write_text(json.dumps(model), encoding="utf-8")
+        self.run_script(script, source, "--out", "moved.json", expected=2)
+        self.assertFalse((self.work / "moved.json").exists())
+
+    def test_harness_detours_around_rotor_without_claiming_connectivity(self):
+        skill = lint.PLUGIN_DIR / "skills/fusion-harness-lab"
+        source = skill / "references/example.json"
+        model = json.loads(source.read_bytes())
+        script = skill / "scripts/corridor.py"
+        self.run_script(script, source, "route.json")
+        result = json.loads((self.work / "route.json").read_bytes())
+        self.assertEqual(result["input_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+        self.assertEqual(result["status"], "candidate")
+        route, = result["routes"]
+        cable, = model["cables"]
+        points = route["vertices"]
+        self.assertEqual((points[0], points[-1]), (cable["a"]["p"], cable["b"]["p"]))
+        rotor = next(k for k in model["keepouts"] if k["kind"] == "rotor")
+        self.assertGreater(max(p[2] for p in points), rotor["box"][1][2])
+        self.assertEqual(route["electrical"], "unverified")
+
+        rotor["box"] = model["bounds"]
+        (self.work / "blocked.json").write_text(json.dumps(model), encoding="utf-8")
+        self.run_script(script, "blocked.json", "failed.json", expected=2)
+        failed = json.loads((self.work / "failed.json").read_bytes())
+        self.assertEqual(failed["status"], "unresolved")
+        self.assertEqual(failed["routes"], [])
 
 
 if __name__ == "__main__":

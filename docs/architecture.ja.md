@@ -40,13 +40,13 @@ APPROVED 組立資料はゲートと該当リビジョンの独立受け入れ�
 | Component Engineer | 実行可能なら3候補以上の一次資料比較、EOL・供給・開発環境評価、推奨 | 回路構成の最終決定 |
 | Circuit Engineer | 承認済み部品と資料に基づく回路・設計理由 | 自分の設計の独立承認 |
 | Hardware Reviewer | 回路・PCB の独立した反証的レビューと重大度判定 | 自分で設計を修正すること |
-| Mechanical Lead | 機械形状、筐体、WIP 組立・搭載・各工程の証拠、Fusion 成果物 | 電子回路の編集、可視化中の無断再設計、自己承認 |
+| Mechanical Lead | 機械形状、筐体、線束の取り回し、WIP 組立・搭載・各工程の証拠、Fusion 成果物 | 電子回路の編集、可視化中の無断再設計、自己承認 |
 | Mechanical Reviewer | 形状、組立証拠、製造条件の独立評価。WIP 阻害評価と最終受け入れを区別 | 形状修正、動画・CI による安全認証 |
 | Firmware Engineer | 安定した実ピン・インターフェースに沿ったドライバー初期化と設計理由 | 実機向け制御・センサー融合、回路変更、自己承認、flash 許可 |
 | Power Engineer | 起用時のシステム電源構成提案、複数レール予算 | 変換回路の詳細実装、特定部品選定、電源構成の自己承認 |
 | Manufacturing Engineer | 構造部品の材料、充填、壁数、荷重に対する造形方向など製造条件 | CAD 形状、自己レビュー、物理試験なしの危険エネルギー封じ込め認定 |
 | Firmware Reviewer | レジスター・周辺機器、実ピン対応、安全ロジック、前提の独立レビュー | 実装修正、制御設計、実機試験・flash の虚偽主張 |
-| PCB Engineer | Design Complete 前の限定 WIP 物理準備、承認済み回路からの配置配線・DRC | WIP を使った全配線・製造解禁、部品・回路方針の再決定、自己承認 |
+| PCB Engineer | Design Complete 前の限定 WIP 物理準備、承認済み回路からの配置配線・小型化検討・DRC | WIP を使った全配線・製造解禁、部品・回路方針の再決定、自己承認 |
 | Systems Engineer | 分野間インターフェースの判断、トレードオフ、ずれの監査方法 | 機械ファイルの実記入、調整業務の乗っ取り、構成・安全の自己承認 |
 | Simulation Engineer | 固定入力、剛体モデル、シミュレーション内制御、実際の数値・図・動画 | 実機 CAD/PCB/BOM、実機制御、FEA/SPICE、自己レビュー |
 | Simulation Reviewer | モデル・コード・実結果の独立評価、simulation 内指摘 | モデル修正、共有ハードウェア台帳変更、実機認定 |
@@ -314,7 +314,7 @@ plan の調査中と承認待ちは metadata 上で似て見えます。
 ## 18. ver2 のスキルとプラグイン
 
 14役と既存の工学ゲートを維持し、固有 `workflow` 17件を `.github/skills/`、
-電子工作向けの汎用 `tool`/`guide` 13件を
+電子工作向けの汎用 `tool`/`guide` 15件を
 `plugins/hardware-maker-toolkit/skills/` に分離しました。
 [生成スキル一覧](skills-catalog.ja.md)が分野×工程と役割の対応表です。
 個人制作・投稿スキル、新リポジトリの作成は対象外です。
@@ -332,6 +332,13 @@ Evidence ID に依存しません。ECAD–MCAD は既存の
 回路SPICEは回路担当、剛体シミュレーションは従来の担当範囲です。
 基板立ち上げは通電前の手順・測定記録で、ドライバーファームウェアとは別です。
 実機通電や書き込みの承認を与えるものではありません。
+
+`kicad-compact-lab` で配置配線を比較し、採用した版の端子位置・向き、取付条件、禁止域を
+`fusion-harness-lab` に渡して立体配線を検討します。変更後は双方を再確認します。
+これらのモデルは [KiCad の検査](../plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md)、
+[基板の独立レビュー](../plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md)、
+[回路シミュレーション](../plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md)を代替しません。
+無通電での実機の導通検査は[立ち上げ手順書](../plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md)で別途計画します。
 
 委任ツールは Hardware Lead のみです。4レビュアーは read/search/web のみで、
 編集・実行・委任を許可しません。frontmatter ではパス別の書き込み制限が
@@ -353,7 +360,7 @@ copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-m
 copilot skill list --json
 ```
 
-Copilot CLI 1.0.125 でローカル導入と独立した利用先から13件の検出を確認しました。
+Copilot CLI 1.0.125 でのローカル導入・検出の記録は、上記2件を追加する前の13件が対象です。
 プラグインにエージェント、MCP、フックは含みません。このCLIは直接導入の将来の
 廃止を警告します。GitHub形式は新構成を含む到達可能なリビジョンが必要で、
 公開済みver2に対する検証は未実施です。タグ・リリース・マーケットプレイスの
@@ -367,6 +374,11 @@ Copilot CLI 1.0.125 でローカル導入と独立した利用先から13件の�
 これらはソフトウェア検査であり、CAD・組立・安全の承認ではありません。
 
 ### 18.2 参考文献とMCP
+
+追加の2件はメンテナー作成の手順と Python コードを汎用化したもので、入力例は架空です。
+[Fusion の手順](../plugins/hardware-maker-toolkit/skills/fusion-harness-lab/references/fusion.md)では
+ストーリーボードと動画出力について Autodesk 公式ヘルプを参照しています（2026-12-29確認）。
+第三者のソフトウェアや資料は同梱していません。
 
 URL、ライセンス、2026-12-12の確認日、実際の用途を
 [共通参照記録](architecture.md#182-reference-register)に集約しました。

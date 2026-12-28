@@ -1,0 +1,12 @@
+{
+  "unit": "mm", "grid": 2, "bounds": [[0,0,0],[84,44,48]],
+  "keepouts": [
+    {"id": "wheel-sweep", "kind": "rotor", "box": [[33,0,0],[47,44,19]]},
+    {"id": "driver", "kind": "tool", "box": [[56,24,0],[62,30,35]]}
+  ],
+  "cables": [{
+    "id": "encoder", "od": 3, "gap": 1, "bend": 5, "straight": 4,
+    "a": {"p": [8,16,12], "out": [1,0,0], "count": 6},
+    "b": {"p": [76,16,12], "out": [-1,0,0], "count": 6}
+  }]
+}

@@ -43,6 +43,7 @@ Do not authorize fabrication, first power-on or flashing from this skill.
 Read the needed canonical file directly; no manual plugin install is
 required in this repository. These procedures do not replace the gates above.
 
+- [kicad-compact-lab](../../../plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md) — compare smaller layouts. Routing still requires Design Complete and [scoped KiCad authorization](../../instructions/kicad-automation.instructions.md); hand changed interfaces back for mechanical checks.
 - [pcb-routing-guidelines](../../../plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md)
 - [pcb-fabrication-output](../../../plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md)
 - [ecad-mcad-exchange](../../../plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md)
