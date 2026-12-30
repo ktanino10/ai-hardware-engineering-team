@@ -41,6 +41,9 @@ Q9の6層HDIは別の工法仮説で、同梱の簡易探索による自動配�
   ダッシュボードの UI は EN/JA 切り替えに対応します。設計記録の本文は自動翻訳しません。
   [現在のRev5 v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)は
   外側からの段階表示と実収録Blender動画6本を同梱します。WIP / NOT ASSEMBLY READYです。
+- **部品配置で学ぶ**: [アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)。
+  焼きなまし法と量子アニーリングの動画2本、動かせる例題と練習問題があります。
+  2部品の架空の教材で、Picoの比較事例とは別です。
 
 ## エージェント（14役）
 

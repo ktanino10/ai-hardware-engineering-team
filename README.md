@@ -42,6 +42,9 @@ leaves an evidence trail a human can audit later.
   The dashboard has EN/JA interface text; source records remain unchanged.
   [Current Rev5 v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)
   adds outside-first views and six recorded Blender clips; WIP / NOT ASSEMBLY READY.
+- **Try a placement puzzle**: [Simulated and quantum annealing](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
+  pairs two Japanese video lessons with a four-state example and exercises.
+  The fictional two-part model is separate from the Pico case study.
 - **Read first**: [`AGENTS.md`](AGENTS.md) — concise navigation, existing
   commands and the source of truth for each kind of work.
 - **For this run**: [`docs/work-execution.md`](docs/work-execution.md) —

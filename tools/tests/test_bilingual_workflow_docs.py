@@ -39,6 +39,8 @@ class Page(html.parser.HTMLParser):
         self.lang = None
         self.links = []
         self.local_assets = []
+        self.videos = []
+        self.tracks = []
         self.has_main = False
         self.feed(text)
 
@@ -52,6 +54,10 @@ class Page(html.parser.HTMLParser):
             self.links.append(attrs.get("href", ""))
         if tag == "link":
             self.local_assets.append(attrs.get("href", ""))
+        if tag == "video":
+            self.videos.append(attrs)
+        if tag == "track":
+            self.tracks.append(attrs)
 
 
 class BilingualWorkflowDocsTests(unittest.TestCase):
@@ -124,6 +130,7 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
                 self.assertTrue(page.has_main)
                 self.assertIn(other, page.links)
                 self.assertIn(f"dashboard/index.html?lang={lang}", page.links)
+                self.assertIn("annealing/index.html", page.links)
                 for target in page.links + page.local_assets:
                     url = urllib.parse.urlsplit(target)
                     if url.scheme or url.netloc:
@@ -131,6 +138,24 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
                     path = (pages_root / url.path).resolve()
                     self.assertTrue(path.is_relative_to(pages_root), target)
                     self.assertTrue(path.is_file(), target)
+
+    def test_japanese_annealing_lessons_have_local_media_and_both_return_links(self):
+        path = ROOT / "visualization/annealing/index.html"
+        lesson = Page(path.read_text(encoding="utf-8"))
+        self.assertEqual(lesson.lang, "ja")
+        self.assertIn("../index.html", lesson.links)
+        self.assertIn("../index.ja.html", lesson.links)
+        self.assertEqual(len(lesson.videos), 2)
+        self.assertEqual(len(lesson.tracks), 2)
+        for name, video, track in zip(("classical", "quantum"), lesson.videos, lesson.tracks):
+            with self.subTest(lesson=name):
+                self.assertTrue({"controls", "muted", "playsinline"} <= video.keys())
+                self.assertNotIn("autoplay", video)
+                self.assertEqual((track["kind"], track["srclang"]), ("captions", "ja"))
+                for asset, suffix in ((video["src"], ".mp4"), (video["poster"], ".png"),
+                                      (track["src"], ".vtt")):
+                    self.assertEqual(asset, name + suffix)
+                    self.assertTrue((path.parent / asset).is_file(), asset)
 
     def test_firmware_direction_command_keeps_preconditions_in_table_cell(self):
         text = (ROOT / "docs/bench-imu-01-firmware.ja.md").read_text(encoding="utf-8")

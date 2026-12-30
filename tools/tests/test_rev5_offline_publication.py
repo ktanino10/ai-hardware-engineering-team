@@ -92,15 +92,23 @@ class OfflinePublicationTests(unittest.TestCase):
         self.assertFalse((ROOT / "simulation/imu_estimation/campaign.py").exists())
         self.assertFalse((ROOT / "simulation/imu_estimation/generate.py").exists())
 
-    def test_ver2_refresh_preserves_published_support_hashes(self):
+    def test_refresh_preserves_published_support_hashes(self):
         # PR #82 published these exact support bytes; later refreshes keep them on record.
         published = {
             "AGENTS.ja.md": (4210, "029c06131e707883ab7ed48fe8bcec497932269cb0f588a04586a67133c62fcf"),
             "AGENTS.md": (3761, "9e10d828adb2a61c0ad42d40af050c0960b0341bce373a13133079bd1775a60f"),
             "docs/language-coverage.json": (
                 5974, "65b9673b13d71cbdbf5cc729b7e65193f16c6074595a2475b72bb0d9a468bdda"),
+            "docs/pages.ja.md": (
+                14509, "50627b8d8746e0cc7c9c8478a55411933bc4f193ea4d5f5f53eb65e0b3804e42"),
+            "docs/pages.md": (
+                7377, "3b665af61613543a78be18f61f4865b2bfcefc6b1c81a6b866880eead50daa1c"),
             "tools/tests/test_rev5_offline_publication.py": (
                 14271, "345fbd3c4da009104d262e770d2b2ac52574c2aeaebd0fb8feed037cbd3c506b"),
+            "visualization/index.html": (
+                4176, "2d98dfad1de48e7df26072923083ad5f1925121f811990df901141abf74663f4"),
+            "visualization/index.ja.html": (
+                4627, "2000b5ee8db17d77b33323001fbf84a8fc7e51465d1ca7d053e553c0483db8a5"),
         }
         refreshed = {row["path"]: row["prior_publication_support"]
                      for row in self.manifest["files"] if "prior_publication_support" in row}
