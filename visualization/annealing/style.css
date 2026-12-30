@@ -1,0 +1,131 @@
+:root {
+  --panel: #0d1f3c;
+  --line: #4d739d;
+  --text: #dce8f7;
+  --terminals: #71d9ff;
+  --parts: #ffcc7a;
+}
+
+body {
+  margin: 0;
+  background: #0a1628;
+  color: var(--text);
+  font: 1rem/1.7 "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+header, main {
+  width: min(68rem, 100% - 2rem);
+  margin: auto;
+}
+
+header, nav, #moves:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+}
+
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+  font-size: .875rem;
+}
+
+header span { font-weight: 700; }
+a { color: var(--terminals); text-underline-offset: .25em; }
+main { padding-bottom: 3rem; }
+
+h1, h2, h3, .question {
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+h1 { margin: 0; font-size: 1.125rem; color: var(--terminals); }
+h2 { font-size: 1.375rem; margin: 0 0 1rem; }
+h3 { font-size: 1.125rem; margin-top: 1.5rem; }
+h2 span { display: block; margin-bottom: .25rem; font-size: .9375rem; color: var(--terminals); }
+#classical h2 span { color: var(--parts); }
+section { scroll-margin-top: 1rem; }
+
+.intro, .columns {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.intro { padding: 2rem 0; }
+.question {
+  font-size: clamp(1.5rem, 4.2vw, 2.75rem);
+  font-weight: 800;
+  margin: .75rem 0;
+  letter-spacing: -.035em;
+}
+
+figure, .distinction {
+  margin: 0;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 10px;
+}
+
+figure { text-align: center; }
+svg { display: block; width: min(100%, 22rem); margin: auto; }
+svg text { text-anchor: middle; fill: var(--text); font-size: 14px; }
+svg g text { fill: var(--panel); font-size: 18px; font-weight: 700; }
+.grid, .slots { fill: none; stroke: var(--line); }
+#terminals, #pair { fill: none; }
+.slots { stroke-dasharray: 3 3; stroke-width: 2; }
+.fixed { fill: var(--terminals); }
+#part-a, #part-b { fill: var(--parts); }
+#terminals { stroke: var(--terminals); stroke-width: 3; }
+.double { stroke: var(--parts); stroke-width: 8; }
+.gap { stroke: var(--panel); stroke-width: 2; }
+
+output, .formula, table { font-variant-numeric: tabular-nums; }
+output, .formula {
+  display: block;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: var(--parts);
+  font-weight: 600;
+}
+
+#moves { justify-content: center; margin: .75rem 0; }
+button, summary { cursor: pointer; }
+button {
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--terminals);
+  border-radius: 6px;
+  background: transparent;
+}
+button:hover { color: var(--panel); background: var(--terminals); }
+:focus-visible { outline: 3px solid var(--parts); outline-offset: 4px; }
+figcaption, .note { font-size: .875rem; color: var(--text); }
+
+details { border-top: 1px solid var(--line); }
+summary { padding: .75rem 0; color: var(--terminals); font-weight: 600; }
+details p:first-child { margin-top: 0; }
+.calculation { border-bottom: 1px solid var(--line); }
+.lessons { align-items: start; margin: 2rem 0 1rem; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--panel); margin-bottom: .75rem; }
+.audio { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .875rem; }
+table { width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 1rem; }
+th, td { padding: .5rem .25rem; border-bottom: 1px solid var(--line); }
+th:first-child, caption { text-align: left; }
+thead, tfoot { background: var(--panel); }
+tfoot { color: var(--parts); font-weight: 700; }
+main > section { margin: 2.5rem 0 0; }
+#references { border-top: 1px solid var(--line); padding-top: 2rem; font-size: .9375rem; }
+#references ul { padding-left: 1.25rem; }
+#references li + li { margin-top: .5rem; }
+
+@media (min-width: 48rem) {
+  header, main { width: min(68rem, 100% - 4rem); }
+  .intro, .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .intro { padding: 3rem 0 2rem; }
+  .lessons { gap: 2.5rem; }
+}

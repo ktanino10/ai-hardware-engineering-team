@@ -19,6 +19,17 @@ Ctrl+C で終了します。ビルドは不要です。組立ビューアーの 
 `file://` より HTTP を使ってください。Three.js は既存 CDN、dashboard は公開 GitHub にアクセスするため、
 完全オフライン動作を保証しません。
 
+## 焼きなまし法と量子アニーリング
+
+[アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)は、
+架空の部品2個を使う日本語講座です。AとBを1個ずつ動かし、計算欄を開くと全4通りの点数を確認できます。
+古典編は提案された一手の受理率、量子編は理想的な閉鎖系の最終読み出し確率です。
+処理速度の比較や実機測定、Picoの比較事例の結果ではありません。
+
+ローカルでは上記サーバーの `/annealing/` で、動画2本と日本語字幕を確認できます。
+どちらも再生ボタンで開始し、初期設定はミュート・音量0です。音を聞くにはプレーヤーで
+ミュートを解除し、音量を調整してください。
+
 ## 現在の Rev5 WIP 参照図
 
 [全体モデル v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)は、

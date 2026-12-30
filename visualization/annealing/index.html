@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>アニーリング入門｜焼きなまし法と量子アニーリング</title>
+  <meta name="description" content="部品2個の配置を動かして、焼きなまし法と量子アニーリングの違いを学ぶ日本語講座。半導体製造の熱処理との違いも解説します。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="lesson.js" defer></script>
+</head>
+<body>
+  <header>
+    <span lang="en">AI Hardware Engineering Team</span>
+    <nav aria-label="紹介ページに戻る">
+      <a href="../index.ja.html">日本語の目次</a>
+      <a href="../index.html" lang="en">English index</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>アニーリング入門</h1>
+        <p class="question">線を短くしたいのに、<br>なぜ一度長くする？</p>
+        <p>上の部品 A と下の部品 B を、左（0）か右（1）に置きます。右端の端子 P と Q は固定です。線が短いほど、点数が小さくなります。</p>
+        <p>まず A だけ、次に B も右へ。何点から何点に変わるでしょうか。</p>
+        <nav aria-label="講座と練習問題">
+          <a href="#classical">古典編</a>
+          <a href="#quantum">量子編</a>
+          <a href="#practice">練習問題</a>
+          <a href="#references">出典</a>
+        </nav>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 208" role="img" aria-labelledby="board-title">
+          <title id="board-title">A と B は左。P と Q は右端に固定。</title>
+          <text x="40" y="19">左 0</text>
+          <text x="160" y="19">右 1</text>
+          <text x="280" y="19">固定</text>
+          <path class="grid" d="M40 56H280M40 116H280M40 176H280M40 56V176M100 56V176M160 56V176M220 56V176M280 56V176"/>
+          <g class="slots">
+            <circle cx="40" cy="56" r="16"/><circle cx="40" cy="176" r="16"/>
+            <circle cx="160" cy="56" r="16"/><circle cx="160" cy="176" r="16"/>
+          </g>
+          <path id="terminals" d="M40 56H280M40 176H280"/>
+          <defs><path id="pair" d="M40 56V116H40V176"/></defs>
+          <use href="#pair" class="double"/>
+          <use href="#pair" class="gap"/>
+          <g class="fixed">
+            <rect x="264" y="40" width="32" height="32" rx="3"/>
+            <rect x="264" y="160" width="32" height="32" rx="3"/>
+            <text x="280" y="62">P</text><text x="280" y="182">Q</text>
+          </g>
+          <g id="part-a" transform="translate(40 56)"><circle r="19"/><text y="6">A</text></g>
+          <g id="part-b" transform="translate(40 176)"><circle r="19"/><text y="6">B</text></g>
+        </svg>
+        <output id="score" aria-live="polite">配置 00：4 + 4 + 2×2 = 12 点</output>
+        <div id="moves" hidden>
+          <button id="move-a" type="button">A を右へ</button>
+          <button id="move-b" type="button">B を右へ</button>
+        </div>
+        <figcaption>縦横 1 マスが 1 点。A–P と B–Q は各 1 本、A–B は 2 本分を数えます。実配線図ではありません。</figcaption>
+      </figure>
+    </div>
+
+    <details class="calculation">
+      <summary>4 通りの点数と計算式</summary>
+      <div class="columns">
+        <div>
+          <p>配置は A、B の順に <var>x</var>、<var>y</var> で表します。A = (1 + 2x, 1)、B = (1 + 2y, 3)、P = (5, 1)、Q = (5, 3) です。</p>
+          <p>距離 <var>d</var> は横と縦の座標差の絶対値を足したものです。A と B の縦の差は常に 2、横の差は 2|x − y|。両方とも 0 か 1 なので、|x − y| = x + y − 2xy です。</p>
+          <p class="formula">E = d(A,P) + d(B,Q) + 2d(A,B)<br>　= 12 + 2x + 2y − 8xy</p>
+        </div>
+        <table>
+          <caption>点数が小さいほど短い配置です。</caption>
+          <thead>
+            <tr><th scope="col">配置</th><th scope="col">00</th><th scope="col">01</th><th scope="col">10</th><th scope="col">11</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">A–P</th><td>4</td><td>4</td><td>2</td><td>2</td></tr>
+            <tr><th scope="row">B–Q</th><td>4</td><td>2</td><td>4</td><td>2</td></tr>
+            <tr><th scope="row">A–B 2 本分</th><td>4</td><td>8</td><td>8</td><td>4</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">合計 E</th><td>12</td><td>14</td><td>14</td><td>8</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </details>
+
+    <div class="columns lessons">
+      <section id="classical" aria-labelledby="classical-title">
+        <h2 id="classical-title"><span>古典編 · 約 3 分 06 秒</span>焼きなまし法</h2>
+        <video controls muted playsinline preload="metadata" poster="classical.png" src="classical.mp4" aria-labelledby="classical-title">
+          <track kind="captions" src="classical.vtt" srclang="ja" label="日本語">
+          <a href="classical.mp4" download>古典編の動画を保存する</a>
+        </video>
+        <div class="audio">
+          <button class="sound" type="button" hidden>音声をオン</button>
+          <span class="note">初期設定はミュート・音量 0</span>
+        </div>
+        <p>配置 00 は 12 点。どちらか 1 個だけを右に動かすと 14 点になります。点数が下がる手だけを選ぶと、ここで行き止まりです。</p>
+        <p>焼きなまし法は、金属を熱してゆっくり冷ます考え方を借りた探索法です。計算上の温度 <var>T</var> が高いうちは、点数が増える手も受け入れやすくします。</p>
+        <h3>00 → 10 の一手を受け入れる確率</h3>
+        <p>A と B のどちらかを同じ確率で選び、左右を反転させます。逆向きの提案も同じ確率です。点数の変化量 Δ が 0 以下なら採用し、正なら確率 exp(−Δ/T) で採用します。ここでは温度の単位を点数に合わせています。</p>
+        <p>この一手は Δ = 14 − 12 = +2。0 以上 1 未満の一様乱数が <strong>u = 0.40</strong> の場合、受理確率より小さければ進みます。</p>
+        <table>
+          <thead><tr><th scope="col">温度</th><th scope="col">受理確率</th><th scope="col">この乱数での結果</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">T = 4</th><td>約 60.7%</td><td>10 へ進む</td></tr>
+            <tr><th scope="row">T = 1</th><td>約 13.5%</td><td>00 に留まる</td></tr>
+          </tbody>
+        </table>
+        <p>10 で次に B を選べば、11 の 8 点に到達します。最良の配置を記録しながら徐々に温度を下げます。有限回の探索で最短が保証されるわけではありません。</p>
+      </section>
+      <section id="quantum" aria-labelledby="quantum-title">
+        <h2 id="quantum-title"><span>量子編 · 約 3 分 23 秒</span>量子アニーリング</h2>
+        <video controls muted playsinline preload="metadata" poster="quantum.png" src="quantum.mp4" aria-labelledby="quantum-title">
+          <track kind="captions" src="quantum.vtt" srclang="ja" label="日本語">
+          <a href="quantum.mp4" download>量子編の動画を保存する</a>
+        </video>
+        <div class="audio">
+          <button class="sound" type="button" hidden>音声をオン</button>
+          <span class="note">初期設定はミュート・音量 0</span>
+        </div>
+        <p>同じ点数を、2 個の量子ビットのエネルギーに対応させます。先ほどの E のように、0 と 1 の変数の二次式を追加の制約なしで最小にする問題を QUBO と呼びます。</p>
+        <p>出発点は 00 ではなく、4 通りの重ね合わせです。0 と 1 を混ぜる横磁場を弱め、配置の点数を表す項を強めます。条件が整えば、十分ゆっくり変えることでエネルギーが最も低い状態をたどれます。</p>
+        <h3>最後に 11 を読み出す確率</h3>
+        <p>熱や雑音の影響がない理想的な閉鎖系を、通常のコンピューターで数値計算した例です。変化にかける時間 <var>τ</var> は無次元で、秒ではありません。一度の測定で得る配置は 1 つです。</p>
+        <table>
+          <thead><tr><th scope="col">規格化した時間</th><th scope="col">最終確率 P(11)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">τ = 1</th><td>約 42.7%</td></tr>
+            <tr><th scope="row">τ = 8</th><td>約 97.4%</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>計算に使ったハミルトニアン</summary>
+          <p class="formula">H(s) = −(1 − s)(X<sub>A</sub> + X<sub>B</sub>)<br>　　　+ s diag(12, 14, 14, 8)</p>
+          <p>基底は 00、01、10、11 の順です。X<sub>A</sub>、X<sub>B</sub> は該当ビットを反転させる演算子です。初期振幅はすべて 1/2 で、初めに測れば各確率は 1/4 です。</p>
+          <p>s = t/τ、ℏ = 1 とし、i dψ/dt = H(s)ψ を t = 0 から τ まで解きます。最後の振幅の絶対値の二乗 |ψ<sub>11</sub>(τ)|² が表の確率です。</p>
+        </details>
+      </section>
+    </div>
+    <p class="distinction">古典編は<strong>提案された一手の受理率</strong>、量子編は<strong>最後の読み出し確率</strong>です。この数字を直接比べて優劣は決められません。量子実機の測定結果でも、高速化の保証でもありません。</p>
+
+    <section id="practice">
+      <h2>練習問題</h2>
+      <p>部品間の線を 2 本から 1 本に減らしたら、00 から 10 へ進めるでしょうか。</p>
+      <details>
+        <summary>1 本にしたときの答え</summary>
+        <p>00 は 4 + 4 + 2 = 10 点、10 は 2 + 4 + 4 = 10 点。同点なので受け入れます。11 は 2 + 2 + 2 = 6 点です。</p>
+      </details>
+      <p>元の 2 本に戻します。右上に熱源があると仮定して、A が右のときだけ 5 点加えると、最小の配置はどれでしょうか。</p>
+      <details>
+        <summary>5 点加えたときの答え</summary>
+        <p>E + 5x は 00、01、10、11 の順に 12、14、19、13 点。最小は <strong>00 の 12 点</strong>です。4 点加える場合は 00 と 11 が 12 点で並びます。加点は練習用のルールで、熱の測定値ではありません。</p>
+      </details>
+    </section>
+    <section>
+      <h2>半導体製造のアニールとは？</h2>
+      <p>シリコンへのイオン注入後に行うアニールは、実際に材料を加熱する工程です。注入で傷んだ結晶を回復させ、不純物を電気的に活性化します。配置を探すための計算上の温度や、量子ビットに作用する横磁場とは別のものです。</p>
+      <p class="note">ここで扱うのは架空の 2 部品の例題です。既存の Pico 基板の比較事例や、KiCad の配線結果ではありません。</p>
+    </section>
+    <section id="references">
+      <h2>出典とクレジット</h2>
+      <ul>
+        <li>古典編：Kirkpatrick ほか（1983）<a href="https://doi.org/10.1126/science.220.4598.671" lang="en">Optimization by Simulated Annealing</a>、
+          <a href="https://www.gnu.org/software/gsl/doc/html/siman.html" lang="en">GNU GSL — Simulated Annealing</a></li>
+        <li>量子編：Kadowaki・Nishimori（1998）<a href="https://arxiv.org/abs/cond-mat/9804280" lang="en">Quantum Annealing in the Transverse Ising Model</a>、
+          <a href="https://docs.dwavequantum.com/en/latest/quantum_research/annealing.html" lang="en">D-Wave — Annealing Implementation and Controls</a></li>
+        <li>半導体：Kwok ほか（2009）<a href="https://doi.org/10.1063/1.3079524" lang="en">Mechanistic benefits of millisecond annealing for diffusion and activation of boron in silicon</a></li>
+      </ul>
+      <p>配置と数値はこの講座用に計算した例で、文献や実機の測定データではありません。</p>
+      <p>音声：VOICEVOX:ずんだもん（合成音声）<br>
+        立ち絵：坂本アヒル（V3.2 基本版）<br>
+        音楽：Pin Pitch（AIを活用して制作したオリジナル曲）</p>
+    </section>
+  </main>
+</body>
+</html>

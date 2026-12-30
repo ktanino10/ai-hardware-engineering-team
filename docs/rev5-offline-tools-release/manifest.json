@@ -86,14 +86,24 @@
     },
     {
       "path": "docs/pages.ja.md",
-      "bytes": 14509,
-      "sha256": "50627b8d8746e0cc7c9c8478a55411933bc4f193ea4d5f5f53eb65e0b3804e42",
+      "bytes": 15322,
+      "sha256": "e47c8f4f608d65bf2d585002c2a8ea2582397727508e186ccbcb86a34b01feff",
+      "prior_publication_support": {
+        "bytes": 14509,
+        "sha256": "50627b8d8746e0cc7c9c8478a55411933bc4f193ea4d5f5f53eb65e0b3804e42",
+        "reason": "Japanese Pages guide adds separate annealing lessons; the offline export is unchanged"
+      },
       "disposition": "DERIVED_OFFLINE_PUBLICATION_SUPPORT"
     },
     {
       "path": "docs/pages.md",
-      "bytes": 7377,
-      "sha256": "3b665af61613543a78be18f61f4865b2bfcefc6b1c81a6b866880eead50daa1c",
+      "bytes": 8102,
+      "sha256": "fac1fa8355cac3308a8ad50ace4ebdb9c7017e1f495319d750907bf58b4abfed",
+      "prior_publication_support": {
+        "bytes": 7377,
+        "sha256": "3b665af61613543a78be18f61f4865b2bfcefc6b1c81a6b866880eead50daa1c",
+        "reason": "English Pages guide adds separate annealing lessons; the offline export is unchanged"
+      },
       "disposition": "DERIVED_OFFLINE_PUBLICATION_SUPPORT"
     },
     {
@@ -228,8 +238,8 @@
     },
     {
       "path": "tools/tests/test_rev5_offline_publication.py",
-      "bytes": 15454,
-      "sha256": "69ea86dcc0e9b846366862bed8686b8852edaa572c977aaebc95ca97caaf2220",
+      "bytes": 15966,
+      "sha256": "62a499c26b1b3e02703587182f28a29e6c652e4172c6f32a1bb9d09498442429",
       "prior_publication_support": {
         "bytes": 14271,
         "sha256": "345fbd3c4da009104d262e770d2b2ac52574c2aeaebd0fb8feed037cbd3c506b",
@@ -239,14 +249,24 @@
     },
     {
       "path": "visualization/index.html",
-      "bytes": 4176,
-      "sha256": "2d98dfad1de48e7df26072923083ad5f1925121f811990df901141abf74663f4",
+      "bytes": 4567,
+      "sha256": "8bb4e90084dd96ee6db64523408f3a1e31ac7c3304195797ee9bca474fd71130",
+      "prior_publication_support": {
+        "bytes": 4176,
+        "sha256": "2d98dfad1de48e7df26072923083ad5f1925121f811990df901141abf74663f4",
+        "reason": "English navigation links to the separate annealing lessons; the offline export is unchanged"
+      },
       "disposition": "DERIVED_OFFLINE_PUBLICATION_SUPPORT"
     },
     {
       "path": "visualization/index.ja.html",
-      "bytes": 4627,
-      "sha256": "2000b5ee8db17d77b33323001fbf84a8fc7e51465d1ca7d053e553c0483db8a5",
+      "bytes": 5057,
+      "sha256": "e6756f0e809bbb8e6a80b261e1611f7210f9a7c6870568ae4f18cbeecfddbabc",
+      "prior_publication_support": {
+        "bytes": 4627,
+        "sha256": "2000b5ee8db17d77b33323001fbf84a8fc7e51465d1ca7d053e553c0483db8a5",
+        "reason": "Japanese navigation links to the separate annealing lessons; the offline export is unchanged"
+      },
       "disposition": "DERIVED_OFFLINE_PUBLICATION_SUPPORT"
     }
   ],

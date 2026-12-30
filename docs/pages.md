@@ -20,6 +20,19 @@ for the assembly viewer's ES modules and model loading. Three.js is loaded
 from its existing CDN; the dashboard needs access to public GitHub data.
 This is not an offline guarantee for those historical viewers.
 
+## Simulated and quantum annealing
+
+The [Japanese lessons](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
+use the same fictional two-part problem. Move A and B one at a time, then
+expand the calculation to check all four costs. The classical example gives
+the acceptance probability of one proposed move; the quantum example gives
+a final readout probability in an ideal closed model. Neither is a speed
+comparison, a hardware measurement or a result from the Pico case study.
+
+Open `/annealing/` on the local server above for the two videos and Japanese
+captions. Start each video with its play control. Both start muted at zero
+volume; use the player controls to turn on sound and adjust the volume.
+
 ## Current Rev5 WIP reference
 
 [Open whole-assembly v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html).
