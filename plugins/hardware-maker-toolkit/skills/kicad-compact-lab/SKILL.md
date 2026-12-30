@@ -1,6 +1,6 @@
 ---
 name: kicad-compact-lab
-description: Compare smaller KiCad PCB layouts while preserving parts and fixed interfaces. Use for 基板小型化、配置最適化、混雑コストによる再配線、未配線の改善、実装基板と筐体の干渉確認. Not a fabrication or power-on decision.
+description: Compare smaller KiCad PCB layouts while preserving parts and fixed interfaces. Use for 基板小型化、配置最適化、混雑コストによる再配線、未配線の改善、多層化と端子引き出しの比較、実装基板と筐体の干渉確認. The bundled search does not route HDI boards. Not a fabrication or power-on decision.
 compatibility: Python 3.10+ standard library for the 2D search. Optional checks require compatible KiCad CLI 10 and pcbnew bindings, CAD tools for assembly, and Pillow 11+, FFmpeg with libx264 and ffprobe for replay. Verify each operation before use.
 metadata:
   discipline: electrical
@@ -21,6 +21,7 @@ python3 -B scripts/compact.py model.json --out trial.json
 ```
 
 `runs[best_index]` が比較候補。`best_index: null` は候補なし。`routed_model` は2Dモデル内の仮配線に限り、`overall` は常に `not_assessed`。KiCadへの書き戻しは行わない。
+**同梱の `compact-1` は外層2面・部品の向き固定・貫通ビアのみで、パッド上ビアは禁止。内層やHDIの自動配線には対応しない。**
 
 ## 最初に固定するもの
 
@@ -37,6 +38,13 @@ python3 -B scripts/compact.py model.json --out trial.json
 4. 最初に仮配線し、同層で線幅・離隔を取り合う区間だけに現在と履歴の「通行料」を課す。別層の投影交差は除外、ビアは貫通層ごとに検査。未配線や競合を見つけたら、未到達端子の列挙で終わらず、衝突線の引き直し・順序・枝の起点・格子・許可範囲内の部品位置・外形を変えて再試行する。既に接続できていた端子群を分断した改善は別に記録し不採用。線幅・ルールを緩めない。制約で引き出せない場合は、ピンと不足寸法、止めた理由、必要な設計変更を示す。**競合ゼロと未配線ゼロは別。**
 5. 配置・配線・再充填の各段階を保存し、再試行ごとに新規ファイルを含む作業範囲の差分と実オブジェクトを確認する。`scripts/native.py` は2コピー間の部品・端点・規則、ERC、保存時と再充填後のDRC・回路図整合の補助比較。`scripts/geometry.py` は固定端子・穴・外形・固定配線・パッドの差分表。許可座標、実装面、禁止域、積層、全銅箔、ビア、重複、ラベルやシンボルユニットも別途照合する。
 6. 最終変更・再生成後の対象版から[KiCad CLI](../kicad-cli-verification/SKILL.md)でネットリストを再出力し、版、全シート・プロジェクト・ライブラリ等の入力ハッシュと出力ハッシュを対応付ける。独立した期待表とネットを一対一で対応させ、端点集合を双方向に照合する。`native_only` や `delta_only` だけでは判定できない。欠落・余分・入替・結合・分割、版違い、検査不能、未承認差分、未解決の無視・除外項目があれば `BLOCKED`。
+
+## 多層化や工法変更を比較するとき
+
+- 端子から引き出せない箇所では、まず対象ランド間の最短の隙間と、線幅に両側の必要離隔を足した幅を比べる。層を増やしても同じ出口の幅は変わらない。未配線の件数とネット数を分けて残す。
+- 端子・取付穴を固定し、同じ工法での再探索、層数だけの変更、高密度配線（HDI）を別案にする。部品の位置・向きや制約の変更も切り分ける。端子直下から引き出す案では、埋込・レーザービアが結ぶ層、ランドとの重なり、穴埋め・表面処理の条件を製造元の規則と照合する。仮の工法で元の禁止事項を解除しない。
+- 未配線ゼロでも短絡・離隔違反のある案は除く。受動端子の機能と意図的な未使用は接続表で照合する。通常の検査と、許可された別コピーで無視項目を警告にした検査を区別し、実装枠の欠落も残す。
+- 電源経路は同じ端点間で平面線長とビア種別を比較し、合計が短くても延びた枝を示す。帰路と熱は別に評価し、無線の禁止域はGNDを含む各層の銅箔と照合する。
 
 ## 実装と筐体は別の必須検査
 

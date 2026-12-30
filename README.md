@@ -22,6 +22,11 @@ for placement and copper routing, then [fusion-harness-lab](plugins/hardware-mak
 for cable bends and clearances at that revision's connectors. Both include
 synthetic Python examples. Neither verifies physical continuity or authorizes power-on.
 
+The [Pico case study: stacked PR8 vs. single-board Q9 (Japanese)](docs/reference-cases/pico-pr8-q9.md)
+reports a 40.4% reduction in bounding volume for the populated boards, but only
+3.5% with mating plug housings included. Q9 assumes a separate six-layer HDI
+process; the bundled search does not route HDI boards.
+
 This is not "have an AI write a plausible-looking circuit." It's a process:
 different agents own different responsibilities so mistakes get caught by a
 *different* reasoning pass than the one that made them, and every decision

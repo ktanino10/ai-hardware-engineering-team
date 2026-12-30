@@ -1,6 +1,6 @@
 ---
 name: fusion-harness-lab
-description: Plan and check 3D cable paths between boards, motors and connectors for Autodesk Fusion assemblies. Use for 立体配線、ワイヤーハーネスの取り回し、線束の干渉・曲げ、KiCadからの取り込み、配線付き組立のF3D. Not PCB copper routing or pin assignment from photos.
+description: Plan and check 3D cable paths between boards, motors and connectors for Autodesk Fusion assemblies. Use for 立体配線、ワイヤーハーネスの取り回し、線束の干渉・曲げ、相手プラグ込みの寸法比較、挿抜と組立順の確認、KiCadからの取り込み、配線付き組立のF3D. Not PCB copper routing or pin assignment from photos.
 compatibility: Python 3.10+ standard library for corridor search. Solid sweeps and STEP require a compatible FreeCAD Python environment. Native archive, storyboard and video operations require Autodesk Fusion and separate runtime checks.
 metadata:
   discipline: enclosure
@@ -38,9 +38,12 @@ python3 -B scripts/corridor.py references/example.json new-result.json
 
 ## 3. 採用前の実体検査
 
+小型化を比較するときは基準点と向きをそろえ、**部品付き基板だけ／相手プラグ外装を追加／線材・支持具・金具・外付けケーブルを含む組立**の全高と外接体積を別々に示す。各案の除外物と低背部品への置換を明記する。プラグが高さを決める場合があり、基板だけの削減率を筐体に当てはめない。
+
 1. 静止状態：実部品全数と線束の外被を戻し、端末から端末までの隙間・導体同士・筐体・他の束・金具・部品との最小距離と共通体積を数値で検査する。接続面は浮きと食込みの両方を確認。袖の端の円の内側に個々の被覆線が収まることも測る。意図した接触だけをIDと理由つきで除外する。
-2. 回転と着脱：羽根・フライホイール・軸や突起を全周回転させた包絡を検査する。プラグの差込み・引抜き、ケーブルの可動範囲、ねじ上下の工具、ナット保持、組み込み途中の経路を分ける。ねじが回せないときは、支持具に先に固定し開いた枠へ入れる別工程を再検査する。完成図や分解アニメだけを根拠に実行可能とは言わない。
-3. 未確定の公差、曲げ、被覆、部品、締結・固定、熱・電気条件を明記。狭すぎるときは何と何が何mm足りないか、変更可能な条件と再検査項目を示す。検査できなければ保留、実際の干渉は不成立。全工程と実物の確認が済むまで、電気的に接続済み、製造可能、動作確認済みとは報告しない。
+2. 回転と着脱：羽根・フライホイール・軸や突起を全周回転させた包絡を検査する。筐体を閉じた状態でのプラグの直線挿入・引抜き、ケーブルの可動範囲、ねじ上下の工具、ナット保持を個別に調べる。
+3. 組立順：閉じた後に干渉するなら、支持具への締結やプラグの接続を先に済ませて開いた枠に入れる順序を別案にする。支持具の移設と基板穴の変更を区別する。先に挿したプラグと線束を残し、組み込みから閉鎖、整備時の取り外しまで、曲げ・たるみ・工具の通り道を工程ごとに再検査する。剛体の通過や完成図・分解アニメだけでは全工程の成立を示せない。
+4. 未確定の公差、曲げ、被覆、部品、締結・固定、熱・電気条件を明記。狭すぎるときは何と何が何mm足りないか、変更可能な条件と再検査項目を示す。検査できなければ保留、実際の干渉は不成立。全工程と実物の確認が済むまで、電気的に接続済み、製造可能、動作確認済みとは報告しない。
 
 ## 4. 納品
 

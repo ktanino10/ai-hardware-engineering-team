@@ -8,6 +8,8 @@ Generated from frontmatter. Do not edit the inventories by hand.
 
 `workflow`: `.github/skills/`; `tool` / `guide`: `plugins/hardware-maker-toolkit/skills/`.
 
+[Pico PR8 vs. Q9 (Japanese, WIP): routing limits and size with mating plugs](reference-cases/pico-pr8-q9.md)
+
 | Discipline | Phase | Skills (kind; consumers) |
 |---|---|---|
 | cross | requirements | [`engineering-reference-learning`](../.github/skills/engineering-reference-learning/SKILL.md) (workflow; `hardware-lead`)<br>[`requirements-engineering`](../.github/skills/requirements-engineering/SKILL.md) (workflow; `hardware-lead`) |

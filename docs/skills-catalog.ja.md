@@ -8,6 +8,8 @@ frontmatter から生成。スキル一覧を手編集しないでください�
 
 `workflow`: `.github/skills/`; `tool` / `guide`: `plugins/hardware-maker-toolkit/skills/`.
 
+[小型Picoの比較事例（WIP）：PR8とQ9の配線制約と相手プラグ込みの寸法](reference-cases/pico-pr8-q9.md)
+
 | 分野 | 工程 | スキル（種別・利用する役割） |
 |---|---|---|
 | 分野横断 | 要件整理 | [`engineering-reference-learning`](../.github/skills/engineering-reference-learning/SKILL.md) (workflow; `hardware-lead`)<br>[`requirements-engineering`](../.github/skills/requirements-engineering/SKILL.md) (workflow; `hardware-lead`) |
