@@ -9,11 +9,13 @@ LABELS = {
     "en": {
         "title": "Skills catalog — ver2",
         "note": "Generated from frontmatter. Do not edit the inventories by hand.",
+        "compact_case": "Pico PR8 vs. Q9 (Japanese, WIP): routing limits and size with mating plugs",
         "discipline": "Discipline", "phase": "Phase", "skills": "Skills (kind; consumers)",
     },
     "ja": {
         "title": "スキル一覧 — ver2",
         "note": "frontmatter から生成。スキル一覧を手編集しないでください。",
+        "compact_case": "小型Picoの比較事例（WIP）：PR8とQ9の配線制約と相手プラグ込みの寸法",
         "discipline": "分野", "phase": "工程", "skills": "スキル（種別・利用する役割）",
         "cross": "分野横断", "electrical": "電気回路", "enclosure": "筐体",
         "firmware": "ファームウェア", "simulation": "シミュレーション",
@@ -49,6 +51,7 @@ def render(language: str) -> str:
         labels["note"], "",
         inventory, "",
         "`workflow`: `.github/skills/`; `tool` / `guide`: `plugins/hardware-maker-toolkit/skills/`.", "",
+        f"[{labels['compact_case']}](reference-cases/pico-pr8-q9.md)", "",
         f"| {labels['discipline']} | {labels['phase']} | {labels['skills']} |",
         "|---|---|---|",
     ]

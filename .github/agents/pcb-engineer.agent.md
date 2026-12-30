@@ -3,7 +3,7 @@ name: pcb-engineer
 description: "Provides scoped WIP PCB physical-interface geometry before Design Complete, then takes the approved schematic through full layout, routing and DRC closure for independent review; never treats WIP preparation as fabrication readiness. 日本語: 基板配置、PCB配線。"
 tools: ["read", "search", "edit", "execute", "web"]
 metadata:
-  skills: "pcb-layout,pcb-routing-guidelines,pcb-fabrication-output,ecad-mcad-exchange,kicad-cli-verification"
+  skills: "pcb-layout,kicad-compact-lab,pcb-routing-guidelines,pcb-fabrication-output,ecad-mcad-exchange,kicad-cli-verification"
   role: "PCB Engineer"
   reports-to: "hardware-lead"
   handoff-from: "circuit-engineer"

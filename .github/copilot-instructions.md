@@ -36,13 +36,13 @@ profile, old review or evolution record. Full scope/history remains in
 | `component-engineer` | Compare at least three source-grounded candidates when feasible; recommend, do not self-approve key parts. |
 | `circuit-engineer` | Actual circuit from approved parts/sources, with rationale for each decision. |
 | `hardware-reviewer` | Independent electrical and PCB review, including current/thermal/layout and foresight checks. |
-| `mechanical-lead` | Sole mechanical geometry owner; interface contract and early WIP assembly-process evidence. |
+| `mechanical-lead` | Sole mechanical geometry owner, including 3D harness paths; interface contract and early WIP assembly-process evidence. |
 | `mechanical-reviewer` | Independent geometry, assembly and manufacturing-process assessment, including foresight. |
 | `firmware-engineer` | Driver bring-up from the stable actual pin/interface contract; not deployable attitude control. |
 | `firmware-reviewer` | Independent firmware and premise review; findings in `firmware/<board>/<board>-firmware-review.md`. |
 | `power-engineer` | When commissioned, source-grounded system power options/budgets; Circuit implements human-approved topology. |
 | `manufacturing-engineer` | When commissioned, material/process conditions needed by structural assumptions; not self-certification. |
-| `pcb-engineer` | Bounded WIP physical preparation (Phase 4a); full routing follows Design Complete and existing independent/human gates. |
+| `pcb-engineer` | Bounded WIP physical preparation (Phase 4a); full routing, including for smaller layouts, follows Design Complete and existing independent/human gates. |
 | `systems-engineer` | Evidence-grounded cross-discipline trade-offs; neither geometry ownership nor architecture/safety approval. |
 | `simulation-engineer` | Frozen WIP rigid-body models, simulation-only control and actual outputs under `simulation/`. |
 | `simulation-reviewer` | Independent model/numerical/output review; findings in `simulation/reviews/`, not hardware approval. |

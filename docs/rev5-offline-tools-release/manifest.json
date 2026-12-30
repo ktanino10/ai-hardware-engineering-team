@@ -75,8 +75,8 @@
     },
     {
       "path": "docs/language-coverage.json",
-      "bytes": 6107,
-      "sha256": "4087769e5800b67e0c364fb4cd2ddabc361b0d6c46c5ef91707eb8769b008175",
+      "bytes": 6150,
+      "sha256": "6b0218f4cc067083cd327582c43500b2041917c3ce90ec8113b800edfa7ab7b8",
       "prior_publication_support": {
         "bytes": 5974,
         "sha256": "65b9673b13d71cbdbf5cc729b7e65193f16c6074595a2475b72bb0d9a468bdda",
