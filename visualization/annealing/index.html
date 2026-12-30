@@ -13,22 +13,24 @@
 <body>
   <header>
     <span lang="en">AI Hardware Engineering Team</span>
-    <nav aria-label="紹介ページに戻る">
+    <nav aria-label="目次と英語版">
       <a href="../index.ja.html">日本語の目次</a>
       <a href="../index.html" lang="en">English index</a>
+      <a href="https://github.com/ktanino10/pcb-annealing-lab-en" lang="en">English lesson repository</a>
     </nav>
   </header>
   <main>
     <div class="intro">
       <div>
         <h1>アニーリング入門</h1>
-        <p class="question">線を短くしたいのに、<br>なぜ一度長くする？</p>
-        <p>上の部品 A と下の部品 B を、左（0）か右（1）に置きます。右端の端子 P と Q は固定です。線が短いほど、点数が小さくなります。</p>
-        <p>まず A だけ、次に B も右へ。何点から何点に変わるでしょうか。</p>
+        <p class="question">12 → 14 → 8 点。<br>なぜ 14 点を許す？</p>
+        <p>架空の部品 A（上）と B（下）を左（0）から右（1）へ 1 個ずつ動かします。右端の端子 P と Q は固定です。配線が短いほど、点数が小さくなります。</p>
+        <p>まず A だけを右へ。A が P に近づくと、A と B を結ぶ 2 本の線はどう変わるでしょうか。</p>
         <nav aria-label="講座と練習問題">
           <a href="#classical">古典編</a>
           <a href="#quantum">量子編</a>
           <a href="#practice">練習問題</a>
+          <a href="#routing">配線と Pico 事例</a>
           <a href="#references">出典</a>
         </nav>
       </div>
@@ -100,7 +102,7 @@
           <button class="sound" type="button" hidden>音声をオン</button>
           <span class="note">初期設定はミュート・音量 0</span>
         </div>
-        <p>配置 00 は 12 点。どちらか 1 個だけを右に動かすと 14 点になります。点数が下がる手だけを選ぶと、ここで行き止まりです。</p>
+        <p>配置 00 は 12 点。A だけを右に動かすと、A–P は 2 点減りますが、A–B は 2 本で 4 点増え、合計は 14 点です。B を先に動かしても同じなので、点数が下がる手だけでは 8 点の配置に届きません。</p>
         <p>焼きなまし法は、金属を熱してゆっくり冷ます考え方を借りた探索法です。計算上の温度 <var>T</var> が高いうちは、点数が増える手も受け入れやすくします。</p>
         <h3>00 → 10 の一手を受け入れる確率</h3>
         <p>A と B のどちらかを同じ確率で選び、左右を反転させます。逆向きの提案も同じ確率です。点数の変化量 Δ が 0 以下なら採用し、正なら確率 exp(−Δ/T) で採用します。ここでは温度の単位を点数に合わせています。</p>
@@ -158,10 +160,15 @@
         <p>E + 5x は 00、01、10、11 の順に 12、14、19、13 点。最小は <strong>00 の 12 点</strong>です。4 点加える場合は 00 と 11 が 12 点で並びます。加点は練習用のルールで、熱の測定値ではありません。</p>
       </details>
     </section>
+    <section id="routing">
+      <h2>配置が決まれば、線は通る？</h2>
+      <p>部品を置く場所を探す焼きなまし法と、配線を引き直す工程は別です。同じ層で複数の線が狭い区間を取り合うときは、その区間のコスト（通行料）を上げます。すると、少し遠回りでも空いた経路のほうが安くなり、そちらに引き直せることがあります。線幅や離隔、禁止域のルールは変えません。</p>
+      <p>端子と取付穴を固定したまま、層を増やすだけで線は通るでしょうか。<a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/reference-cases/pico-pr8-q9.md">小型 Pico の比較事例（PR8 と Q9、WIP）</a>で、統合案ごとの条件と未配線数を見比べてください。</p>
+      <p class="note">講座の点数は架空の 2 部品の例で、Pico の実測値でも KiCad の配線結果でもありません。</p>
+    </section>
     <section>
       <h2>半導体製造のアニールとは？</h2>
       <p>シリコンへのイオン注入後に行うアニールは、実際に材料を加熱する工程です。注入で傷んだ結晶を回復させ、不純物を電気的に活性化します。配置を探すための計算上の温度や、量子ビットに作用する横磁場とは別のものです。</p>
-      <p class="note">ここで扱うのは架空の 2 部品の例題です。既存の Pico 基板の比較事例や、KiCad の配線結果ではありません。</p>
     </section>
     <section id="references">
       <h2>出典とクレジット</h2>

@@ -45,6 +45,7 @@ leaves an evidence trail a human can audit later.
 - **Try a placement puzzle**: [Simulated and quantum annealing](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
   pairs two Japanese video lessons with a four-state example and exercises.
   The fictional two-part model is separate from the Pico case study.
+  For English, see the [companion repository](https://github.com/ktanino10/pcb-annealing-lab-en).
 - **Read first**: [`AGENTS.md`](AGENTS.md) — concise navigation, existing
   commands and the source of truth for each kind of work.
 - **For this run**: [`docs/work-execution.md`](docs/work-execution.md) —

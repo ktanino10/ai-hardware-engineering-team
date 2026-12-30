@@ -43,6 +43,19 @@ Q9では電源ICとコンデンサも低背化しており、差のすべてが1
 - 6層でビアは貫通100、埋込26、レーザー72。実装ランドと重なるビアが29か所あります。
 - 線長の比較元はPR8ではなく**X4**です。X4からQ9で無線電源2系統の平面線長は65.47 → 34.02 mm（48.0%減）ですが、一部の入力経路は3.52 → 7.63 mmに延びました。
 
+## 例題：部品を1個ずつ動かすと12 → 14 → 8点。なぜ14点を許すのか
+
+[アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)の点数は、架空の2部品の配線の長さを表します。Picoの実測値ではありません。
+どちらを先に動かしても最初の一手で2点増えます。線が短くなる手だけを選ぶと、12点で止まって8点に届きません。
+
+[古典編](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/#classical)の焼きなまし法では、計算上の温度が高いうちは点数が増える手も確率的に受け入れ、徐々に温度を下げて配置を探します。
+半導体製造でイオン注入後にシリコンを実際に加熱するアニールとは異なります。
+
+配置を決めた後の**再配線は別工程**です。[同梱の簡易探索](../../plugins/hardware-maker-toolkit/skills/kicad-compact-lab/references/engine.md#探索と読み方)では、混雑した区間のコスト（通行料）を上げ、線幅・離隔・禁止域を変えずに別の経路を試します。
+
+[量子編](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/#quantum)では同じ例題を教材用の理想モデルで扱います。
+[練習問題](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/#practice)では、部品間の線を1本に減らしても最初の一手で点数が増えるかを考えます。
+
 ## 次の基板に再利用するのは手法だけ
 
 - [基板小型化](../../plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)：Infineon CYW43439 `002-30348 Rev.*D` 図37の禁止域とGNDが重なる疑いがあります。回路・PCB担当は原図と各層の銅箔を照合し、未確定の熱・無線特性、HDIの加工・実装条件、対象版の接続照合結果とともに独立した基板レビューに渡します。

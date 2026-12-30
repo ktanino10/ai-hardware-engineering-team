@@ -44,6 +44,7 @@ Q9の6層HDIは別の工法仮説で、同梱の簡易探索による自動配�
 - **部品配置で学ぶ**: [アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)。
   焼きなまし法と量子アニーリングの動画2本、動かせる例題と練習問題があります。
   2部品の架空の教材で、Picoの比較事例とは別です。
+  [英語版のリポジトリ](https://github.com/ktanino10/pcb-annealing-lab-en)も参照できます。
 
 ## エージェント（14役）
 
