@@ -1,0 +1,33 @@
+01  |  A smaller PCB that no longer fits
+
+Chapters
+00:00    Mounting holes
+00:16    Changing the constraints
+00:27    The complete assembly
+
+Narration
+
+00:01    The holes no longer line up
+We made a Pico board smaller. Then the mounting holes missed their supports.
+
+00:06    What has to stay put?
+Before moving parts, decide which holes and connectors have to stay where they are.
+
+00:11    Keep the original locations
+With those locations fixed, we cut the board area by 5.5 percent.
+
+00:16    Redesign the supports
+Changing the mounting and connector positions let us cut the original area by about a third.
+
+00:23    Check more than the traces
+Check the routing in KiCad. Then check whether the screws and tools fit.
+
+00:27    Include the plugs
+Finally, compare the boards with their plugs in place. The tallest part might change.
+
+00:33    A design, not a build
+These are design estimates. We haven't tested the fit on a physical board.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.

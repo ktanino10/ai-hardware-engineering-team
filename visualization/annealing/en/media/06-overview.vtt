@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:01.667 --> 00:00:05.917
+How much space do you save by turning two boards into one?
+
+2
+00:00:05.917 --> 00:00:08.792
+That depends on what you include in the measurement.
+
+3
+00:00:08.792 --> 00:00:11.542
+First, we'll shrink the board outline.
+
+4
+00:00:11.542 --> 00:00:15.875
+Then we'll hold that outline fixed and
+compare the height of two designs.
+
+5
+00:00:15.875 --> 00:00:18.583
+Before moving parts, decide which holes
+
+6
+00:00:18.583 --> 00:00:21.125
+and connectors have to stay where they are.
+
+7
+00:00:21.125 --> 00:00:23.167
+With those locations fixed,
+
+8
+00:00:23.167 --> 00:00:26.333
+we cut the board area by 5.5 percent.
+
+9
+00:00:26.333 --> 00:00:29.333
+Changing the mounting and connector positions
+
+10
+00:00:29.333 --> 00:00:32.750
+let us cut the original area by about a third.
+
+11
+00:00:32.750 --> 00:00:36.667
+For one Pico layout, we tried 2,800 moves
+
+12
+00:00:36.667 --> 00:00:38.292
+with just four parts.
+
+13
+00:00:38.292 --> 00:00:41.667
+Early in the search, we accepted some worse moves.
+
+14
+00:00:41.667 --> 00:00:44.417
+This is how simulated annealing works.
+
+15
+00:00:44.417 --> 00:00:46.333
+Routing comes next.
+
+16
+00:00:46.333 --> 00:00:49.167
+Raise the cost of crowded paths on the same layer,
+
+17
+00:00:49.167 --> 00:00:50.792
+like charging a toll.
+
+18
+00:00:50.792 --> 00:00:53.417
+On the first retry, one trace went from
+
+19
+00:00:53.417 --> 00:00:56.500
+about 37 millimeters to 48.
+
+20
+00:00:56.500 --> 00:00:59.542
+Eventually the router found no conflicts.
+
+21
+00:00:59.542 --> 00:01:02.083
+That didn't mean every pin was connected.
+
+22
+00:01:02.083 --> 00:01:05.542
+We refilled the copper and added a ground via.
+
+23
+00:01:05.542 --> 00:01:08.917
+The check in KiCad showed no missing connections.
+
+24
+00:01:08.917 --> 00:01:13.542
+The next step was to bring the wireless circuit onto the board itself.
+
+25
+00:01:13.542 --> 00:01:16.917
+That meant finding a way out from under the radio chip.
+
+26
+00:01:16.917 --> 00:01:19.500
+We combined two boards into one.
+
+27
+00:01:19.500 --> 00:01:23.625
+The four-layer design still had 45 missing connections.
+
+28
+00:01:23.625 --> 00:01:26.250
+Even the diagonal gap between pads
+
+29
+00:01:26.250 --> 00:01:29.125
+was too narrow for a trace and its clearance.
+
+30
+00:01:29.125 --> 00:01:31.125
+Just switching to six layers
+
+31
+00:01:31.125 --> 00:01:33.750
+still left 43 connections open.
+
+32
+00:01:33.750 --> 00:01:36.625
+So we modeled tiny holes under the pads
+
+33
+00:01:36.625 --> 00:01:38.292
+to reach an inner layer.
+
+34
+00:01:38.292 --> 00:01:41.083
+We moved three parts and changed the routes.
+
+35
+00:01:41.083 --> 00:01:44.583
+The result in KiCad? No missing connections.
+
+36
+00:01:44.583 --> 00:01:47.500
+We also cut the combined length of two power routes
+
+37
+00:01:47.500 --> 00:01:51.292
+almost in half. Some input traces got longer.
+
+38
+00:01:51.292 --> 00:01:53.083
+Can the factory fill those holes
+
+39
+00:01:53.083 --> 00:01:56.792
+and leave the pads flat? That's still an open question.
+
+40
+00:01:56.792 --> 00:01:59.708
+So far we've looked at the board from above.
+
+41
+00:01:59.708 --> 00:02:03.625
+Turn it on its side, and a different constraint comes into view.
+
+42
+00:02:03.625 --> 00:02:06.375
+We replaced a stack of two boards with one,
+
+43
+00:02:06.375 --> 00:02:08.750
+and used shorter power components.
+
+44
+00:02:08.750 --> 00:02:11.125
+At the same footprint, the height fell from
+
+45
+00:02:11.125 --> 00:02:14.583
+23 to 13.7 millimeters.
+
+46
+00:02:14.583 --> 00:02:16.208
+Add the mating plugs.
+
+47
+00:02:16.208 --> 00:02:18.500
+Now a plug housing sets the height.
+
+48
+00:02:18.500 --> 00:02:22.208
+The height difference shrinks to 0.8 millimeters.
+
+49
+00:02:22.208 --> 00:02:25.625
+The volume saving is just 3.5 percent.
+
+50
+00:02:25.625 --> 00:02:28.583
+The plug is only one part of the story.
+
+51
+00:02:28.583 --> 00:02:33.250
+The supports, the route into the frame, and access for tools all matter.
+
+52
+00:02:33.250 --> 00:02:36.500
+Now try the single board on the earlier support.
+
+53
+00:02:36.500 --> 00:02:39.375
+The upper right hole no longer lines up.
+
+54
+00:02:39.375 --> 00:02:43.208
+In the model, shifting the support by 11.1 millimeters
+
+55
+00:02:43.208 --> 00:02:45.208
+cleared the washer and nut.
+
+56
+00:02:45.208 --> 00:02:47.417
+We didn't move the hole on the board.
+
+57
+00:02:47.417 --> 00:02:50.917
+On the opposite side, the motor blocks the tool.
+
+58
+00:02:50.917 --> 00:02:54.792
+One option is to tighten that screw before the assembly goes in.
+
+59
+00:02:54.792 --> 00:02:58.208
+The USB plug hits a corner on the way in.
+
+60
+00:02:58.208 --> 00:03:01.500
+What if we connect it outside the frame instead?
+
+61
+00:03:01.667 --> 00:03:05.792
+We tested a tilted path with the plug already in place.
+
+62
+00:03:05.792 --> 00:03:09.417
+The rigid parts cleared each other along that path in the model.
+
+63
+00:03:09.417 --> 00:03:12.458
+The smallest gap between two sensor wires
+
+64
+00:03:12.458 --> 00:03:14.958
+was less than a tenth of a millimeter.
+
+65
+00:03:14.958 --> 00:03:17.500
+Even a small shift could close it.
+
+66
+00:03:17.500 --> 00:03:19.458
+We kept the motors in place,
+
+67
+00:03:19.458 --> 00:03:22.458
+and the frame stayed exactly the same size.
+
+68
+00:03:22.458 --> 00:03:25.125
+To go smaller, look at the plug height
+
+69
+00:03:25.125 --> 00:03:27.458
+and the space needed to bend the cable.
+
+70
+00:03:27.458 --> 00:03:30.750
+The board has no missing connections in KiCad.
+
+71
+00:03:30.750 --> 00:03:35.250
+We still need to check radio performance, heat, and physical fit.
+
+72
+00:03:35.250 --> 00:03:37.625
+Until those questions are resolved,
+
+73
+00:03:37.625 --> 00:03:42.333
+this is a design study, not a board ready to build or power up.

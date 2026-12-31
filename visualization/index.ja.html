@@ -3,15 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Hardware Engineering Team — 可視化</title>
+<title>Hardware Maker Toolkit — AI Hardware Engineering Team 日本語版</title>
+<meta name="description" content="基板・筐体・ファームウェア・シミュレーション向けの GitHub Copilot スキル15件。動画を取得せず、必要なセッションだけで使えます。">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
   <main class="wrap">
-    <nav aria-label="言語"><a href="index.html" lang="en">English</a> | <a href="index.ja.html" lang="ja" aria-current="page">日本語</a></nav>
-    <h1>AI Hardware Engineering Team</h1>
-    <p class="sub">現在の Rev5 WIP 参照図、アニーリング入門、過去の Bench-IMU-01 の例を閲覧できます。</p>
+    <header>
+      <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/README.ja.md">AI Hardware Engineering Team</a>
+      <nav aria-label="言語"><a href="index.html" lang="en">English</a> | <a href="index.ja.html" lang="ja" aria-current="page">日本語</a></nav>
+    </header>
+    <h1 id="skills">Hardware Maker Toolkit</h1>
+    <p>基板の小型化、ケーブルの干渉確認、立ち上げ試験の準備など、目的から選べる GitHub Copilot の汎用スキル15件です。日本語と英語で同じファイル・同じIDを使います。</p>
+    <nav class="jump" aria-label="スキルの案内">
+      <a href="#setup">スキルを使う</a>
+      <a href="https://github.com/ktanino10/ai-hardware-engineering-team/tree/main/plugins/hardware-maker-toolkit">プラグイン本体</a>
+      <a href="#prompts">依頼例</a>
+      <a href="#viewers">プロジェクトの可視化</a>
+    </nav>
+    <nav class="skill-map" aria-label="汎用スキル15件">
+      <div>
+        <h2>基板の配置・配線・レビュー</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md">kicad-compact-lab</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-library-parts/SKILL.md">kicad-library-parts</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md">pcb-routing-guidelines</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md">kicad-cli-verification</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md">pcb-layout-review</a>
+      </div>
+      <div>
+        <h2>筐体と立体配線</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md">fusion-harness-lab</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md">ecad-mcad-exchange</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md">parametric-cad-modeling</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md">freecad-automation</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md">fdm-design-for-printing</a>
+      </div>
+      <div>
+        <h2>シミュレーション・試験準備</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md">spice-circuit-simulation</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md">mujoco-cross-check</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md">pcb-fabrication-output</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/embedded-build-flash/SKILL.md">embedded-build-flash</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md">board-bringup-test</a>
+      </div>
+    </nav>
+    <p class="note"><a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/skills-catalog.ja.md">分野別の全件カタログ</a>には、このリポジトリ固有のワークフロー17件も掲載しています。固有の17件はプラグインには含みません。</p>
+
+    <section id="setup">
+      <h2>スキルを使う</h2>
+      <p><strong>このリポジトリ内では手動導入不要です。</strong>一覧の <code>SKILL.md</code> を直接読むようエージェントに依頼します。</p>
+      <p><strong>別のプロジェクトで使う場合</strong>は POSIX シェル、sparse checkout 対応の Git、<code>copilot --help</code> に <code>--plugin-dir</code> がある Copilot CLI を使います。利用先のルートで、隣に <code>../hardware-skills</code> がまだない状態から実行します。動画一式の取得は不要です。</p>
+      <pre><code>git clone --filter=blob:none --depth 1 --sparse \
+  https://github.com/ktanino10/ai-hardware-engineering-team.git ../hardware-skills &amp;&amp;
+git -C ../hardware-skills sparse-checkout set plugins/hardware-maker-toolkit</code></pre>
+      <p>取得した内容を確認してから、同じ場所で次を実行します。上記15件の <code>source</code> が <code>"plugin"</code>、<code>enabled</code> が <code>true</code> で、<code>path</code> が取得先の配下かを確認します。他のスキルが表示されても構いません。</p>
+      <pre><code>copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit skill list --json</code></pre>
+      <p>利用先で Copilot を起動します。起動後は <code>/skills list</code> でも確認できます。</p>
+      <pre><code>copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit</code></pre>
+      <p class="note"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli">その起動時だけ有効</a>なので、次回も最後の行を使います。<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins">直接インストールは非推奨</a>です。組織のポリシーに従ってください。</p>
+    </section>
+    <section id="prompts">
+      <h2>依頼例</h2>
+      <p>同梱の架空の入力例は Python 3.10 以上で試せます。CAD ソフトは不要です。</p>
+      <blockquote><code>kicad-compact-lab</code> の <code>compact-1</code> 例で、Port を固定したまま base と small の面積と未配線の端点を比較して。基板は編集しないで。</blockquote>
+      <blockquote><code>fusion-harness-lab</code> の <code>references/example.json</code> で、エンコーダー線が曲げ半径を守って回転部と工具の空間を避けられるか調べて。ピン割り当ては未確認のままにして。</blockquote>
+      <p class="note">実設計では同じ版の端子位置を使います。モデルは実機の導通を証明しません。製造・通電には別途、独立レビューと人間の承認が必要です。</p>
+      <p><strong>補助教材：</strong>2部品を動かす練習問題は動画を再生せずに試せます。<a href="annealing/index.html" hreflang="ja">日本語のアニーリング入門（2本）</a> · <a href="annealing/en/index.html" hreflang="en">英語の入門・Pico 事例（8本）</a></p>
+    </section>
+
+    <h2 id="viewers">プロジェクトの可視化</h2>
     <p>回路、機械部品、プロジェクト記録を閲覧できます。これらは記録済み成果物の説明であり、現在の実機の嵌合、安全動作、Design Complete の証明ではありません。</p>
     <p><a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/README.ja.md">日本語ドキュメント</a> · <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/pages.ja.md">ビューアーの読み方</a></p>
     <div class="cards">
@@ -22,10 +83,6 @@
       <a class="card" href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/rev5-offline-tools-release/README.ja.md">
         <div class="t">Rev5 オフライン IMU 解析 ＋ C1 要約</div>
         <div class="d">実行可能な Python CLI、元の合成 fixture と 14 テスト。標準ライブラリのみで firmware 不要。不一致の報告であり健全性判定・制御ではありません。C1 は候補10・製品UNKNOWN要件2・gap23・出典観測103・採用0、数量UNKNOWN、発注不可。リポジトリの日本語ガイドを開きます。</div>
-      </a>
-      <a class="card" href="annealing/index.html" hreflang="ja">
-        <div class="t">部品配置で学ぶ — 焼きなまし法と量子アニーリング</div>
-        <div class="d">線を短くしたいのに、なぜ一度長くする？ 日本語の動画2本と、部品2個を動かして4通りの点数を比べる例題で学びます。実配線図ではありません。</div>
       </a>
       <a class="card" href="circuit-viewer/index.html">
         <div class="t">過去のベンチ例 — 回路・電流経路</div>

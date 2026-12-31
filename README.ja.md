@@ -2,28 +2,72 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-GitHub Copilot 上で動く、再利用可能な**マルチエージェント型ハードウェア開発フレームワーク**です。
-1つの AI がすべてを設計するのではなく、専門エージェントが要件整理から独立レビューまでを分担します。
-重要な技術的主張はメーカーの一次資料に結び付け、主要な意思決定には人間の明示的な承認を必要とします。
+GitHub Copilot で使える**電子工作向けの汎用スキル15件**を配布しています。
+日本語版と英語版で案内を切り替えても、正本は同じ
+[`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/) です。
+[プラグイン定義](plugins/hardware-maker-toolkit/plugin.json)とスキルIDは日英共通です。
 
-**ver2** では、固有ワークフロー17件と、電子工作に再利用する汎用スキル15件を分離しました。
-汎用スキルの正本は [`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/) にあります。
-[自動生成のスキル一覧](docs/skills-catalog.ja.md)で全32件の分野・工程・利用する役割を確認できます。
-14役のIDは変更していません。このリポジトリでは正本を固定パスで読むため手動導入は不要です。
-他の電子工作リポジトリでの導入と制約は[構成ガイド](docs/architecture.ja.md#18-ver2-のスキルとプラグイン)に記載しています。
+**[自分のプロジェクトで使う](#github-copilot-cli)** · [汎用スキル一覧](plugins/hardware-maker-toolkit/skills/) · [依頼例](#依頼例)
 
-基板を小さくするときは、[kicad-compact-lab](plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)で部品配置と銅箔配線を比較し、
-同じ版の端子位置を使って [fusion-harness-lab](plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md) で線束の曲げと干渉を調べます。
-どちらも架空の入力例を Python で試せます。モデル上の結果は実機の導通確認や通電許可にはなりません。
+| 目的 | スキル |
+|---|---|
+| 部品を配置し、銅箔を配線する | [kicad-compact-lab](plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)、[kicad-library-parts](plugins/hardware-maker-toolkit/skills/kicad-library-parts/SKILL.md)、[pcb-routing-guidelines](plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md) |
+| 基板を検査し、出力を準備する | [kicad-cli-verification](plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md)、[pcb-layout-review](plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md)、[pcb-fabrication-output](plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md) |
+| 基板とケーブルの収まりを調べる | [fusion-harness-lab](plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md)、[ecad-mcad-exchange](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) |
+| 筐体を設計する | [parametric-cad-modeling](plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md)、[freecad-automation](plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md)、[fdm-design-for-printing](plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md) |
+| 回路や機構をシミュレーションする | [spice-circuit-simulation](plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md)、[mujoco-cross-check](plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md) |
+| ファームウェアと立ち上げ試験を準備する | [embedded-build-flash](plugins/hardware-maker-toolkit/skills/embedded-build-flash/SKILL.md)、[board-bringup-test](plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md) |
+
+## GitHub Copilot CLI
+
+**このリポジトリ内では手動導入不要です。** 表の `SKILL.md` を直接読むようエージェントに依頼します。
+[リポジトリ固有のワークフロー17件](.github/skills/)と14の役割はプラグインには含みません。
+[全32件のカタログ](docs/skills-catalog.ja.md)で工程と担当を確認できます。
+
+**別のプロジェクトで使う場合**は、POSIX シェル、sparse checkout 対応の Git、
+`copilot --help` に `--plugin-dir` がある Copilot CLI を使います。
+利用先のルートで、隣に `../hardware-skills` がまだない状態から実行します。
+動画一式を取得せず、プラグインとリポジトリ直下のファイルを取得できます。
+
+```sh
+git clone --filter=blob:none --depth 1 --sparse \
+  https://github.com/ktanino10/ai-hardware-engineering-team.git ../hardware-skills &&
+git -C ../hardware-skills sparse-checkout set plugins/hardware-maker-toolkit
+```
+
+取得した内容を確認し、同じ利用先のルートで次の2行を順に実行します。1行目は検出の確認、2行目は起動です。
+
+```sh
+copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit skill list --json
+copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit
+```
+
+上記15件の `source` が `"plugin"`、`enabled` が `true` で、`path` が取得先の配下かを確認します。
+他のスキルが表示されても構いません。起動後は `/skills list` でも確認できます。
+[`--plugin-dir` はその起動時だけ有効](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli)なので、
+次回も起動の行を使います。[直接インストールは非推奨](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins)です。
+組織がローカルプラグインを制限している場合はそのポリシーに従ってください。
+
+### 依頼例
+
+同梱の架空の入力例は Python 3.10 以上で試せます。CAD ソフトは不要です。
+
+> `kicad-compact-lab` の `compact-1` 例で、Port を固定したまま base と small の面積と未配線の端点を比較して。基板は編集しないで。
+
+> `fusion-harness-lab` の `references/example.json` で、エンコーダー線が曲げ半径を守って回転部と工具の空間を避けられるか調べて。ピン割り当ては未確認のままにして。
+
+実設計の引き継ぎには同じ版の端子位置・向きを使います。スキルの検出はツールの動作確認とは別です。
+モデルや教材は実機の導通を証明せず、製造や通電を許可しません。
+
+## はじめに
+
+このリポジトリは**マルチエージェント型ハードウェア開発フレームワーク**も提供します。
+専門エージェントが要件整理から独立レビューまでを分担し、重要な技術的主張はメーカーの一次資料に結び付けます。
+主要な意思決定には人間の明示的な承認が必要です。[構成と制約](docs/architecture.ja.md#18-ver2-のスキルとプラグイン)も参照してください。
 
 [小型Picoの比較事例：2枚重ねのPR8と1枚統合のQ9](docs/reference-cases/pico-pr8-q9.md)では、
 外接体積の削減率が部品付き基板で40.4%、相手プラグ外装を含めると3.5%でした。
 Q9の6層HDIは別の工法仮説で、同梱の簡易探索による自動配線結果ではありません。
-
-「もっともらしい回路を AI に書かせる」ことが目的ではありません。設計者とは別のレビュー担当が誤りを探し、
-何を、なぜ、どの根拠で決め、誰が承認したかを後から追跡できる開発プロセスを提供します。
-
-## はじめに
 
 - **ドキュメントを読む**: [日本語ガイド一覧](docs/README.ja.md)／[英語ガイド一覧](docs/README.md)。
   説明文は言語別に分け、設計記録とエージェントの実行規約は共通の原本を参照します。
@@ -41,10 +85,9 @@ Q9の6層HDIは別の工法仮説で、同梱の簡易探索による自動配�
   ダッシュボードの UI は EN/JA 切り替えに対応します。設計記録の本文は自動翻訳しません。
   [現在のRev5 v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)は
   外側からの段階表示と実収録Blender動画6本を同梱します。WIP / NOT ASSEMBLY READYです。
-- **部品配置で学ぶ**: [アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)。
-  焼きなまし法と量子アニーリングの動画2本、動かせる例題と練習問題があります。
-  2部品の架空の教材で、Picoの比較事例とは別です。
-  [英語版のリポジトリ](https://github.com/ktanino10/pcb-annealing-lab-en)も参照できます。
+- **スキルの補助教材**: [日本語のアニーリング入門（2本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)／
+  [英語の入門・Pico 事例（8本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/)。
+  2部品を動かす練習問題は動画を再生せずに試せます。Pico の配線結果や量子実機の測定値ではありません。
 
 ## エージェント（14役）
 

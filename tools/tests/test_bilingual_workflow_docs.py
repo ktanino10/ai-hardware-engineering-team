@@ -37,6 +37,7 @@ class Page(html.parser.HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.lang = None
+        self.ids = set()
         self.links = []
         self.local_assets = []
         self.videos = []
@@ -46,6 +47,8 @@ class Page(html.parser.HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
         if tag == "html":
             self.lang = attrs.get("lang")
         if tag == "main":
@@ -54,6 +57,10 @@ class Page(html.parser.HTMLParser):
             self.links.append(attrs.get("href", ""))
         if tag == "link":
             self.local_assets.append(attrs.get("href", ""))
+        if tag == "script" and "src" in attrs:
+            self.local_assets.append(attrs["src"])
+        if "data-poster" in attrs:
+            self.local_assets.append(attrs["data-poster"])
         if tag == "video":
             self.videos.append(attrs)
         if tag == "track":
@@ -118,6 +125,20 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
                             anchors(destination.read_text(encoding="utf-8")),
                         )
 
+    def test_reader_skill_links_match_the_portable_plugin(self):
+        expected = {
+            path.relative_to(ROOT).as_posix()
+            for path in (ROOT / "plugins/hardware-maker-toolkit/skills").glob("*/SKILL.md")
+        }
+        prefix = "https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/"
+        for suffix in ("", ".ja"):
+            with self.subTest(edition=suffix):
+                readme = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+                landing = Page((ROOT / f"visualization/index{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(set(re.findall(r"\]\(([^)\s]+/SKILL\.md)\)", readme)), expected)
+                self.assertEqual({link for link in landing.links if link.endswith("/SKILL.md")},
+                                 {prefix + name for name in expected})
+
     def test_pages_routes_stay_inside_uploaded_directory(self):
         pages_root = ROOT / "visualization"
         for lang, filename, other in (
@@ -131,13 +152,23 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
                 self.assertIn(other, page.links)
                 self.assertIn(f"dashboard/index.html?lang={lang}", page.links)
                 self.assertIn("annealing/index.html", page.links)
+                self.assertIn("annealing/en/index.html", page.links)
+
+        for filename in ("index.html", "index.ja.html", "annealing/index.html", "annealing/en/index.html"):
+            source = pages_root / filename
+            page = Page(source.read_text(encoding="utf-8"))
+            with self.subTest(page=filename):
                 for target in page.links + page.local_assets:
                     url = urllib.parse.urlsplit(target)
                     if url.scheme or url.netloc:
                         continue
-                    path = (pages_root / url.path).resolve()
+                    self.assertTrue(url.path or url.fragment, target)
+                    path = (source.parent / url.path).resolve() if url.path else source
                     self.assertTrue(path.is_relative_to(pages_root), target)
                     self.assertTrue(path.is_file(), target)
+                    if url.fragment:
+                        destination = page if path == source else Page(path.read_text(encoding="utf-8"))
+                        self.assertIn(url.fragment, destination.ids, target)
 
     def test_japanese_annealing_lessons_have_local_media_and_both_return_links(self):
         path = ROOT / "visualization/annealing/index.html"
@@ -145,17 +176,44 @@ class BilingualWorkflowDocsTests(unittest.TestCase):
         self.assertEqual(lesson.lang, "ja")
         self.assertIn("../index.html", lesson.links)
         self.assertIn("../index.ja.html", lesson.links)
+        self.assertIn("../index.ja.html#setup", lesson.links)
+        self.assertIn("en/index.html", lesson.links)
+        self.assertTrue({"classical", "quantum", "practice", "routing", "references"} <= lesson.ids)
         self.assertEqual(len(lesson.videos), 2)
         self.assertEqual(len(lesson.tracks), 2)
         for name, video, track in zip(("classical", "quantum"), lesson.videos, lesson.tracks):
             with self.subTest(lesson=name):
                 self.assertTrue({"controls", "muted", "playsinline"} <= video.keys())
                 self.assertNotIn("autoplay", video)
+                self.assertEqual(video["preload"], "none")
                 self.assertEqual((track["kind"], track["srclang"]), ("captions", "ja"))
                 for asset, suffix in ((video["src"], ".mp4"), (video["poster"], ".png"),
                                       (track["src"], ".vtt")):
                     self.assertEqual(asset, name + suffix)
                     self.assertTrue((path.parent / asset).is_file(), asset)
+
+    def test_english_lessons_offer_matching_media_without_a_preselected_movie(self):
+        path = ROOT / "visualization/annealing/en/index.html"
+        lesson = Page(path.read_text(encoding="utf-8"))
+        self.assertEqual(lesson.lang, "en")
+        self.assertIn("../index.html", lesson.links)
+        self.assertIn("../../index.html#setup", lesson.links)
+        video, = lesson.videos
+        track, = lesson.tracks
+        self.assertTrue({"controls", "muted", "playsinline"} <= video.keys())
+        self.assertFalse({"autoplay", "src", "poster"} & video.keys())
+        self.assertEqual(video["preload"], "none")
+        self.assertEqual((track["kind"], track["srclang"]), ("captions", "en"))
+        self.assertNotIn("default", track)  # The videos already have on-screen subtitles.
+        titles = {"classical", "quantum", "01-footprint", "02-routing", "03-layers",
+                  "04-height", "05-assembly", "06-overview"}
+        for folder, extension in (("media", "mp4"), ("media", "vtt"), ("media", "png"), ("notes", "txt")):
+            with self.subTest(extension=extension):
+                expected = {f"{folder}/{name}.{extension}" for name in titles}
+                links = lesson.links + lesson.local_assets
+                self.assertEqual({url for url in links if url.endswith("." + extension)}, expected)
+                self.assertEqual({p.relative_to(path.parent).as_posix()
+                                  for p in (path.parent / folder).glob(f"*.{extension}")}, expected)
 
     def test_firmware_direction_command_keeps_preconditions_in_table_cell(self):
         text = (ROOT / "docs/bench-imu-01-firmware.ja.md").read_text(encoding="utf-8")

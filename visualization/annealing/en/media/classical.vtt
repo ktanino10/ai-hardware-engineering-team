@@ -1,0 +1,239 @@
+WEBVTT
+
+1
+00:00:01.667 --> 00:00:04.667
+Your job is to make these wires shorter.
+
+2
+00:00:04.667 --> 00:00:07.208
+Would you ever make them longer on purpose?
+
+3
+00:00:07.208 --> 00:00:09.417
+Meet the two parts, A and B.
+
+4
+00:00:09.417 --> 00:00:14.000
+Each can slide left or right. The terminals on the right stay put.
+
+5
+00:00:14.000 --> 00:00:17.208
+Each part has one blue wire to a terminal.
+
+6
+00:00:17.208 --> 00:00:20.000
+Two gold wires connect the parts to each other.
+
+7
+00:00:20.000 --> 00:00:24.250
+Count horizontal and vertical steps. No diagonals.
+
+8
+00:00:24.250 --> 00:00:27.125
+Both blue wires are four squares long.
+
+9
+00:00:27.125 --> 00:00:29.417
+Each gold wire adds two more.
+
+10
+00:00:29.417 --> 00:00:31.875
+That gives us a total of 12 points.
+
+11
+00:00:31.875 --> 00:00:36.417
+Slide A to the right. The top blue wire gets two squares shorter.
+
+12
+00:00:36.417 --> 00:00:39.167
+But both gold wires get two squares longer.
+
+13
+00:00:39.167 --> 00:00:41.167
+Now the score is 14.
+
+14
+00:00:41.167 --> 00:00:44.292
+Moving B first would also give us 14.
+
+15
+00:00:44.292 --> 00:00:47.792
+If we move one part at a time and only accept improvements,
+
+16
+00:00:47.792 --> 00:00:51.167
+we're stuck at 12. That's a local minimum.
+
+17
+00:00:51.167 --> 00:00:53.500
+Let's try the move that looks wrong.
+
+18
+00:00:53.500 --> 00:00:56.625
+Keep A on the right and slide B over to join it.
+
+19
+00:00:56.625 --> 00:00:58.667
+What score do you get now?
+
+20
+00:01:00.750 --> 00:01:03.625
+All four wires are now two squares long.
+
+21
+00:01:03.625 --> 00:01:07.042
+That's just eight points, the best of all four layouts.
+
+22
+00:01:07.042 --> 00:01:12.042
+The only way from 12 to eight, one part at a time, is through 14.
+
+23
+00:01:12.042 --> 00:01:15.625
+We need a rule that sometimes lets us take a worse move.
+
+24
+00:01:15.625 --> 00:01:18.833
+That's the idea behind simulated annealing.
+
+25
+00:01:18.833 --> 00:01:23.625
+Start by exploring freely. Then gradually become more selective.
+
+26
+00:01:23.625 --> 00:01:28.042
+Flip a fair coin to choose A or B, then switch its position.
+
+27
+00:01:28.042 --> 00:01:31.625
+If the score drops or stays the same, keep the move.
+
+28
+00:01:31.625 --> 00:01:36.125
+For an uphill move, divide the extra cost by the temperature.
+
+29
+00:01:36.125 --> 00:01:39.000
+Change the sign and take the exponential.
+
+30
+00:01:39.000 --> 00:01:41.750
+That gives the chance of accepting this move.
+
+31
+00:01:41.750 --> 00:01:46.125
+Our move from 12 to 14 costs two extra points.
+
+32
+00:01:46.125 --> 00:01:51.542
+At a temperature of four, the chance
+of accepting it is about 60.7 percent.
+
+33
+00:01:51.542 --> 00:01:53.625
+Lower the temperature to one.
+
+34
+00:01:53.625 --> 00:01:59.042
+For exactly the same move, the chance drops to about 13.5 percent.
+
+35
+00:01:59.042 --> 00:02:04.500
+Draw a random number between zero and one. Say it's 0.40.
+
+36
+00:02:04.500 --> 00:02:07.083
+At the higher temperature, we take the move.
+
+37
+00:02:07.083 --> 00:02:09.500
+At the lower one, we stay put.
+
+38
+00:02:09.500 --> 00:02:12.958
+At 14, moving the other part gets us to eight.
+
+39
+00:02:12.958 --> 00:02:16.542
+Keep a record of the best layout as you cool the search.
+
+40
+00:02:16.542 --> 00:02:19.708
+A limited run can still miss the best answer.
+
+41
+00:02:19.708 --> 00:02:23.833
+The name comes from heating metal and letting it cool slowly.
+
+42
+00:02:23.833 --> 00:02:26.750
+In our search, temperature is just a number.
+
+43
+00:02:26.750 --> 00:02:28.833
+Nothing on the board gets hot.
+
+44
+00:02:28.833 --> 00:02:33.917
+In semiconductor manufacturing, annealing really does involve heat.
+
+45
+00:02:33.917 --> 00:02:38.125
+After ions are implanted in silicon, a short heat treatment
+
+46
+00:02:38.125 --> 00:02:41.542
+can repair crystal damage and activate the dopants.
+
+47
+00:02:41.542 --> 00:02:46.042
+Back to the puzzle. Remove one gold wire and start on the left.
+
+48
+00:02:46.042 --> 00:02:49.958
+If you move just A to the right, does the score still go up?
+
+49
+00:02:52.042 --> 00:02:55.167
+This time, the score goes from ten to ten.
+
+50
+00:02:55.167 --> 00:02:59.542
+The shorter blue wire exactly offsets the longer gold wire.
+
+51
+00:02:59.542 --> 00:03:02.792
+A tie is allowed, so we can go on to six.
+
+52
+00:03:02.792 --> 00:03:08.333
+In a separate Pico board study, we
+moved two resistors and two capacitors.
+
+53
+00:03:08.333 --> 00:03:11.958
+The search kept some moves that made the placement score worse.
+
+54
+00:03:11.958 --> 00:03:16.458
+Once the parts were in place, we charged a toll for crowded paths.
+
+55
+00:03:16.458 --> 00:03:19.000
+That steered traces away from each other.
+
+56
+00:03:19.000 --> 00:03:22.000
+A routing toll is not an annealing temperature.
+
+57
+00:03:22.000 --> 00:03:25.917
+So a longer wire can be a step toward a shorter layout.
+
+58
+00:03:25.917 --> 00:03:29.000
+In the quantum lesson, we'll keep the same four scores
+
+59
+00:03:29.000 --> 00:03:30.833
+and change how we search.

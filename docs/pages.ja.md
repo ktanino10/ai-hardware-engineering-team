@@ -1,10 +1,13 @@
-# 公開ビューアーの使い方
+# スキルと公開ビューアーの使い方
 
 [English](pages.md) | [日本語](pages.ja.md) | [ガイド一覧](README.ja.md)
 
 [日本語の紹介](https://ktanino10.github.io/ai-hardware-engineering-team/index.ja.html)または
 [英語の紹介](https://ktanino10.github.io/ai-hardware-engineering-team/)から開きます。
-紹介文を分けても、ビューアーと設計データは共通です。
+どちらも最初に同じ[汎用スキル15件](../plugins/hardware-maker-toolkit/skills/)を案内します。
+目的に合うものを選び、[CLI の利用手順と依頼例](../README.ja.md#github-copilot-cli)を参照してください。
+リポジトリ内では手動導入不要です。別のプロジェクトではビューアーや動画を取得せずに使えます。
+[全件のカタログ](skills-catalog.ja.md)にはプラグイン対象外の固有ワークフロー17件も含みます。
 
 ## ローカルで開く
 
@@ -21,14 +24,19 @@ Ctrl+C で終了します。ビルドは不要です。組立ビューアーの 
 
 ## 焼きなまし法と量子アニーリング
 
-[アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)は、
-架空の部品2個を使う日本語講座です。AとBを1個ずつ動かし、計算欄を開くと全4通りの点数を確認できます。
+[アニーリング入門](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)と
+[英語版](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/)は同じ架空の部品2個を使います。
+AとBを1個ずつ動かし、計算欄を開くと全4通りの点数を確認できます。
 古典編は提案された一手の受理率、量子編は理想的な閉鎖系の最終読み出し確率です。
 処理速度の比較や実機測定、Picoの比較事例の結果ではありません。
 
-ローカルでは上記サーバーの `/annealing/` で、動画2本と日本語字幕を確認できます。
-どちらも再生ボタンで開始し、初期設定はミュート・音量0です。音を聞くにはプレーヤーで
-ミュートを解除し、音量を調整してください。
+ローカルでは `/annealing/` が日本語の入門2本と字幕、`/annealing/en/` が英語の入門2本と
+Pico 事例6本（英語音声・字幕・書き起こし）です。見たい動画を選んで再生してください。
+自動再生はせず、初期設定はミュート・音量0です。練習問題だけでも試せます。
+
+配置と配線の比較には [kicad-compact-lab](../plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)、
+プラグと線束の隙間の確認には [fusion-harness-lab](../plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md) を使います。
+[Pico 事例](reference-cases/pico-pr8-q9.md)は検討中の例であり、製造・通電の承認ではありません。
 
 ## 現在の Rev5 WIP 参照図
 

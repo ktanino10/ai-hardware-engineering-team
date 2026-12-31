@@ -1,10 +1,14 @@
-# Using the public visualizations
+# Using the skills and public visualizations
 
 [English](pages.md) | [日本語](pages.ja.md) | [Guide index](README.md)
 
 Open the [English landing page](https://ktanino10.github.io/ai-hardware-engineering-team/)
 or its [Japanese edition](https://ktanino10.github.io/ai-hardware-engineering-team/index.ja.html).
-Both route to the same viewers and the same engineering data.
+Both start with the same [15 portable skills](../plugins/hardware-maker-toolkit/skills/).
+Choose a task, then follow the [CLI instructions and examples](../README.md#github-copilot-cli).
+No manual setup is needed inside this repository. Other projects can fetch
+the plugin without the viewers or lessons. The [full catalog](skills-catalog.md)
+also lists the 17 project workflows, which are not part of the plugin.
 
 ## Run locally
 
@@ -22,16 +26,23 @@ This is not an offline guarantee for those historical viewers.
 
 ## Simulated and quantum annealing
 
-The [Japanese lessons](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
+The [English lessons](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/)
+and [Japanese lessons](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
 use the same fictional two-part problem. Move A and B one at a time, then
 expand the calculation to check all four costs. The classical example gives
 the acceptance probability of one proposed move; the quantum example gives
 a final readout probability in an ideal closed model. Neither is a speed
 comparison, a hardware measurement or a result from the Pico case study.
 
-Open `/annealing/` on the local server above for the two videos and Japanese
-captions. Start each video with its play control. Both start muted at zero
-volume; use the player controls to turn on sound and adjust the volume.
+Open `/annealing/en/` for two lessons and six Pico case videos with English
+audio, captions and transcripts, or `/annealing/` for the two Japanese lessons
+and captions. Choose a lesson and press Play. No video autoplays; sound starts
+muted at zero volume. The exercises work without playing a video.
+
+Use [kicad-compact-lab](../plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)
+to compare placement and routing, and [fusion-harness-lab](../plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md)
+to check plug and cable clearance. The [Pico study](reference-cases/pico-pr8-q9.md)
+is a WIP example, not fabrication or power-on approval.
 
 ## Current Rev5 WIP reference
 

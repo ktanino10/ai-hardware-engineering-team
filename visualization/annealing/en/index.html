@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>PCB placement and fit | Hardware Maker Toolkit</title>
+  <meta name="description" content="Try a two-part placement puzzle and explore the Pico design study with eight optional English videos, captions and transcripts.">
+  <link rel="icon" href="data:,">
+  <link rel="alternate" hreflang="ja" href="../index.html">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../lesson.js" defer></script>
+</head>
+<body>
+  <header>
+    <span>AI Hardware Engineering Team</span>
+    <nav aria-label="Index and language">
+      <a href="../../index.html">English index</a>
+      <a href="../../index.ja.html" lang="ja">日本語の目次</a>
+      <a href="../index.html" lang="ja" hreflang="ja">日本語の講座</a>
+    </nav>
+  </header>
+  <main>
+    <aside class="toolkit" aria-label="Related skills">
+      <nav aria-label="Use the skills">
+        <a href="../../index.html#setup">Get and use the skills</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/tree/main/plugins/hardware-maker-toolkit">hardware-maker-toolkit source</a>
+      </nav>
+      Compare placements and routes with <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md">kicad-compact-lab</a>.
+      Check cable bends and clearances with <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md">fusion-harness-lab</a>.
+      These optional examples do not authorize fabrication or power-on.
+    </aside>
+    <div class="intro" id="puzzle">
+      <div>
+        <h1>PCB placement and fit</h1>
+        <p class="question">12 → 14 → 8 points.<br>Why accept 14?</p>
+        <p>Move one part at a time. A and B start on the left (0). The blue wires run to fixed terminals P and Q. The two gold wires connect A to B. Each horizontal or vertical step costs one point.</p>
+        <p>Move A to the right (1). How much shorter is its blue wire? What happens to both gold wires?</p>
+        <nav aria-label="Practice and examples">
+          <a href="#practice">Exercises</a>
+          <a href="#videos">Annealing lessons</a>
+          <a href="#case">Pico study</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 208" role="img" aria-labelledby="board-title">
+          <title id="board-title">A and B are on the left. P and Q are fixed.</title>
+          <text x="40" y="19">Left 0</text>
+          <text x="160" y="19">Right 1</text>
+          <text x="280" y="19">Fixed</text>
+          <path class="grid" d="M40 56H280M40 116H280M40 176H280M40 56V176M100 56V176M160 56V176M220 56V176M280 56V176"/>
+          <g class="slots">
+            <circle cx="40" cy="56" r="16"/><circle cx="40" cy="176" r="16"/>
+            <circle cx="160" cy="56" r="16"/><circle cx="160" cy="176" r="16"/>
+          </g>
+          <path id="terminals" d="M40 56H280M40 176H280"/>
+          <defs><path id="pair" d="M40 56V116H40V176"/></defs>
+          <use href="#pair" class="double"/>
+          <use href="#pair" class="gap"/>
+          <g class="fixed">
+            <rect x="264" y="40" width="32" height="32" rx="3"/>
+            <rect x="264" y="160" width="32" height="32" rx="3"/>
+            <text x="280" y="62">P</text><text x="280" y="182">Q</text>
+          </g>
+          <g id="part-a" transform="translate(40 56)"><circle r="19"/><text y="6">A</text></g>
+          <g id="part-b" transform="translate(40 176)"><circle r="19"/><text y="6">B</text></g>
+        </svg>
+        <output id="score" aria-live="polite">Layout 00: 4 + 4 + 2×2 = 12 points</output>
+        <div id="moves" hidden>
+          <button id="move-a" type="button">Move A right</button>
+          <button id="move-b" type="button">Move B right</button>
+          <button id="reset" type="button">Reset</button>
+          <label>Scoring rule
+            <select id="rule">
+              <option value="two">Two gold wires</option>
+              <option value="one">One gold wire</option>
+              <option value="five">Two wires, +5 if A is right</option>
+              <option value="four">Two wires, +4 if A is right</option>
+            </select>
+          </label>
+        </div>
+        <figcaption>Fictional placement costs, not PCB routes or measured temperatures.</figcaption>
+      </figure>
+    </div>
+
+    <section id="practice">
+      <h2>Try a different scoring rule</h2>
+      <p>With two gold wires, can you go from 12 to 8 without first increasing the score? Switch to one gold wire. Does the first move still cost extra, and what is the new minimum?</p>
+      <p>Return to two wires. Which layout wins if A costs five extra points near an imaginary heat source on the right? What if the penalty is four?</p>
+      <details>
+        <summary>Check the four layouts</summary>
+        <p>Let <var>x</var> and <var>y</var> be the positions of A and B. The blue wires cost 4 − 2x and 4 − 2y. Each gold wire costs 2 + 2|x − y|. With two gold wires the total is <strong>12 + 2x + 2y − 8xy</strong>.</p>
+        <table>
+          <caption>Lower scores are better. The first digit is A.</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">00</th><th scope="col">01</th><th scope="col">10</th><th scope="col">11</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Two wires</th><td>12</td><td>14</td><td>14</td><td>8</td></tr>
+            <tr><th scope="row">One wire</th><td>10</td><td>10</td><td>10</td><td>6</td></tr>
+            <tr><th scope="row">Two, +5x</th><td>12</td><td>14</td><td>19</td><td>13</td></tr>
+            <tr><th scope="row">Two, +4x</th><td>12</td><td>14</td><td>18</td><td>12</td></tr>
+          </tbody>
+        </table>
+        <p>Both first moves cost two extra points under the original rule. With one wire either is a tie. A five-point penalty makes 00 best; a four-point penalty ties 00 and 11.</p>
+      </details>
+    </section>
+
+    <section id="videos">
+      <h2>Simulated and quantum annealing</h2>
+      <p>Choose a title, then press Play. Each selection starts muted at zero volume. All eight videos have English narration and on-screen subtitles. An optional caption track and a transcript with chapter times are available for each.</p>
+      <template id="film-player">
+        <div class="player">
+          <video controls muted playsinline preload="none">
+            <track kind="captions" srclang="en" label="English">
+          </video>
+          <div class="audio">
+            <button class="sound" type="button" hidden>Sound on</button>
+            <span class="note">English audio · CC</span>
+          </div>
+          <p role="alert" hidden>Playback failed. Use the MP4 or transcript link below.</p>
+        </div>
+      </template>
+      <details name="film" id="classical" data-poster="media/classical.png">
+        <summary>Simulated annealing: why a longer wire can help <time datetime="PT3M35S">3:35</time></summary>
+        <p>For symmetric moves, accept a two-point increase with probability exp(−2/T). A draw of 0.40 passes at T = 4 (60.7%) but not at T = 1 (13.5%). The temperature is a search parameter, unlike the actual heat used to anneal silicon.</p>
+        <p class="resources"><a href="media/classical.mp4" download>MP4</a> · <a href="media/classical.vtt" download>Captions</a> · <a href="notes/classical.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="quantum" data-poster="media/quantum.png">
+        <summary>Quantum annealing: four layouts, two qubits <time datetime="PT4M5S">4:05</time></summary>
+        <p>In the ideal two-qubit simulation, the final probability of reading 11 is about 42.7% at τ = 1 and 97.4% at τ = 8. These durations are dimensionless, not seconds.</p>
+        <p class="resources"><a href="media/quantum.mp4" download>MP4</a> · <a href="media/quantum.vtt" download>Captions</a> · <a href="notes/quantum.txt">Transcript</a></p>
+      </details>
+      <p class="distinction">The classical probability describes <strong>one proposed move</strong>. The quantum probability describes <strong>a final readout</strong> in a numerical model. Neither is a quantum hardware measurement or a speed comparison.</p>
+    </section>
+
+    <section id="case">
+      <h2>Pico study: from board area to assembly</h2>
+      <p>Placement and routing are separate tasks. Even a routed board may not fit once a plug, cable or tool is in the way. The <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/reference-cases/pico-pr8-q9.md" hreflang="ja">PR8 and Q9 study (Japanese)</a> compares different design assumptions, not the puzzle above. The bundled two-layer search does not route the six-layer HDI proposal.</p>
+      <p><strong>WIP — NOT ASSEMBLY READY.</strong> The illustrations do not verify physical continuity, safe operation, manufacturability or assembly access.</p>
+      <details name="film" id="footprint" data-poster="media/01-footprint.png">
+        <summary>01 · A smaller PCB that no longer fits <time datetime="PT42S">0:42</time></summary>
+        <p class="resources"><a href="media/01-footprint.mp4" download>MP4</a> · <a href="media/01-footprint.vtt" download>Captions</a> · <a href="notes/01-footprint.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="routing" data-poster="media/02-routing.png">
+        <summary>02 · When the shortest trace gets in the way <time datetime="PT46S">0:46</time></summary>
+        <p class="resources"><a href="media/02-routing.mp4" download>MP4</a> · <a href="media/02-routing.vtt" download>Captions</a> · <a href="notes/02-routing.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="layers" data-poster="media/03-layers.png">
+        <summary>03 · Why two more layers were not enough <time datetime="PT44S">0:44</time></summary>
+        <p class="resources"><a href="media/03-layers.mp4" download>MP4</a> · <a href="media/03-layers.vtt" download>Captions</a> · <a href="notes/03-layers.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="height" data-poster="media/04-height.png">
+        <summary>04 · The plug that changed the result <time datetime="PT42S">0:42</time></summary>
+        <p class="resources"><a href="media/04-height.mp4" download>MP4</a> · <a href="media/04-height.vtt" download>Captions</a> · <a href="notes/04-height.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="assembly" data-poster="media/05-assembly.png">
+        <summary>05 · Can the tool reach the screw? <time datetime="PT1M28S">1:28</time></summary>
+        <p class="resources"><a href="media/05-assembly.mp4" download>MP4</a> · <a href="media/05-assembly.vtt" download>Captions</a> · <a href="notes/05-assembly.txt">Transcript</a></p>
+      </details>
+      <details name="film" id="overview" data-poster="media/06-overview.png">
+        <summary>06 · The Pico PCB redesign, from placement to fit <time datetime="PT3M47S">3:47</time></summary>
+        <p class="resources"><a href="media/06-overview.mp4" download>MP4</a> · <a href="media/06-overview.vtt" download>Captions</a> · <a href="notes/06-overview.txt">Transcript</a></p>
+      </details>
+    </section>
+
+    <section id="sources">
+      <h2>Model, sources and credits</h2>
+      <details>
+        <summary>What was simulated?</summary>
+        <p>The four states are ordered 00, 01, 10 and 11. Each starts with amplitude 1/2. X<sub>A</sub> and X<sub>B</sub> flip one bit each.</p>
+        <p class="formula">H(s) = −(1 − s)(X<sub>A</sub> + X<sub>B</sub>) + s diag(12, 14, 14, 8)</p>
+        <p>The example solves the Schrödinger equation on an ordinary computer with ℏ = 1, s = t/τ, no noise and no intermediate measurement. The plot subtracts 12s from every energy level. The tunneling sketch is an analogy.</p>
+      </details>
+      <ul>
+        <li>Simulated annealing: <a href="https://doi.org/10.1126/science.220.4598.671">Kirkpatrick, Gelatt and Vecchi</a> · <a href="https://www.gnu.org/software/gsl/doc/html/siman.html#simulated-annealing-algorithm">GNU Scientific Library</a></li>
+        <li>Quantum annealing: <a href="https://arxiv.org/abs/cond-mat/9804280">Kadowaki and Nishimori</a> · D-Wave <a href="https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html">QUBO and Ising models</a>, <a href="https://docs.dwavequantum.com/en/latest/quantum_research/annealing.html">annealing controls</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html">SciPy numerical integration</a></li>
+        <li>Silicon processing: <a href="https://doi.org/10.1063/1.3079524">Kwok et al.</a> · <a href="https://matfab.research.uiowa.edu/rapid-thermal-processing-mti-rtp-annealer">University of Iowa MATFab</a></li>
+        <li>Project references: <a href="https://garchiving.com/summary-of-self-balancing-cube/">imo Lab.</a> · <a href="https://www.youtube.com/shorts/D3SNKl6_8H4">Bambi</a> · <a href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html">KiCad PCB Editor</a></li>
+      </ul>
+      <p>American English narration: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M v1.0, Heart</a> (synthetic). Music: <em>Pin Pitch</em>, an original instrumental. The diagrams and numerical plots were created for these examples.</p>
+      <p>The earlier PR8 exploded view is a reversed Autodesk Fusion export. Q9 uses separate project views from KiCad, FreeCAD and Blender. Pico WH reference: Peter S. Hollander, KiCad RaspberryPi_Pico_WH.step, <a href="https://www.kicad.org/libraries/license/">CC BY-SA 4.0 with the KiCad design exception</a>. No library files are included.</p>
+    </section>
+  </main>
+</body>
+</html>

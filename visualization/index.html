@@ -3,15 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Hardware Engineering Team — Visualizations</title>
+<title>Hardware Maker Toolkit — AI Hardware Engineering Team</title>
+<meta name="description" content="Choose from 15 GitHub Copilot skills for PCB layout, enclosures, firmware and simulation. Load the toolkit for one session without downloading the videos.">
 <link rel="alternate" hreflang="ja" href="index.ja.html">
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
   <main class="wrap">
-    <nav aria-label="Language"><a href="index.html" lang="en" aria-current="page">English</a> | <a href="index.ja.html" lang="ja">日本語</a></nav>
-    <h1>AI Hardware Engineering Team</h1>
-    <p class="sub">Current Rev5 WIP reference, annealing lessons and historical Bench-IMU-01 examples.</p>
+    <header>
+      <a href="https://github.com/ktanino10/ai-hardware-engineering-team">AI Hardware Engineering Team</a>
+      <nav aria-label="Language"><a href="index.html" lang="en" aria-current="page">English</a> | <a href="index.ja.html" lang="ja">日本語</a></nav>
+    </header>
+    <h1 id="skills">Hardware Maker Toolkit</h1>
+    <p>Compare board layouts, check cable clearances or plan a bench test. Choose from 15 GitHub Copilot skills. English and Japanese use the same files and IDs.</p>
+    <nav class="jump" aria-label="Toolkit">
+      <a href="#setup">Use the skills</a>
+      <a href="https://github.com/ktanino10/ai-hardware-engineering-team/tree/main/plugins/hardware-maker-toolkit">Plugin source</a>
+      <a href="#prompts">Example requests</a>
+      <a href="#viewers">Project viewers</a>
+    </nav>
+    <nav class="skill-map" aria-label="15 portable skills">
+      <div>
+        <h2>PCB layout and review</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md">kicad-compact-lab</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-library-parts/SKILL.md">kicad-library-parts</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md">pcb-routing-guidelines</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md">kicad-cli-verification</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md">pcb-layout-review</a>
+      </div>
+      <div>
+        <h2>Enclosures and wiring</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md">fusion-harness-lab</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md">ecad-mcad-exchange</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md">parametric-cad-modeling</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md">freecad-automation</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md">fdm-design-for-printing</a>
+      </div>
+      <div>
+        <h2>Simulation and test prep</h2>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md">spice-circuit-simulation</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md">mujoco-cross-check</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md">pcb-fabrication-output</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/embedded-build-flash/SKILL.md">embedded-build-flash</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md">board-bringup-test</a>
+      </div>
+    </nav>
+    <p class="note">The <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/skills-catalog.md">full catalog by discipline</a> also includes 17 project workflows. They stay in this repository, outside the plugin.</p>
+
+    <section id="setup">
+      <h2>Use the skills</h2>
+      <p><strong>Inside this repository:</strong> no manual installation. Ask the agent to read the linked <code>SKILL.md</code> directly.</p>
+      <p><strong>In another project:</strong> start at that project's root in a POSIX shell. Use Git with sparse checkout and a Copilot CLI showing <code>--plugin-dir</code> in <code>copilot --help</code>. Pick an unused sibling directory. This gets the toolkit without the videos.</p>
+      <pre><code>git clone --filter=blob:none --depth 1 --sparse \
+  https://github.com/ktanino10/ai-hardware-engineering-team.git ../hardware-skills &amp;&amp;
+git -C ../hardware-skills sparse-checkout set plugins/hardware-maker-toolkit</code></pre>
+      <p>Review the checkout. In the same shell, check for all 15 IDs with <code>source: "plugin"</code>, <code>enabled: true</code> and paths under that checkout. Other skills may also appear.</p>
+      <pre><code>copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit skill list --json</code></pre>
+      <p>Start Copilot from your project and type <code>/skills list</code> in the session:</p>
+      <pre><code>copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit</code></pre>
+      <p class="note">Repeat the last command for each session. <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli">This does not install the plugin</a>. <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins">Direct installs are deprecated</a>. Follow your organization's policy on local plugins.</p>
+    </section>
+    <section id="prompts">
+      <h2>Example requests</h2>
+      <p>Try either synthetic example with Python 3.10+ and no CAD software.</p>
+      <blockquote>Use <code>kicad-compact-lab</code> with its <code>compact-1</code> example. Keep Port fixed and compare the base and small outlines by area and unrouted endpoints. Don't edit the board.</blockquote>
+      <blockquote>Use <code>fusion-harness-lab</code> with its <code>references/example.json</code>. Can the encoder cable avoid the wheel sweep and tool space while respecting the bend radius? Leave pin assignments unverified.</blockquote>
+      <p class="note">For real designs, keep connector positions tied to the board revision. Models do not verify physical continuity. Independent review and human approval are still required before fabrication or power-on.</p>
+      <p><strong>Optional practice:</strong> try the two-part placement puzzle without playing a video. <a href="annealing/en/index.html" hreflang="en">English annealing lessons and Pico study (8 videos)</a> · <a href="annealing/index.html" hreflang="ja" lang="ja">日本語のアニーリング入門（2本）</a></p>
+    </section>
+
+    <h2 id="viewers">Project viewers</h2>
     <p>Explore the circuit, mechanical parts and project records. These viewers explain recorded artifacts; they are not proof of current physical fit, safe operation or Design Complete.</p>
     <p><a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/README.md">English documentation</a> · <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/pages.md">How to read these viewers</a></p>
     <div class="cards">
@@ -22,10 +83,6 @@
       <a class="card" href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/docs/rev5-offline-tools-release/README.md">
         <div class="t">Rev5 Offline IMU Analysis + C1 Summary</div>
         <div class="d">Runnable Python CLI, exact synthetic fixture and 14 original tests; standard library only, no firmware. Reports disagreement, not sensor health or control. C1: 10 candidates, 2 unknown-product requirements, 23 gaps, 103 observations, 0 adopted; quantity UNKNOWN, not orderable. Opens the repository guide.</div>
-      </a>
-      <a class="card" href="annealing/index.html" hreflang="ja">
-        <div class="t">Placement puzzle — Simulated and quantum annealing</div>
-        <div class="d">Two video lessons in Japanese. Move two parts, score all four placements and explore why a longer first move can lead to a shorter result. This is a teaching model, not a routed board.</div>
       </a>
       <a class="card" href="circuit-viewer/index.html">
         <div class="t">Historical Bench Example — Circuit &amp; Current Flow</div>

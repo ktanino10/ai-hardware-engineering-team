@@ -86,8 +86,8 @@
     },
     {
       "path": "docs/pages.ja.md",
-      "bytes": 15322,
-      "sha256": "e47c8f4f608d65bf2d585002c2a8ea2582397727508e186ccbcb86a34b01feff",
+      "bytes": 16288,
+      "sha256": "5e0de9b3004bcc23e4c86c8c56e19dd9b5bfc9a7604b037639579c4af927e5c9",
       "prior_publication_support": {
         "bytes": 14509,
         "sha256": "50627b8d8746e0cc7c9c8478a55411933bc4f193ea4d5f5f53eb65e0b3804e42",
@@ -97,8 +97,8 @@
     },
     {
       "path": "docs/pages.md",
-      "bytes": 8102,
-      "sha256": "fac1fa8355cac3308a8ad50ace4ebdb9c7017e1f495319d750907bf58b4abfed",
+      "bytes": 8998,
+      "sha256": "324e18e0fe2f6754ad64440de920c5249b6669414e426b7f640ba4ed93c5f268",
       "prior_publication_support": {
         "bytes": 7377,
         "sha256": "3b665af61613543a78be18f61f4865b2bfcefc6b1c81a6b866880eead50daa1c",
@@ -249,8 +249,8 @@
     },
     {
       "path": "visualization/index.html",
-      "bytes": 4567,
-      "sha256": "8bb4e90084dd96ee6db64523408f3a1e31ac7c3304195797ee9bca474fd71130",
+      "bytes": 11042,
+      "sha256": "43fc017bddb972082b89940b5623c3696d119f0eb3569171e2b5af6821430246",
       "prior_publication_support": {
         "bytes": 4176,
         "sha256": "2d98dfad1de48e7df26072923083ad5f1925121f811990df901141abf74663f4",
@@ -260,8 +260,8 @@
     },
     {
       "path": "visualization/index.ja.html",
-      "bytes": 5057,
-      "sha256": "e6756f0e809bbb8e6a80b261e1611f7210f9a7c6870568ae4f18cbeecfddbabc",
+      "bytes": 12075,
+      "sha256": "5d10b258afd4c7e2d7487d961d6aa7dd6d6a01f1b33c9ced9225f8934399346d",
       "prior_publication_support": {
         "bytes": 4627,
         "sha256": "2000b5ee8db17d77b33323001fbf84a8fc7e51465d1ca7d053e553c0483db8a5",

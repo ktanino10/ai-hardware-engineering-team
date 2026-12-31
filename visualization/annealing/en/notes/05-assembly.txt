@@ -1,0 +1,50 @@
+05  |  Can the tool reach the screw?
+
+Chapters
+00:00    The old stack
+00:24    The new support
+00:38    Tool access and USB
+00:52    The insertion path
+01:08    Unverified assumptions
+
+Narration
+
+00:01    Can you reach this screw?
+The screw fits. The tool doesn't. Once the frame is closed, the motor blocks the tool.
+
+00:07    The original two-board stack
+Start with the earlier design in Autodesk Fusion. You're watching an exploded view play in reverse.
+
+00:14    Watch the parts come together
+The support goes under the boards. The sensor mount sits above them.
+
+00:18    A view is not a procedure
+That shows where everything belongs. It doesn't prove we can assemble the parts in that order.
+
+00:24    Switch to the single board
+Now try the single board on the earlier support. The upper right hole no longer lines up.
+
+00:30    Move the support, not the hole
+In the model, shifting the support by 11.1 millimeters cleared the washer and nut. We didn't move the hole on the board.
+
+00:38    Leave room for the tool
+On the opposite side, the motor blocks the tool. One option is to tighten that screw before the assembly goes in.
+
+00:45    A tight corner for USB
+The USB plug hits a corner on the way in. What if we connect it outside the frame instead?
+
+00:52    Tilt the assembly into place
+We tested a tilted path with the plug already in place. The rigid parts cleared each other along that path in the model.
+
+01:00    A cable can flex
+The smallest gap between two sensor wires was less than a tenth of a millimeter. Even a small shift could close it.
+
+01:08    Routing is only one check
+The board has no missing connections in KiCad. We still need to check radio performance, heat, and physical fit.
+
+01:16    The next step is verification
+Until those questions are resolved, this is a design study, not a board ready to build or power up.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.

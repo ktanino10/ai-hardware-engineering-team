@@ -7,6 +7,7 @@
 
 | ガイド | 内容 |
 |---|---|
+| [スキルの利用手順](../README.ja.md#github-copilot-cli)・[スキル一覧](skills-catalog.ja.md) | 動画なしで取得できる汎用15件とリポジトリ固有の17件の区別 |
 | [構成](architecture.ja.md) | 役割、証拠、ツールの境界、人間の承認、設計ゲート |
 | [開発フロー](workflow.ja.md) | 各段階の開始・終了条件、引き継ぎ、変更の波及 |
 | [作業実行契約](work-execution.ja.md) | 固定入力、予約、進捗、終了状態 |

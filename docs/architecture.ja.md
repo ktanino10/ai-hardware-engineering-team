@@ -352,19 +352,16 @@ Design Complete や実機承認を緩和する変更ではありません。
 App の公式設定に `enabledPlugins` はないため、未対応の設定、自動導入、
 MCP変更、フック、スキルの複製を追加していません。
 
-他の電子工作リポジトリでは現在の CLI 契約を使います。
+別プロジェクトでは [README の軽量取得・起動手順](../README.ja.md#github-copilot-cli)を使います。
+利用先とは別に取得し、検出の確認と対話起動の両方で、`plugin.json` があるディレクトリを
+[`--plugin-dir`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli)
+に指定します。読み込むのはその起動時だけです。
+[直接インストールは非推奨](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins)です。
+組織のポリシーに従ってください。プラグインにエージェント、MCP サーバー、フックは含みません。
 
-```sh
-copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
-copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-maker-toolkit
-copilot skill list --json
-```
-
-Copilot CLI 1.0.125 でのローカル導入・検出の記録は、上記2件を追加する前の13件が対象です。
-プラグインにエージェント、MCP、フックは含みません。このCLIは直接導入の将来の
-廃止を警告します。GitHub形式は新構成を含む到達可能なリビジョンが必要で、
-公開済みver2に対する検証は未実施です。タグ・リリース・マーケットプレイスの
-公開や代替MCPの導入はしていません。
+独立した利用先で Copilot CLI 1.0.89-5 と 1.0.126-4 はいずれも `--plugin-dir` 指定時に
+15件を有効なプラグインスキルとして検出し、指定なしではこの15件を検出しませんでした。
+検出の確認であり、各ツールの動作や永続導入の確認ではありません。従来の13件の記録は2件追加前のものです。
 
 `tools/check_agent_frontmatter.py` は分類語彙、配置、description、本文の長さ、
 対応・孤立、参照方向、ローカルリンク、権限を検査します。
