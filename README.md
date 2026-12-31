@@ -85,7 +85,11 @@ process; the bundled search does not route HDI boards.
 - **Optional skill examples**: [English lessons and Pico study (8 videos)](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/) /
   [日本語のアニーリング入門（2本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/).
   Try the two-part placement puzzle without playing a video. The model is
-  neither a Pico routing result nor a quantum hardware measurement.
+  neither a Pico routing result nor a quantum hardware measurement.\
+  YouTube (English): [Pico 02: When the shortest PCB trace gets in the way (Short, 0:46)](https://youtube.com/shorts/JVemx4nXM7k) /
+  [Pico 06: A smaller Pico PCB, the same box (recap, 3:47)](https://youtu.be/e4Bd2TT_ObA) /
+  [Simulated annealing (3:36)](https://youtu.be/Df4HBFBxpEw) /
+  [Quantum annealing (4:06)](https://youtu.be/4FkGhqe3btc).
 - **Read first**: [`AGENTS.md`](AGENTS.md) — concise navigation, existing
   commands and the source of truth for each kind of work.
 - **For this run**: [`docs/work-execution.md`](docs/work-execution.md) —
