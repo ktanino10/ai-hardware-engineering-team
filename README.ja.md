@@ -87,7 +87,11 @@ Q9の6層HDIは別の工法仮説で、同梱の簡易探索による自動配�
   外側からの段階表示と実収録Blender動画6本を同梱します。WIP / NOT ASSEMBLY READYです。
 - **スキルの補助教材**: [日本語のアニーリング入門（2本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)／
   [英語の入門・Pico 事例（8本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/)。
-  2部品を動かす練習問題は動画を再生せずに試せます。Pico の配線結果や量子実機の測定値ではありません。
+  2部品を動かす練習問題は動画を再生せずに試せます。Pico の配線結果や量子実機の測定値ではありません。\
+  YouTube（日本語）: [Pico 小型化プロジェクト 02｜近道をやめると配線が通る？ 焼きなましと「通行料」（ショート・0:43）](https://youtube.com/shorts/XdCyhnmqAow)／
+  [Pico 06｜小型化総集編（3:05）](https://youtu.be/k9lgbUh4pBk)／
+  [焼きなまし法・古典編（3:06）](https://youtu.be/U19t9GXk2Qc)／
+  [量子アニーリング（3:23）](https://youtu.be/yI5k-qFTr2Q)。
 
 ## エージェント（14役）
 
