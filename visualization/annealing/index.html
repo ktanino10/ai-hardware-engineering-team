@@ -7,6 +7,7 @@
   <title>アニーリング入門｜焼きなまし法と量子アニーリング</title>
   <meta name="description" content="部品2個の配置を動かして、焼きなまし法と量子アニーリングの違いを学ぶ日本語講座。半導体製造の熱処理との違いも解説します。">
   <link rel="icon" href="data:,">
+  <link rel="alternate" hreflang="en" href="en/index.html">
   <link rel="stylesheet" href="style.css">
   <script src="lesson.js" defer></script>
 </head>
@@ -16,10 +17,19 @@
     <nav aria-label="目次と英語版">
       <a href="../index.ja.html">日本語の目次</a>
       <a href="../index.html" lang="en">English index</a>
-      <a href="https://github.com/ktanino10/pcb-annealing-lab-en" lang="en">English lesson repository</a>
+      <a href="en/index.html" lang="en" hreflang="en">English lessons</a>
     </nav>
   </header>
   <main>
+    <aside class="toolkit" aria-label="関連スキル">
+      <nav aria-label="スキルの利用">
+        <a href="../index.ja.html#setup">スキルの取得・使い方</a>
+        <a href="https://github.com/ktanino10/ai-hardware-engineering-team/tree/main/plugins/hardware-maker-toolkit">hardware-maker-toolkit 本体</a>
+      </nav>
+      配置と配線の比較は <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md">kicad-compact-lab</a>、
+      ケーブルの曲げと干渉の確認は <a href="https://github.com/ktanino10/ai-hardware-engineering-team/blob/main/plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md">fusion-harness-lab</a>。
+      この教材はスキルの利用に必須ではなく、実基板の製造・通電を許可するものでもありません。
+    </aside>
     <div class="intro">
       <div>
         <h1>アニーリング入門</h1>
@@ -94,7 +104,7 @@
     <div class="columns lessons">
       <section id="classical" aria-labelledby="classical-title">
         <h2 id="classical-title"><span>古典編 · 約 3 分 06 秒</span>焼きなまし法</h2>
-        <video controls muted playsinline preload="metadata" poster="classical.png" src="classical.mp4" aria-labelledby="classical-title">
+        <video controls muted playsinline preload="none" poster="classical.png" src="classical.mp4" aria-labelledby="classical-title">
           <track kind="captions" src="classical.vtt" srclang="ja" label="日本語">
           <a href="classical.mp4" download>古典編の動画を保存する</a>
         </video>
@@ -118,7 +128,7 @@
       </section>
       <section id="quantum" aria-labelledby="quantum-title">
         <h2 id="quantum-title"><span>量子編 · 約 3 分 23 秒</span>量子アニーリング</h2>
-        <video controls muted playsinline preload="metadata" poster="quantum.png" src="quantum.mp4" aria-labelledby="quantum-title">
+        <video controls muted playsinline preload="none" poster="quantum.png" src="quantum.mp4" aria-labelledby="quantum-title">
           <track kind="captions" src="quantum.vtt" srclang="ja" label="日本語">
           <a href="quantum.mp4" download>量子編の動画を保存する</a>
         </video>

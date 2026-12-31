@@ -1269,21 +1269,17 @@ automatic nested skill discovery. The App configuration schema does not
 provide `enabledPlugins`; no unsupported key, automatic setup, MCP
 configuration, hook or duplicate `.github/skills/` copy was added.
 
-Other electronics repositories can use the current CLI plugin contract:
+For another project, follow the [sparse checkout and CLI instructions](../README.md#github-copilot-cli).
+Keep the checkout separate and pass its plugin root (the directory containing
+`plugin.json`) to [`--plugin-dir`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli)
+on both the check and the interactive invocation. This loads the plugin for
+that invocation only. [Direct installation is deprecated](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins);
+respect managed policy. No agents, MCP servers or hooks are bundled.
 
-```sh
-copilot plugin install /absolute/path/to/ai-hardware-engineering-team/plugins/hardware-maker-toolkit
-copilot plugin install ktanino10/ai-hardware-engineering-team:plugins/hardware-maker-toolkit
-copilot skill list --json
-```
-
-The GitHub form requires a reachable revision containing the plugin.
-The original 13-skill plugin was tested with Copilot CLI 1.0.125 in an isolated
-consumer checkout, before the two labs were added. No agents, MCP or hooks are bundled.
-That CLI warns direct installs will be deprecated in a future version;
-this is not a promise of permanent marketplace compatibility. The remote
-form is documented, not yet verified against a published ver2 revision.
-No tag, release, marketplace registration or MCP alternative was installed.
+Copilot CLI 1.0.89-5 and 1.0.126-4 each listed all 15 plugin skills as
+enabled from an isolated consumer directory with `--plugin-dir`, and none
+of them without it. This checks discovery, not tool execution or permanent
+installation. The 13-skill results in §18.3 predate the two labs.
 
 `tools/check_agent_frontmatter.py` checks vocabulary, layers, descriptions,
 body lengths, mappings/orphans, portability, local links and permissions.

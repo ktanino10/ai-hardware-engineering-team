@@ -2,37 +2,77 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-A reusable, multi-agent **Hardware Engineering Framework** built on GitHub
-Copilot: specialized AI agents (not one AI doing everything) carry a
-hardware design from requirements through independent review, with every
-non-trivial claim grounded in manufacturer datasheets and every major
-decision gated by explicit human approval.
+Choose from **15 hardware skills for GitHub Copilot**. English and Japanese
+share one [`hardware-maker-toolkit` plugin](plugins/hardware-maker-toolkit/),
+one [manifest](plugins/hardware-maker-toolkit/plugin.json) and the same skill IDs.
 
-**ver2** separates 17 project workflows from the 15 reusable electronics,
-enclosure, firmware and simulation skills in
-[`hardware-maker-toolkit`](plugins/hardware-maker-toolkit/).
-The [generated skills catalog](docs/skills-catalog.md) classifies all 32 skills
-by discipline and phase and lists their consumers. The 14 role IDs are unchanged.
-In this repository, roles read the canonical plugin skill files directly:
-no manual installation or global configuration is required. Other electronics
-repositories can install the plugin; see [usage and limits](docs/architecture.md#18-ver2-skills-and-plugin).
+**[Use in your project](#github-copilot-cli)** · [Browse the 15 skills](plugins/hardware-maker-toolkit/skills/) · [Examples](#example-requests)
 
-To compare a smaller board, use [kicad-compact-lab](plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md)
-for placement and copper routing, then [fusion-harness-lab](plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md)
-for cable bends and clearances at that revision's connectors. Both include
-synthetic Python examples. Neither verifies physical continuity or authorizes power-on.
+| Task | Skills |
+|---|---|
+| Place parts and route copper | [kicad-compact-lab](plugins/hardware-maker-toolkit/skills/kicad-compact-lab/SKILL.md), [kicad-library-parts](plugins/hardware-maker-toolkit/skills/kicad-library-parts/SKILL.md), [pcb-routing-guidelines](plugins/hardware-maker-toolkit/skills/pcb-routing-guidelines/SKILL.md) |
+| Check a board and prepare outputs | [kicad-cli-verification](plugins/hardware-maker-toolkit/skills/kicad-cli-verification/SKILL.md), [pcb-layout-review](plugins/hardware-maker-toolkit/skills/pcb-layout-review/SKILL.md), [pcb-fabrication-output](plugins/hardware-maker-toolkit/skills/pcb-fabrication-output/SKILL.md) |
+| Fit boards and cables | [fusion-harness-lab](plugins/hardware-maker-toolkit/skills/fusion-harness-lab/SKILL.md), [ecad-mcad-exchange](plugins/hardware-maker-toolkit/skills/ecad-mcad-exchange/SKILL.md) |
+| Model an enclosure | [parametric-cad-modeling](plugins/hardware-maker-toolkit/skills/parametric-cad-modeling/SKILL.md), [freecad-automation](plugins/hardware-maker-toolkit/skills/freecad-automation/SKILL.md), [fdm-design-for-printing](plugins/hardware-maker-toolkit/skills/fdm-design-for-printing/SKILL.md) |
+| Simulate a circuit or mechanism | [spice-circuit-simulation](plugins/hardware-maker-toolkit/skills/spice-circuit-simulation/SKILL.md), [mujoco-cross-check](plugins/hardware-maker-toolkit/skills/mujoco-cross-check/SKILL.md) |
+| Prepare firmware and bench tests | [embedded-build-flash](plugins/hardware-maker-toolkit/skills/embedded-build-flash/SKILL.md), [board-bringup-test](plugins/hardware-maker-toolkit/skills/board-bringup-test/SKILL.md) |
+
+## GitHub Copilot CLI
+
+**In this repository:** no manual installation. Ask an agent to read the
+linked `SKILL.md` directly. The [17 project workflows](.github/skills/) and
+14 agent roles are separate from the plugin. The [full catalog](docs/skills-catalog.md)
+maps both sets of skills to their phases and users.
+
+**In another project:** start in that project's root with a POSIX shell,
+Git with sparse checkout and a Copilot CLI that lists `--plugin-dir` in
+`copilot --help`. Use a new sibling directory, `../hardware-skills`. This
+fetches the toolkit and top-level files without the video collection.
+
+```sh
+git clone --filter=blob:none --depth 1 --sparse \
+  https://github.com/ktanino10/ai-hardware-engineering-team.git ../hardware-skills &&
+git -C ../hardware-skills sparse-checkout set plugins/hardware-maker-toolkit
+```
+
+Review the files before loading them. From the same project root, check
+discovery, then start a session:
+
+```sh
+copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit skill list --json
+copilot --plugin-dir ../hardware-skills/plugins/hardware-maker-toolkit
+```
+
+Look for the 15 IDs above with `source: "plugin"`, `enabled: true` and paths
+under that checkout. Other skills may also appear. In the session, use
+`/skills list`. Repeat the last command for each new session:
+[`--plugin-dir` does not install the plugin](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#test-your-plugin-with-github-copilot-cli).
+[Direct installs are deprecated](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins).
+Follow your organization's policy if local plugins are restricted.
+
+### Example requests
+
+Try either bundled synthetic example with Python 3.10+ and no CAD software:
+
+> Use `kicad-compact-lab` with its `compact-1` example. Keep Port fixed and compare the base and small outlines by area and unrouted endpoints. Don't edit the board.
+
+> Use `fusion-harness-lab` with its `references/example.json`. Can the encoder cable avoid the wheel sweep and tool space while respecting the bend radius? Leave pin assignments unverified.
+
+For a real handoff, use connector positions and orientations from the same
+board revision. Discovery does not verify tool availability. Neither a model
+nor a lesson proves physical continuity or authorizes fabrication or power-on.
+
+## Start here
+
+This repository also provides a multi-agent **Hardware Engineering Framework**.
+Specialists carry a design from requirements through independent review.
+Technical claims need manufacturer sources and major decisions need human
+approval. See [usage and limits](docs/architecture.md#18-ver2-skills-and-plugin).
 
 The [Pico case study: stacked PR8 vs. single-board Q9 (Japanese)](docs/reference-cases/pico-pr8-q9.md)
 reports a 40.4% reduction in bounding volume for the populated boards, but only
 3.5% with mating plug housings included. Q9 assumes a separate six-layer HDI
 process; the bundled search does not route HDI boards.
-
-This is not "have an AI write a plausible-looking circuit." It's a process:
-different agents own different responsibilities so mistakes get caught by a
-*different* reasoning pass than the one that made them, and every decision
-leaves an evidence trail a human can audit later.
-
-## Start here
 
 - **Choose a language**: [English documentation](docs/README.md) /
   [日本語ドキュメント](docs/README.ja.md). Reader guides are separate from
@@ -42,10 +82,10 @@ leaves an evidence trail a human can audit later.
   The dashboard has EN/JA interface text; source records remain unchanged.
   [Current Rev5 v3](https://ktanino10.github.io/ai-hardware-engineering-team/rev5-full-assembly-v3/index.html)
   adds outside-first views and six recorded Blender clips; WIP / NOT ASSEMBLY READY.
-- **Try a placement puzzle**: [Simulated and quantum annealing](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/)
-  pairs two Japanese video lessons with a four-state example and exercises.
-  The fictional two-part model is separate from the Pico case study.
-  For English, see the [companion repository](https://github.com/ktanino10/pcb-annealing-lab-en).
+- **Optional skill examples**: [English lessons and Pico study (8 videos)](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/en/) /
+  [日本語のアニーリング入門（2本）](https://ktanino10.github.io/ai-hardware-engineering-team/annealing/).
+  Try the two-part placement puzzle without playing a video. The model is
+  neither a Pico routing result nor a quantum hardware measurement.
 - **Read first**: [`AGENTS.md`](AGENTS.md) — concise navigation, existing
   commands and the source of truth for each kind of work.
 - **For this run**: [`docs/work-execution.md`](docs/work-execution.md) —

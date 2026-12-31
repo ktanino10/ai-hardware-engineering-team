@@ -8,6 +8,7 @@ without forking the engineering source of truth.
 
 | Guide | Purpose |
 |---|---|
+| [Use the toolkit](../README.md#github-copilot-cli) · [Skills catalog](skills-catalog.md) | Get the 15 portable skills without the videos; distinguish the 17 project workflows |
 | [Architecture](architecture.md) | Roles, evidence, tooling boundaries and human/design gates |
 | [Workflow](workflow.md) | Phase entry/exit criteria, handoffs and change propagation |
 | [Bounded work](work-execution.md) | Frozen contracts, reservations, progress and terminal outcomes |
