@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.667 --> 00:00:04.333
+The screw fits. The tool doesn't.
+
+2
+00:00:04.333 --> 00:00:07.500
+Once the frame is closed, the motor blocks the tool.
+
+3
+00:00:07.500 --> 00:00:11.000
+Start with the earlier design in Autodesk Fusion.
+
+4
+00:00:11.000 --> 00:00:14.125
+You're watching an exploded view play in reverse.
+
+5
+00:00:14.125 --> 00:00:16.292
+The support goes under the boards.
+
+6
+00:00:16.292 --> 00:00:18.542
+The sensor mount sits above them.
+
+7
+00:00:18.542 --> 00:00:21.208
+That shows where everything belongs.
+
+8
+00:00:21.208 --> 00:00:24.375
+It doesn't prove we can assemble the parts in that order.
+
+9
+00:00:24.375 --> 00:00:27.625
+Now try the single board on the earlier support.
+
+10
+00:00:27.625 --> 00:00:30.500
+The upper right hole no longer lines up.
+
+11
+00:00:30.500 --> 00:00:34.333
+In the model, shifting the support by 11.1 millimeters
+
+12
+00:00:34.333 --> 00:00:36.333
+cleared the washer and nut.
+
+13
+00:00:36.333 --> 00:00:38.542
+We didn't move the hole on the board.
+
+14
+00:00:38.542 --> 00:00:42.042
+On the opposite side, the motor blocks the tool.
+
+15
+00:00:42.042 --> 00:00:45.917
+One option is to tighten that screw before the assembly goes in.
+
+16
+00:00:45.917 --> 00:00:49.333
+The USB plug hits a corner on the way in.
+
+17
+00:00:49.333 --> 00:00:52.625
+What if we connect it outside the frame instead?
+
+18
+00:00:52.792 --> 00:00:56.917
+We tested a tilted path with the plug already in place.
+
+19
+00:00:56.917 --> 00:01:00.542
+The rigid parts cleared each other along that path in the model.
+
+20
+00:01:00.542 --> 00:01:03.583
+The smallest gap between two sensor wires
+
+21
+00:01:03.583 --> 00:01:06.083
+was less than a tenth of a millimeter.
+
+22
+00:01:06.083 --> 00:01:08.625
+Even a small shift could close it.
+
+23
+00:01:08.625 --> 00:01:11.917
+The board has no missing connections in KiCad.
+
+24
+00:01:11.917 --> 00:01:16.417
+We still need to check radio performance, heat, and physical fit.
+
+25
+00:01:16.417 --> 00:01:18.792
+Until those questions are resolved,
+
+26
+00:01:18.792 --> 00:01:23.500
+this is a design study, not a board ready to build or power up.

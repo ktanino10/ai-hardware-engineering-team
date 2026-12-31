@@ -1,0 +1,85 @@
+Simulated annealing: why a longer wire can help
+
+Chapters
+00:00    Why take a longer path?
+00:24    Count all four wires
+01:15    The acceptance rule
+01:41    A two-point increase
+02:19    Metal and silicon
+02:41    Exercise: one gold wire
+03:02    Placement versus routing
+
+Narration
+
+00:01    Which move would you make?
+Your job is to make these wires shorter. Would you ever make them longer on purpose?
+
+00:07    Two parts. Four layouts.
+Meet the two parts, A and B. Each can slide left or right. The terminals on the right stay put.
+
+00:14    Count the squares
+Each part has one blue wire to a terminal. Two gold wires connect the parts to each other. Count horizontal and vertical steps. No diagonals.
+
+00:24    Start on the left
+Both blue wires are four squares long. Each gold wire adds two more. That gives us a total of 12 points.
+
+00:31    Move only the top part
+Slide A to the right. The top blue wire gets two squares shorter. But both gold wires get two squares longer. Now the score is 14.
+
+00:41    The trap at 12
+Moving B first would also give us 14. If we move one part at a time and only accept improvements, we're stuck at 12. That's a local minimum.
+
+00:51    What if both move right?
+Let's try the move that looks wrong. Keep A on the right and slide B over to join it. What score do you get now?
+
+01:00    The detour pays off
+All four wires are now two squares long. That's just eight points, the best of all four layouts.
+
+01:07    How to get past 12
+The only way from 12 to eight, one part at a time, is through 14. We need a rule that sometimes lets us take a worse move.
+
+01:15    Simulated annealing
+That's the idea behind simulated annealing. Start by exploring freely. Then gradually become more selective.
+
+01:23    Pick a part at random
+Flip a fair coin to choose A or B, then switch its position. If the score drops or stays the same, keep the move.
+
+01:31    What if the score goes up?
+For an uphill move, divide the extra cost by the temperature. Change the sign and take the exponential. That gives the chance of accepting this move.
+
+01:41    A warm start
+Our move from 12 to 14 costs two extra points. At a temperature of four, the chance of accepting it is about 60.7 percent.
+
+01:51    Cool the search
+Lower the temperature to one. For exactly the same move, the chance drops to about 13.5 percent.
+
+01:59    One draw, two decisions
+Draw a random number between zero and one. Say it's 0.40. At the higher temperature, we take the move. At the lower one, we stay put.
+
+02:09    Keep the best layout
+At 14, moving the other part gets us to eight. Keep a record of the best layout as you cool the search. A limited run can still miss the best answer.
+
+02:19    Why call it annealing?
+The name comes from heating metal and letting it cool slowly. In our search, temperature is just a number. Nothing on the board gets hot.
+
+02:28    Silicon really does get hot
+In semiconductor manufacturing, annealing really does involve heat. After ions are implanted in silicon, a short heat treatment can repair crystal damage and activate the dopants.
+
+02:41    Try it with one gold wire
+Back to the puzzle. Remove one gold wire and start on the left. If you move just A to the right, does the score still go up?
+
+02:52    A tie opens the way
+This time, the score goes from ten to ten. The shorter blue wire exactly offsets the longer gold wire. A tie is allowed, so we can go on to six.
+
+03:02    From the puzzle to a PCB
+In a separate Pico board study, we moved two resistors and two capacitors. The search kept some moves that made the placement score worse.
+
+03:11    Routing is a different job
+Once the parts were in place, we charged a toll for crowded paths. That steered traces away from each other. A routing toll is not an annealing temperature.
+
+03:22    Same puzzle, different physics
+So a longer wire can be a step toward a shorter layout. In the quantum lesson, we'll keep the same four scores and change how we search.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Illustrated numerical model, not a hardware benchmark.

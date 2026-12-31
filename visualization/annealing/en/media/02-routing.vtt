@@ -1,0 +1,71 @@
+WEBVTT
+
+1
+00:00:01.208 --> 00:00:03.333
+A short trace looks ideal,
+
+2
+00:00:03.333 --> 00:00:06.417
+until it blocks the only
+path for another signal.
+
+3
+00:00:06.417 --> 00:00:10.333
+For one Pico layout,
+we tried 2,800 moves
+
+4
+00:00:10.333 --> 00:00:11.958
+with just four parts.
+
+5
+00:00:11.958 --> 00:00:15.333
+Early in the search, we
+accepted some worse moves.
+
+6
+00:00:15.333 --> 00:00:18.083
+This is how simulated
+annealing works.
+
+7
+00:00:18.083 --> 00:00:20.000
+Routing comes next.
+
+8
+00:00:20.000 --> 00:00:22.833
+Raise the cost of crowded
+paths on the same layer,
+
+9
+00:00:22.833 --> 00:00:24.458
+like charging a toll.
+
+10
+00:00:24.458 --> 00:00:27.083
+On the first retry,
+one trace went from
+
+11
+00:00:27.083 --> 00:00:30.167
+about 37 millimeters to 48.
+
+12
+00:00:30.167 --> 00:00:33.208
+Eventually the router
+found no conflicts.
+
+13
+00:00:33.208 --> 00:00:35.750
+That didn't mean every
+pin was connected.
+
+14
+00:00:35.750 --> 00:00:39.208
+We refilled the copper
+and added a ground via.
+
+15
+00:00:39.208 --> 00:00:42.583
+The check in KiCad showed
+no missing connections.

@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:01.208 --> 00:00:03.583
+We made a Pico board smaller.
+
+2
+00:00:03.583 --> 00:00:06.208
+Then the mounting holes
+missed their supports.
+
+3
+00:00:06.208 --> 00:00:08.917
+Before moving parts,
+decide which holes
+
+4
+00:00:08.917 --> 00:00:11.458
+and connectors have
+to stay where they are.
+
+5
+00:00:11.458 --> 00:00:13.500
+With those locations fixed,
+
+6
+00:00:13.500 --> 00:00:16.667
+we cut the board
+area by 5.5 percent.
+
+7
+00:00:16.667 --> 00:00:19.667
+Changing the mounting
+and connector positions
+
+8
+00:00:19.667 --> 00:00:23.083
+let us cut the original
+area by about a third.
+
+9
+00:00:23.083 --> 00:00:25.083
+Check the routing in KiCad.
+
+10
+00:00:25.083 --> 00:00:27.833
+Then check whether
+the screws and tools fit.
+
+11
+00:00:27.833 --> 00:00:31.125
+Finally, compare the boards
+with their plugs in place.
+
+12
+00:00:31.125 --> 00:00:33.250
+The tallest part might change.
+
+13
+00:00:33.250 --> 00:00:35.458
+These are design estimates.
+
+14
+00:00:35.458 --> 00:00:38.333
+We haven't tested the
+fit on a physical board.

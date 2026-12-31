@@ -1,0 +1,88 @@
+Quantum annealing: four layouts, two qubits
+
+Chapters
+00:00    Four layouts
+00:40    Build the QUBO
+01:14    The transverse field
+01:50    The energy gap and tunneling
+02:17    A two-qubit simulation
+03:12    Exercise: a heat source
+03:40    Three meanings of annealing
+
+Narration
+
+00:01    Four layouts. Two qubits.
+Two parts can each sit on the left or the right. How could a quantum system help us choose the layout with the shortest wires?
+
+00:09    Give each layout a name
+We use zero for left and one for right. The first digit describes A. The second describes B. So zero one means A is on the left and B is on the right.
+
+00:20    What does a point mean?
+Each part connects to a fixed terminal on the right. Two more wires run between the parts. Each step up, down, or across costs one point.
+
+00:30    Check all four scores
+Both on the left costs 12. Moving either part alone costs 14. Both on the right costs eight. We know the answer because we can check every layout.
+
+00:40    Turn the scores into a formula
+Start with 12 points. Add two for each part on the right. That works for three layouts, but it gives us 16 instead of eight when both parts are on the right.
+
+00:50    Fix just one entry
+Call the two digits x and y. Their product is one only when both parts are on the right. So we subtract eight times that product.
+
+00:59    A binary optimization problem
+Now we have a quadratic expression in two binary variables, with no extra constraints. We call this quadratic unconstrained binary optimization, or QUBO. An ordinary computer can solve it, too.
+
+01:14    Encode the cost as energy
+For quantum annealing, give each part a qubit. Set up the problem so that a lower score means lower energy.
+
+01:21    Start with a superposition
+We don't start with both parts on the left. A strong transverse field mixes zero and one. Our initial state is an equal superposition of all four layouts.
+
+01:32    One measurement, one layout
+If we measured right away, each layout would have a one in four chance. We'd see one result, not four answers at once.
+
+01:40    Change the balance
+Instead, let the system evolve. Gradually weaken the transverse field and strengthen the part that encodes our scores. We aren't turning down a temperature.
+
+01:50    Follow the lowest energy
+The state with the lowest energy is called the ground state. Under the right conditions, a slow enough change can keep the system close to it.
+
+01:59    Mind the gap
+Watch the two lowest energy levels. Where the gap is small, changing too quickly can leave the system in an excited state.
+
+02:07    What about tunneling?
+Quantum tunneling can put a particle on the far side of a barrier even if it lacks the energy to go over the top. It's a possibility, not a guarantee.
+
+02:17    A numerical experiment
+What happens when we simulate these two qubits? We used an ordinary computer, with no heat or noise in the model. This is not a test of quantum hardware.
+
+02:28    A short run
+We'll call the duration tau. It's a number in our model, not seconds. When tau is one, the chance of reading the best layout is about 42.7 percent.
+
+02:39    Allow more time
+Now stretch the same schedule out to a duration of eight. In this example, the chance of finding both parts on the right rises to about 97.4 percent.
+
+02:50    Two different questions
+The classical percentage describes accepting one particular move. The quantum percentage describes the final measurement. Those numbers can't tell us which method is faster.
+
+03:01    On a real machine
+A real device is also affected by heat and noise. Repeat the run, read one layout each time, and check each result against the original scoring rule.
+
+03:12    Add a heat source
+Try a design change. Imagine a heat source near the upper right corner. Add five points whenever A is on the right. Which layout wins now?
+
+03:25    The winner changes
+Both on the right now costs eight plus five, or 13. Both on the left still costs 12. That's the new minimum.
+
+03:32    Where is the tipping point?
+With a penalty of four instead of five, the two layouts tie. That penalty is a design choice, not a measured temperature.
+
+03:40    One name, three meanings
+In a factory, annealing uses real heat. Simulated annealing adjusts a number that controls risky moves. Quantum annealing changes the strength of quantum fluctuations.
+
+03:52    The score comes first
+Before choosing a search method, ask what your score leaves out. Even the best answer to the wrong question can be a poor design.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Illustrated numerical model, not a hardware benchmark.

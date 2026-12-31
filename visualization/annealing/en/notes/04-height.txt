@@ -1,0 +1,33 @@
+04  |  The plug that changed the result
+
+Chapters
+00:00    Two boards or one
+00:17    Mating plugs
+00:28    The frame
+
+Narration
+
+00:01    Why is the box still the same size?
+The boards take up 40 percent less space. Why didn't the box get smaller?
+
+00:06    Same footprint
+We replaced a stack of two boards with one, and used shorter power components.
+
+00:11    Before the plugs go in
+At the same footprint, the height fell from 23 to 13.7 millimeters.
+
+00:17    Now plug it in
+Add the mating plugs. Now a plug housing sets the height.
+
+00:21    Only 0.8 mm left
+The height difference shrinks to 0.8 millimeters. The volume saving is just 3.5 percent.
+
+00:28    Same frame, same motors
+We kept the motors in place, and the frame stayed exactly the same size.
+
+00:33    What should change next?
+To go smaller, look at the plug height and the space needed to bend the cable.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.

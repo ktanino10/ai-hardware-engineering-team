@@ -1,0 +1,33 @@
+02  |  When the shortest trace gets in the way
+
+Chapters
+00:00    Moving parts
+00:18    Congestion costs
+00:30    Checking connectivity
+
+Narration
+
+00:01    The shortest trace can block another
+A short trace looks ideal, until it blocks the only path for another signal.
+
+00:06    First, place the parts
+For one Pico layout, we tried 2,800 moves with just four parts.
+
+00:11    Allow a temporary setback
+Early in the search, we accepted some worse moves. This is how simulated annealing works.
+
+00:18    Then find the routes
+Routing comes next. Raise the cost of crowded paths on the same layer, like charging a toll.
+
+00:24    Take a longer path
+On the first retry, one trace went from about 37 millimeters to 48.
+
+00:30    Check the whole board
+Eventually the router found no conflicts. That didn't mean every pin was connected.
+
+00:35    Check the connections
+We refilled the copper and added a ground via. The check in KiCad showed no missing connections.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.

@@ -1,0 +1,67 @@
+WEBVTT
+
+1
+00:00:01.208 --> 00:00:03.792
+We combined two
+boards into one.
+
+2
+00:00:03.792 --> 00:00:07.917
+The four-layer design still
+had 45 missing connections.
+
+3
+00:00:07.917 --> 00:00:10.542
+Even the diagonal
+gap between pads
+
+4
+00:00:10.542 --> 00:00:13.417
+was too narrow for a
+trace and its clearance.
+
+5
+00:00:13.417 --> 00:00:15.417
+Just switching to six layers
+
+6
+00:00:15.417 --> 00:00:18.042
+still left 43 connections open.
+
+7
+00:00:18.042 --> 00:00:20.917
+So we modeled tiny
+holes under the pads
+
+8
+00:00:20.917 --> 00:00:22.583
+to reach an inner layer.
+
+9
+00:00:22.583 --> 00:00:25.375
+We moved three parts
+and changed the routes.
+
+10
+00:00:25.375 --> 00:00:28.875
+The result in KiCad?
+No missing connections.
+
+11
+00:00:28.875 --> 00:00:31.792
+We also cut the combined
+length of two power routes
+
+12
+00:00:31.792 --> 00:00:35.583
+almost in half. Some
+input traces got longer.
+
+13
+00:00:35.583 --> 00:00:37.375
+Can the factory fill those holes
+
+14
+00:00:37.375 --> 00:00:41.083
+and leave the pads flat?
+That's still an open question.

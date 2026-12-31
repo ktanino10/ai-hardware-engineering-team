@@ -1,0 +1,33 @@
+03  |  Why two more layers were not enough
+
+Chapters
+00:00    Under the radio chip
+00:18    A way out
+00:28    Power and fabrication
+
+Narration
+
+00:01    A single board, with 45 gaps
+We combined two boards into one. The four-layer design still had 45 missing connections.
+
+00:07    Look under the radio chip
+Even the diagonal gap between pads was too narrow for a trace and its clearance.
+
+00:13    Two more layers
+Just switching to six layers still left 43 connections open.
+
+00:18    Escape through the pad
+So we modeled tiny holes under the pads to reach an inner layer.
+
+00:22    Move three parts
+We moved three parts and changed the routes. The result in KiCad? No missing connections.
+
+00:28    Shorter power paths
+We also cut the combined length of two power routes almost in half. Some input traces got longer.
+
+00:35    Zero is not approval
+Can the factory fill those holes and leave the pads flat? That's still an open question.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.

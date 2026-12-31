@@ -1,0 +1,120 @@
+06  |  The Pico PCB redesign, from placement to fit
+
+Chapters
+00:00    The size question
+00:32    Placement and routing
+01:08    Fanout under the chip
+01:56    Volume with and without plugs
+02:25    Tool and cable clearance
+03:17    Limits of the study
+
+Narration
+
+00:01    A smaller board in the same box
+How much space do you save by turning two boards into one? That depends on what you include in the measurement.
+
+00:08    Two changes, two comparisons
+First, we'll shrink the board outline. Then we'll hold that outline fixed and compare the height of two designs.
+
+00:15    What has to stay put?
+Before moving parts, decide which holes and connectors have to stay where they are.
+
+00:21    Keep the original locations
+With those locations fixed, we cut the board area by 5.5 percent.
+
+00:26    Redesign the supports
+Changing the mounting and connector positions let us cut the original area by about a third.
+
+00:32    First, place the parts
+For one Pico layout, we tried 2,800 moves with just four parts.
+
+00:38    Allow a temporary setback
+Early in the search, we accepted some worse moves. This is how simulated annealing works.
+
+00:44    Then find the routes
+Routing comes next. Raise the cost of crowded paths on the same layer, like charging a toll.
+
+00:50    Take a longer path
+On the first retry, one trace went from about 37 millimeters to 48.
+
+00:56    Check the whole board
+Eventually the router found no conflicts. That didn't mean every pin was connected.
+
+01:02    Check the connections
+We refilled the copper and added a ground via. The check in KiCad showed no missing connections.
+
+01:08    A new routing problem
+The next step was to bring the wireless circuit onto the board itself. That meant finding a way out from under the radio chip.
+
+01:16    A single board, with 45 gaps
+We combined two boards into one. The four-layer design still had 45 missing connections.
+
+01:23    Look under the radio chip
+Even the diagonal gap between pads was too narrow for a trace and its clearance.
+
+01:29    Two more layers
+Just switching to six layers still left 43 connections open.
+
+01:33    Escape through the pad
+So we modeled tiny holes under the pads to reach an inner layer.
+
+01:38    Move three parts
+We moved three parts and changed the routes. The result in KiCad? No missing connections.
+
+01:44    Shorter power paths
+We also cut the combined length of two power routes almost in half. Some input traces got longer.
+
+01:51    Zero is not approval
+Can the factory fill those holes and leave the pads flat? That's still an open question.
+
+01:56    Check the vertical dimension
+So far we've looked at the board from above. Turn it on its side, and a different constraint comes into view.
+
+02:03    Same footprint
+We replaced a stack of two boards with one, and used shorter power components.
+
+02:08    Before the plugs go in
+At the same footprint, the height fell from 23 to 13.7 millimeters.
+
+02:14    Now plug it in
+Add the mating plugs. Now a plug housing sets the height.
+
+02:18    Only 0.8 mm left
+The height difference shrinks to 0.8 millimeters. The volume saving is just 3.5 percent.
+
+02:25    Can the frame get smaller?
+The plug is only one part of the story. The supports, the route into the frame, and access for tools all matter.
+
+02:33    Switch to the single board
+Now try the single board on the earlier support. The upper right hole no longer lines up.
+
+02:39    Move the support, not the hole
+In the model, shifting the support by 11.1 millimeters cleared the washer and nut. We didn't move the hole on the board.
+
+02:47    Leave room for the tool
+On the opposite side, the motor blocks the tool. One option is to tighten that screw before the assembly goes in.
+
+02:54    A tight corner for USB
+The USB plug hits a corner on the way in. What if we connect it outside the frame instead?
+
+03:01    Tilt the assembly into place
+We tested a tilted path with the plug already in place. The rigid parts cleared each other along that path in the model.
+
+03:09    A cable can flex
+The smallest gap between two sensor wires was less than a tenth of a millimeter. Even a small shift could close it.
+
+03:17    Same frame, same motors
+We kept the motors in place, and the frame stayed exactly the same size.
+
+03:22    What should change next?
+To go smaller, look at the plug height and the space needed to bend the cable.
+
+03:27    Routing is only one check
+The board has no missing connections in KiCad. We still need to check radio performance, heat, and physical fit.
+
+03:35    The next step is verification
+Until those questions are resolved, this is a design study, not a board ready to build or power up.
+
+Narration: Kokoro-82M, Heart (synthetic American English).
+Music: Pin Pitch, an original instrumental score.
+Pico PCB concept study. Not a manufacturing or power-on approval.
